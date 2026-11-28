@@ -298,22 +298,24 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
   <details>
     <summary>Known failure modes this tool already handles</summary>
     <div class="body"><ul>
-      <li><b>Content wider than the screen</b> — measured live at 360 px and blocked in preflight before you waste a build.</li>
-      <li><b>Missing viewport meta tag</b> — injected automatically (Safe/Strict mode), so the page isn't rendered at 980 px and zoomed to postage-stamp size.</li>
-      <li><b>Notch / gesture-bar overlap</b> — <code>viewport-fit=cover</code> plus safe-area padding, so <code>env(safe-area-inset-*)</code> actually resolves.</li>
+      <li><b>sdkmanager “Failed to find package 'tools'”</b> — the obsolete <code>android-actions/setup-android</code> step is gone; the runner's pre-installed SDK is used directly, with an explicit <code>--sdk_root</code>.</li>
+      <li><b>“SDK location not found”</b> — <code>local.properties</code> and <code>ANDROID_HOME</code>/<code>ANDROID_SDK_ROOT</code> are both written before Gradle runs.</li>
+      <li><b>Content wider than the screen</b> — measured live at 360 px and flagged in preflight before you waste a build.</li>
+      <li><b>Missing viewport meta tag</b> — injected automatically, so the page isn't rendered at 980 px and zoomed to postage-stamp size.</li>
+      <li><b>Notch / gesture-bar overlap</b> — <code>viewport-fit=cover</code> plus safe-area padding.</li>
       <li><b>Missing <code>workflow</code> scope</b> — checked before anything is pushed.</li>
       <li><b>“Workflow does not exist”</b> on first run — GitHub indexes new workflow files asynchronously; dispatch is retried with backoff.</li>
       <li><b>Unsigned release APKs won't install</b> — debug is the default, and release builds are auto-signed with a generated keystore.</li>
-      <li><b>Can't tell which run is yours</b> — a unique build id becomes the run name, so the correct run is tracked.</li>
-      <li><b>Artifact ZIPs need auth</b> — a GitHub Release with the raw <code>.apk</code> is published too, so your phone can download it directly.</li>
+      <li><b>Can't tell which run is yours</b> — a unique build id becomes the run name.</li>
+      <li><b>Artifact ZIPs need auth</b> — a GitHub Release with the raw <code>.apk</code> is published too.</li>
       <li><b>UTF-8 breakage</b> — files are base64-encoded from raw bytes, so emoji/accents survive.</li>
-      <li><b>Invalid package ids</b> (uppercase, one segment, Java keywords) are rejected before a 10-minute build starts.</li>
+      <li><b>Invalid package ids</b> are rejected before a 10-minute build starts.</li>
       <li><b>Actions disabled on the repo</b> — detected and re-enabled where the token permits.</li>
       <li><b>Stale assets</b> from previous builds — each build commits a clean tree by default.</li>
-      <li><b>Blank white app</b> — JavaScript, DOM storage, file access and wide-viewport are all enabled; load errors render a readable page.</li>
+      <li><b>Blank white app</b> — JavaScript, DOM storage, file access and wide-viewport are enabled; load errors render a readable page.</li>
       <li><b>Back button exits instantly</b> — hardware back navigates WebView history first.</li>
       <li><b>File inputs do nothing</b> — <code>onShowFileChooser</code> is implemented.</li>
-      <li><b>Rotation reloads the page</b> — handled by <code>configChanges</code>; keyboard handled by <code>adjustResize</code>.</li>
+      <li><b>Rotation reloads the page</b> — handled by <code>configChanges</code>; keyboard by <code>adjustResize</code>.</li>
       <li><b>Mixed content / cleartext HTTP blocked</b> — explicitly permitted.</li>
       <li><b>API rate limiting</b> — polling backs off and reports the reset time.</li>
     </ul></div>
@@ -586,7 +588,7 @@ max-width:100%;box-sizing:border-box;box-shadow:0 -8px 24px rgba(0,0,0,.28);back
 <div id="__afwm">Built by BK</div>
 <script>(function(){
 var el=document.getElementById("__afwm");if(!el)return;
-var FADE=340,MIN=0,PAD=1,last=0,tick=false;
+var FADE=320,MIN=0,PAD=1,last=0,tick=false;
 function winTop(){return Math.max(window.pageYOffset||0,(document.documentElement||{}).scrollTop||0,(document.body||{}).scrollTop||0);}
 function paint(top){var p=Math.min(1,Math.max(0,top/Math.max(1,FADE)));var o=1-(1-MIN)*p;
 el.style.opacity=o.toFixed(3);el.style.transform="translateY("+(p*10).toFixed(1)+"px)";
@@ -694,7 +696,7 @@ jobs:
       THEME_COLOR: \${{ inputs.theme_color }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Validate inputs
         run: |
@@ -705,19 +707,34 @@ jobs:
           echo "\$THEME_COLOR" | grep -Eq '^#[0-9a-fA-F]{6}\$' || { echo "::error::Invalid theme colour"; exit 1; }
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install SDK packages
+      - name: Prepare Android SDK
         run: |
           set -euo pipefail
-          yes | sdkmanager --licenses >/dev/null 2>&1 || true
-          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" >/dev/null
+          SDK="\${ANDROID_HOME:-\${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "Using SDK root: \$SDK"
+          SDKMANAGER="\$(ls -d "\$SDK"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | sort -V | tail -n1 || true)"
+          if [ -z "\$SDKMANAGER" ]; then
+            echo "cmdline-tools not present - downloading"
+            mkdir -p "\$SDK/cmdline-tools"
+            curl -sSLo /tmp/cmdtools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+            unzip -q /tmp/cmdtools.zip -d /tmp/cmdtools
+            rm -rf "\$SDK/cmdline-tools/latest"
+            mv /tmp/cmdtools/cmdline-tools "\$SDK/cmdline-tools/latest"
+            SDKMANAGER="\$SDK/cmdline-tools/latest/bin/sdkmanager"
+          fi
+          echo "sdkmanager: \$SDKMANAGER"
+          yes | "\$SDKMANAGER" --sdk_root="\$SDK" --licenses >/dev/null 2>&1 || true
+          "\$SDKMANAGER" --sdk_root="\$SDK" --install "platform-tools" "platforms;android-34" "build-tools;34.0.0" > /dev/null
+          echo "ANDROID_HOME=\$SDK"     >> \$GITHUB_ENV
+          echo "ANDROID_SDK_ROOT=\$SDK" >> \$GITHUB_ENV
+          echo "sdk.dir=\$SDK" > local.properties
+          echo "Installed platforms / build-tools:"
+          ls "\$SDK/platforms" "\$SDK/build-tools"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
