@@ -2,123 +2,106 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover">
-<title>APK Forge — HTML → Android APK via GitHub Actions</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spelling Stars - Fun Phonics Games</title>
 <style>
 :root{
-  --bg:#07070b; --panel:#101018; --panel-2:#15151f; --line:#23232f;
-  --txt:#e8e8f0; --dim:#8b8ba0; --acc:#6d5efc; --acc2:#b14cff;
-  --ok:#2ecc87; --warn:#ffc14d; --err:#ff5c7a;
-  --r:16px; --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+  --ink:#2b2250; --card:#fff; --good:#28c76f; --bad:#ff6b6b;
+  --gold:#ffc93c; --pink:#ff7eb6; --purple:#8b5cf6;
+  --shadow:0 8px 0 rgba(0,0,0,.12), 0 14px 26px rgba(0,0,0,.12);
 }
-*{box-sizing:border-box}
-html,body{margin:0;padding:0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100%}
 body{
-  background:
-    radial-gradient(1100px 600px at 12% -10%,rgba(109,94,252,.22),transparent 60%),
-    radial-gradient(900px 500px at 92% 0%,rgba(177,76,255,.16),transparent 60%),
-    var(--bg);
-  color:var(--txt);font-family:var(--font);font-size:15px;line-height:1.5;min-height:100vh;
-  -webkit-font-smoothing:antialiased;
+  font-family:"Comic Sans MS","Chalkboard SE","Trebuchet MS",system-ui,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(180deg,#7ee0ff 0%,#c9f3ff 60%,#eafff3 100%);
+  background-attachment:fixed;
 }
-.wrap{max-width:1180px;margin:0 auto;padding:34px 20px 90px}
-header.top{display:flex;align-items:center;gap:14px;margin-bottom:26px;flex-wrap:wrap}
-.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--acc),var(--acc2));
-  display:grid;place-items:center;font-weight:800;font-size:19px;box-shadow:0 10px 30px rgba(109,94,252,.4)}
-h1{font-size:22px;margin:0;letter-spacing:-.4px}
-.sub{color:var(--dim);font-size:13px;margin-top:2px}
-.pill{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);
-  padding:7px 14px;border-radius:999px;font-size:12.5px;color:var(--dim)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--dim)}
-.dot.ok{background:var(--ok);box-shadow:0 0 12px var(--ok)}
-.dot.err{background:var(--err);box-shadow:0 0 12px var(--err)}
-.dot.busy{background:var(--warn);animation:pulse 1.1s infinite}
-@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
-.grid{display:grid;grid-template-columns:1fr 390px;gap:20px;align-items:start}
-@media(max-width:980px){.grid{grid-template-columns:1fr}}
-.card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
-  border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:20px;
-  backdrop-filter:blur(8px);box-shadow:0 20px 50px -30px #000}
-.card h2{font-size:14px;margin:0 0 4px;letter-spacing:.3px;display:flex;align-items:center;gap:9px}
-.num{min-width:21px;height:21px;padding:0 5px;border-radius:7px;background:var(--acc);display:grid;place-items:center;
-  font-size:11px;font-weight:800;color:#fff;flex:none}
-.card p.hint{color:var(--dim);font-size:12.5px;margin:0 0 16px}
-label{display:block;font-size:12px;color:var(--dim);margin:0 0 6px;letter-spacing:.3px}
-input[type=text],input[type=password],input[type=number],select,textarea{
-  width:100%;background:#0b0b12;border:1px solid var(--line);color:var(--txt);
-  padding:11px 13px;border-radius:11px;font-size:14px;font-family:var(--font);outline:none;transition:.16s}
-input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(109,94,252,.18)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
-.row.three{grid-template-columns:1fr 1fr 1fr}
-@media(max-width:620px){.row,.row.three{grid-template-columns:1fr}}
-.f{margin-bottom:14px}
-button{font-family:var(--font);cursor:pointer;border:0;border-radius:11px;font-weight:650;font-size:13.5px;transition:.16s}
-.btn{background:#1b1b26;color:var(--txt);border:1px solid var(--line);padding:11px 16px}
-.btn:hover{background:#23232f}
-.btn.primary{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border:0;
-  box-shadow:0 12px 30px -10px rgba(109,94,252,.75)}
-.btn.primary:hover{filter:brightness(1.12)}
-.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
-.btn.big{width:100%;padding:15px;font-size:15px}
-.sw{display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;padding:4px 0}
-.sw input{display:none}
-.track{width:46px;height:26px;border-radius:999px;background:#242432;position:relative;transition:.22s;flex:none}
-.knob{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.22s}
-.sw input:checked + .track{background:linear-gradient(135deg,var(--acc),var(--acc2))}
-.sw input:checked + .track .knob{left:23px}
-.sw .lbl{font-size:13.5px}
-.sw .lbl small{display:block;color:var(--dim);font-size:11.5px}
-.drop{border:1.5px dashed #2e2e40;border-radius:14px;padding:26px;text-align:center;color:var(--dim);
-  cursor:pointer;transition:.18s;background:#0b0b12}
-.drop:hover,.drop.over{border-color:var(--acc);background:rgba(109,94,252,.07);color:var(--txt)}
-.drop b{color:var(--txt);display:block;font-size:14px;margin-bottom:4px}
-.file{display:flex;align-items:center;gap:10px;background:#0b0b12;border:1px solid var(--line);
-  border-radius:10px;padding:9px 12px;margin-top:10px;font-size:13px}
-.file .sz{margin-left:auto;color:var(--dim);font-size:12px}
-.chk{font-size:12.8px;display:flex;gap:9px;padding:7px 0;align-items:flex-start;border-bottom:1px solid rgba(255,255,255,.04)}
-.chk:last-child{border:0}
-.chk i{font-style:normal;flex:none;width:17px;height:17px;border-radius:5px;display:grid;place-items:center;font-size:10.5px;margin-top:1px}
-.chk.ok i{background:rgba(46,204,135,.16);color:var(--ok)}
-.chk.warn i{background:rgba(255,193,77,.16);color:var(--warn)}
-.chk.err i{background:rgba(255,92,122,.16);color:var(--err)}
-.chk span b{color:#fff;font-weight:650}
-.steps{list-style:none;margin:0;padding:0}
-.steps li{display:flex;gap:12px;padding:9px 0;font-size:13.5px;color:var(--dim);align-items:center}
-.steps li .ic{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);flex:none;
-  display:grid;place-items:center;font-size:11px}
-.steps li.run{color:var(--txt)}
-.steps li.run .ic{border-color:var(--acc);color:var(--acc);animation:pulse 1.1s infinite}
-.steps li.done{color:var(--txt)}
-.steps li.done .ic{background:var(--ok);border-color:var(--ok);color:#06240f}
-.steps li.fail .ic{background:var(--err);border-color:var(--err);color:#2b0008}
-pre.log{background:#06060a;border:1px solid var(--line);border-radius:12px;padding:13px;max-height:270px;
-  overflow:auto;font:12px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;color:#b9b9cc;white-space:pre-wrap;margin:14px 0 0}
-pre.log .e{color:var(--err)} pre.log .w{color:var(--warn)} pre.log .s{color:var(--ok)} pre.log .t{color:#5b5b70}
-.phone{width:235px;height:460px;margin:0 auto;border-radius:30px;border:9px solid #1b1b24;background:#000;
-  position:relative;overflow:hidden;box-shadow:0 30px 60px -20px #000}
-.phone iframe{width:360px;height:705px;border:0;background:#fff;transform:scale(.6528);transform-origin:0 0}
-.phone .notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:84px;height:17px;
-  background:#1b1b24;border-radius:0 0 11px 11px;z-index:5}
-details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#0b0b12;margin-top:12px}
-summary{cursor:pointer;font-size:13.5px;font-weight:650;outline:none}
-details .body{font-size:12.8px;color:var(--dim);margin-top:10px}
-details .body b{color:var(--txt)}
-details .body li{margin-bottom:7px}
-code{background:#16161f;padding:1.5px 6px;border-radius:5px;font-size:12px;
-  font-family:ui-monospace,Menlo,monospace;color:#c9c3ff}
-a{color:#a79bff}
-.range{width:100%;accent-color:var(--acc)}
-.result{display:none;border:1px solid rgba(46,204,135,.35);background:linear-gradient(180deg,rgba(46,204,135,.1),transparent)}
-.result.show{display:block;animation:rise .4s ease}
-@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.mini{font-size:11.5px;color:var(--dim);margin-top:7px}
-.inline{display:flex;gap:10px;flex-wrap:wrap}
-.tag{font-size:11px;background:#1b1b26;border:1px solid var(--line);padding:3px 9px;border-radius:999px;color:var(--dim)}
-.gauge{font-size:11.5px;color:var(--dim);text-align:center;margin-top:10px}
-.gauge b.bad{color:var(--err)} .gauge b.good{color:var(--ok)}
-.banner{border:1px solid rgba(255,193,77,.4);background:rgba(255,193,77,.08);color:#ffd98a;
-  border-radius:12px;padding:11px 14px;font-size:12.5px;margin-bottom:18px;display:none}
-.banner.show{display:block}
+#errbar{
+  background:#fff3cd;color:#664d03;border-bottom:3px solid #ffc93c;
+  padding:10px 14px;font-size:.95rem;text-align:center;position:relative;z-index:200
+}
+#confetti{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:150}
+.wrap{max-width:900px;margin:0 auto;padding:14px 14px 50px;position:relative;z-index:2}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 2px 12px}
+.logo{font-size:1.5rem;font-weight:bold;text-shadow:2px 2px 0 #fff}
+.starbox{background:#fff;border-radius:999px;padding:8px 15px;font-size:1.1rem;box-shadow:0 4px 0 #0001;white-space:nowrap}
+.btn{border:0;cursor:pointer;font-family:inherit;font-weight:bold;color:#fff;background:var(--purple);
+  border-radius:18px;padding:14px 20px;font-size:1.05rem;box-shadow:0 6px 0 #0003}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #0003}
+.btn.small{padding:10px 14px;font-size:.92rem;border-radius:14px}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 5px 0 #0002}
+.btn.go{background:var(--good)}
+.btn.warn{background:var(--pink)}
+.screen{display:none}
+.screen.active{display:block;animation:pop .3s ease}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hello{background:#fff;border-radius:26px;padding:16px;box-shadow:var(--shadow);margin-bottom:16px;
+  display:flex;gap:14px;align-items:center}
+.face{font-size:3rem;cursor:pointer;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.card{background:var(--card);border-radius:24px;padding:14px;cursor:pointer;text-align:center;
+  box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card:active{transform:translateY(3px)}
+.card .emoji{font-size:2.5rem;display:block;line-height:1.1}
+.card .pat{font-size:1.9rem;font-weight:bold;margin:2px 0}
+.card .nm{font-size:.92rem;opacity:.75}
+.card .eg{font-size:.82rem;opacity:.6;margin-top:4px}
+.card .best{margin-top:6px;font-size:.92rem;min-height:1.2em}
+.ribbon{position:absolute;top:9px;right:-30px;background:var(--gold);color:#4a3b00;font-size:.68rem;
+  padding:3px 34px;transform:rotate(38deg);font-weight:bold}
+.gamebar{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.dots{display:flex;gap:6px;flex:1;flex-wrap:wrap}
+.dot{width:16px;height:16px;border-radius:50%;background:#ffffffcc;box-shadow:inset 0 0 0 2px #0001}
+.dot.ok{background:var(--good)}
+.dot.half{background:var(--gold)}
+.dot.no{background:var(--bad)}
+.dot.now{outline:3px solid var(--purple);outline-offset:2px}
+.panel{background:#fff;border-radius:28px;padding:18px;box-shadow:var(--shadow);text-align:center}
+.qtype{display:inline-block;background:var(--purple);color:#fff;border-radius:999px;padding:6px 16px;
+  font-size:.92rem;margin-bottom:4px}
+.tip{font-size:.92rem;background:#fff6d6;border-radius:14px;padding:8px 12px;display:inline-block;margin:8px auto}
+.wordline{font-size:9vw;letter-spacing:3px;margin:14px 0 6px;font-weight:bold}
+@media(min-width:620px){.wordline{font-size:3.4rem}}
+.blank{display:inline-block;min-width:1.5em;border-bottom:8px dashed var(--pink);color:var(--pink)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px;margin-top:14px}
+.opt{border:0;font-family:inherit;font-weight:bold;cursor:pointer;background:#f3f0ff;color:var(--ink);
+  border-radius:20px;padding:18px 8px;font-size:1.7rem;box-shadow:0 6px 0 #0002}
+.opt:active{transform:translateY(4px);box-shadow:0 2px 0 #0002}
+.opt.right{background:var(--good);color:#fff;animation:cheer .4s}
+.opt.wrong{background:var(--bad);color:#fff;animation:shake .35s}
+.opt[disabled]{opacity:.5;cursor:default}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+@keyframes cheer{50%{transform:scale(1.12)}}
+.slots,.tiles{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+.slot{width:52px;height:60px;border-radius:14px;background:#f6f4ff;border:3px dashed #c9bffd;
+  display:flex;align-items:center;justify-content:center;font-size:1.9rem;font-weight:bold}
+.slot.full{border-style:solid;background:#fff;border-color:var(--purple);cursor:pointer}
+.tile{width:52px;height:60px;border-radius:14px;border:0;font-family:inherit;font-size:1.9rem;
+  font-weight:bold;background:var(--gold);color:#4a3b00;box-shadow:0 6px 0 #0002;cursor:pointer}
+.tile:active{transform:translateY(4px);box-shadow:0 2px 0 #0002}
+.tile.used{visibility:hidden}
+.typebox{font-family:inherit;font-size:2rem;text-align:center;border:4px solid #c9bffd;border-radius:18px;
+  padding:10px;width:100%;max-width:340px;letter-spacing:3px;outline:none}
+.typebox:focus{border-color:var(--purple)}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.feedback{min-height:52px;margin-top:12px;font-size:1.2rem;font-weight:bold}
+.feedback.ok{color:var(--good)}
+.feedback.no{color:#e0564f}
+.answer{font-size:1.8rem;letter-spacing:3px;color:var(--purple)}
+.trophy{font-size:4.6rem;animation:bob 2s infinite}
+.bigstars{font-size:1.8rem;letter-spacing:3px;margin:8px 0}
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.45);
+  display:none;align-items:center;justify-content:center;padding:14px;z-index:180}
+.modal.open{display:flex}
+.modal .box{background:#fff;border-radius:24px;padding:18px;max-width:620px;width:100%;
+  max-height:88vh;overflow:auto;box-shadow:var(--shadow)}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed #ddd}
+.wordlist{font-size:.88rem;line-height:1.75}
+.wordlist b{display:inline-block;min-width:86px}
+footer{text-align:center;font-size:.82rem;opacity:.65;padding:16px}
 </style>
 <style id="__affit">
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -130,1310 +113,524 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
 </style>
 </head>
 <body>
+
+<div id="errbar">Loading the game... if this message stays here, JavaScript is switched off in this browser.</div>
+<canvas id="confetti"></canvas>
+
 <div class="wrap">
-
-<header class="top">
-  <div class="logo">⚡</div>
-  <div>
-    <h1>APK Forge</h1>
-    <div class="sub">Turn any HTML file into an installable Android APK — built in your own GitHub Actions runner.</div>
-  </div>
-  <div class="pill"><span class="dot" id="statusDot"></span><span id="statusTxt">Not connected</span></div>
-</header>
-
-<div class="banner" id="envBanner"></div>
-
-<div class="grid">
-<div class="col-main">
-
-  <!-- 1. GITHUB -->
-  <div class="card">
-    <h2><span class="num">1</span> Connect GitHub</h2>
-    <p class="hint">A <b>classic</b> personal access token with the <code>repo</code> and <code>workflow</code> scopes.
-      Create one at <a href="https://github.com/settings/tokens/new?scopes=repo,workflow&description=APK%20Forge" target="_blank" rel="noopener">github.com/settings/tokens</a>
-      (fine-grained tokens also work but cannot create new repos).</p>
-    <div class="f">
-      <label>Personal access token</label>
-      <div class="inline">
-        <input type="password" id="token" placeholder="ghp_… or github_pat_…" style="flex:1;min-width:220px" autocomplete="off" spellcheck="false">
-        <button class="btn" id="verifyBtn">Verify</button>
-      </div>
-    </div>
-    <div class="row">
-      <div><label>Builder repository name</label><input type="text" id="repo" value="apk-forge-builds" spellcheck="false"></div>
-      <div><label>Repository visibility</label>
-        <select id="vis">
-          <option value="public">Public — direct phone download (recommended)</option>
-          <option value="private">Private — download via this page only</option>
-        </select>
-      </div>
-    </div>
-    <label class="sw"><input type="checkbox" id="remember"><span class="track"><span class="knob"></span></span>
-      <span class="lbl">Remember token in this browser<small>Off = kept in memory for this tab only (safest)</small></span></label>
-    <label class="sw"><input type="checkbox" id="keepFiles"><span class="track"><span class="knob"></span></span>
-      <span class="lbl">Keep other files already in the repo<small>Off = each build commits a clean tree. Use a dedicated repo.</small></span></label>
-  </div>
-
-  <!-- 2. APP -->
-  <div class="card">
-    <h2><span class="num">2</span> App identity</h2>
-    <p class="hint">The package id is permanent — changing it later makes Android treat it as a different app.</p>
-    <div class="row">
-      <div><label>App name (home-screen label)</label><input type="text" id="appName" value="My Web App"></div>
-      <div><label>Package id</label><input type="text" id="pkgId" value="com.example.mywebapp" spellcheck="false"></div>
-    </div>
-    <div class="row three">
-      <div><label>Version name</label><input type="text" id="verName" value="1.0.0"></div>
-      <div><label>Version code</label><input type="number" id="verCode" value="1" min="1" step="1"></div>
-      <div><label>Build type</label>
-        <select id="buildType">
-          <option value="debug">Debug — always installable (recommended)</option>
-          <option value="release">Release — signed with a fresh key each build</option>
-        </select>
-      </div>
-    </div>
-    <div class="row three">
-      <div><label>Orientation</label>
-        <select id="orient"><option value="unspecified">Follow device</option><option value="portrait">Portrait lock</option><option value="landscape">Landscape lock</option></select>
-      </div>
-      <div><label>Background / status-bar colour</label><input type="text" id="themeColor" value="#101014" spellcheck="false"></div>
-      <div><label>Launcher icon (PNG, 512×512)</label>
-        <input type="file" id="iconFile" accept="image/png,image/*,.png" style="padding:8px;font-size:12px"></div>
+  <div class="top">
+    <div class="logo">&#11088; Spelling Stars</div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <div class="starbox" id="totalStars">&#11088; 0</div>
+      <button class="btn small ghost" data-act="grown-open">&#128105;&#8205;&#127979;</button>
     </div>
   </div>
 
-  <!-- 3. CONTENT -->
-  <div class="card">
-    <h2><span class="num">3</span> Your HTML</h2>
-    <p class="hint">Tap the box to pick your main HTML file (or drag &amp; drop on desktop). Add CSS/JS/images/fonts as
-      extra assets if your page links to them.</p>
-    <div class="drop" id="dropMain">
-      <b>Choose your main HTML file</b>it will be packaged as <code>index.html</code>
-      <input type="file" id="mainFile" accept="text/html,application/xhtml+xml,.html,.htm" hidden>
-    </div>
-    <div id="mainInfo"></div>
-    <div class="mini" id="pickHelp" style="display:none">If the picker greys out your file, use the
-      “Browse / Files” source rather than Recents, or pick it from Downloads.</div>
-    <div style="margin-top:14px">
-      <label>Extra assets (optional — folders supported on desktop)</label>
-      <div class="inline">
-        <button class="btn" id="addFilesBtn">Add files</button>
-        <button class="btn" id="addFolderBtn">Add folder</button>
-        <button class="btn" id="clearAssetsBtn">Clear</button>
+  <section id="home" class="screen active">
+    <div class="hello">
+      <div class="face" id="homeFace" data-act="face">&#129418;</div>
+      <div style="text-align:left">
+        <div style="font-size:1.2rem"><b>Hi speller!</b> Pick a club to play in.</div>
+        <div style="opacity:.7;font-size:.92rem">Each club teaches one special letter team. Collect stars!</div>
       </div>
-      <input type="file" id="assetFiles" multiple hidden>
-      <input type="file" id="assetFolder" multiple webkitdirectory hidden>
-      <div id="assetList"></div>
     </div>
-  </div>
+    <div class="grid" id="sessionGrid"></div>
+  </section>
 
-  <!-- 4. WATERMARK -->
-  <div class="card">
-    <h2><span class="num">4</span> Watermark banner</h2>
-    <p class="hint">A fixed banner pinned to the very bottom of the app that fades out as the user scrolls down.</p>
-    <label class="sw"><input type="checkbox" id="wmOn" checked><span class="track"><span class="knob"></span></span>
-      <span class="lbl">Enable watermark<small>Injected into the page just before &lt;/body&gt;</small></span></label>
-    <div id="wmOpts" style="margin-top:14px">
+  <section id="game" class="screen">
+    <div class="gamebar">
+      <button class="btn small ghost" data-act="map">&#11013; Map</button>
+      <div class="dots" id="dots"></div>
+      <div class="starbox" id="roundStars">&#11088; 0</div>
+    </div>
+    <div class="panel">
+      <div id="sessionHead" style="font-size:1.05rem;font-weight:bold"></div>
+      <div id="sessionTip" class="tip"></div>
+      <div id="qcard"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="row" id="controls"></div>
+    </div>
+  </section>
+
+  <section id="done" class="screen">
+    <div class="panel">
+      <div class="trophy" id="trophy">&#127942;</div>
+      <h2 id="doneTitle">Brilliant!</h2>
+      <div class="bigstars" id="doneStars"></div>
+      <p id="doneMsg" style="font-size:1.05rem"></p>
+      <div id="missedBox" style="font-size:.98rem"></div>
       <div class="row">
-        <div><label>Banner text</label><input type="text" id="wmText" value="Built with APK Forge"></div>
-        <div><label>Optional link (tapping opens it)</label><input type="text" id="wmLink" placeholder="https://…" spellcheck="false"></div>
+        <button class="btn go" data-act="again">&#128257; Play again</button>
+        <button class="btn ghost" data-act="map">&#128506; Back to map</button>
       </div>
-      <div class="row three">
-        <div><label>Fade distance — <span id="wmFadeV">320</span>px of scroll</label>
-          <input type="range" class="range" id="wmFade" min="60" max="1200" step="20" value="320"></div>
-        <div><label>Minimum opacity — <span id="wmMinV">0.00</span></label>
-          <input type="range" class="range" id="wmMin" min="0" max="1" step="0.05" value="0"></div>
-        <div><label>Style</label>
-          <select id="wmStyle">
-            <option value="gradient">Gradient bar</option>
-            <option value="glass">Frosted glass</option>
-            <option value="solid">Solid dark</option>
-          </select></div>
-      </div>
-      <label class="sw"><input type="checkbox" id="wmPad" checked><span class="track"><span class="knob"></span></span>
-        <span class="lbl">Reserve space at page bottom<small>Stops the banner covering your last line of content</small></span></label>
     </div>
-  </div>
+  </section>
 
-  <!-- 5. SCREEN FIT -->
-  <div class="card">
-    <h2><span class="num">5</span> Screen fit</h2>
-    <p class="hint">Prevents the most common cause of a broken-looking APK: content wider than the phone.
-      The preview renders at a true 360 px phone width and measures real overflow.</p>
+  <footer>Made for brilliant 7-year-old spellers - works offline</footer>
+</div>
+
+<div class="modal" id="grownModal">
+  <div class="box">
+    <h2 style="margin-top:0">&#128105;&#8205;&#127979; Grown-ups corner</h2>
+    <div class="sw"><span>&#128266; Sound effects</span><button class="btn small" id="tglSound" data-act="tgl-sound">ON</button></div>
+    <div class="sw"><span>&#128483; Spoken words</span><button class="btn small" id="tglVoice" data-act="tgl-voice">ON</button></div>
+    <div class="sw"><span>&#128034; Slow voice</span><button class="btn small" id="tglSlow" data-act="tgl-slow">OFF</button></div>
+    <p style="font-size:.9rem;background:#f3f0ff;padding:10px;border-radius:14px">
+      Each club drills one grapheme through 4 activities: choose the missing letters, spot the correct
+      spelling, build the word from tiles after hearing it, and free typing (with a look-cover-write-check
+      Peek button). A first wrong answer gives a friendly retry; a second shows and reads the correct word.
+      Stars are only given for first-try answers. 8 questions is about 4 minutes.
+    </p>
+    <h3>Word lists</h3>
+    <div class="wordlist" id="wordlist"></div>
     <div class="row">
-      <div><label>Fit mode</label>
-        <select id="fitMode">
-          <option value="safe" selected>Safe — add viewport tag + responsive media (recommended)</option>
-          <option value="strict">Strict — also cap every element and make wide tables scroll</option>
-          <option value="off">Off — ship my HTML byte-for-byte</option>
-        </select>
-      </div>
-      <div><label>&nbsp;</label>
-        <label class="sw"><input type="checkbox" id="fitCover" checked><span class="track"><span class="knob"></span></span>
-          <span class="lbl">Respect notches &amp; gesture bar<small>Adds <code>viewport-fit=cover</code> + safe-area padding</small></span></label>
-      </div>
+      <button class="btn warn" data-act="reset">&#129529; Reset progress</button>
+      <button class="btn ghost" data-act="grown-close">Close</button>
     </div>
-    <div class="mini">The app is <b>not</b> edge-to-edge: Android lays the WebView out below the status bar and above
-      the navigation bar, so nothing slides under a notch. Vertical bleed is impossible — horizontal bleed only happens
-      if your own CSS is wider than the screen.</div>
   </div>
-
-  <!-- 6. BUILD -->
-  <div class="card">
-    <h2><span class="num">6</span> Build</h2>
-    <ul class="steps" id="steps">
-      <li data-k="prep"><span class="ic">1</span>Validate inputs &amp; token</li>
-      <li data-k="repo"><span class="ic">2</span>Create / open builder repository</li>
-      <li data-k="push"><span class="ic">3</span>Commit workflow + your files</li>
-      <li data-k="disp"><span class="ic">4</span>Dispatch the build workflow</li>
-      <li data-k="wait"><span class="ic">5</span>Compile APK on GitHub runners</li>
-      <li data-k="get"><span class="ic">6</span>Publish &amp; fetch the APK</li>
-    </ul>
-    <div class="inline" style="margin-top:14px">
-      <button class="btn primary big" id="buildBtn" style="flex:1">⚡ Build my APK</button>
-    </div>
-    <pre class="log" id="log"><span class="t">Ready. Logs appear here.</span></pre>
-  </div>
-
-  <div class="card result" id="result">
-    <h2 style="color:var(--ok)">✓ APK ready</h2>
-    <p class="hint" id="resultMeta"></p>
-    <div class="inline" id="resultBtns"></div>
-    <div class="mini">On the phone: open the link → Download → tap the file → allow <b>“Install unknown apps”</b> for your
-      browser when prompted. Debug-signed APKs install fine; Play Protect may show a “scan” prompt — choose <b>Install anyway</b>.</div>
-  </div>
-
-  <details>
-    <summary>Known failure modes this tool already handles</summary>
-    <div class="body"><ul>
-      <li><b>Network calls blocked inside the APK</b> — content is served from <code>https://appassets.androidplatform.net/</code> via <code>WebViewAssetLoader</code>, not <code>file://</code>, so <code>fetch</code>, CORS and storage behave like a normal website.</li>
-      <li><b>File picker greys out every file</b> — <code>accept</code> uses real MIME types, not bare extensions.</li>
-      <li><b>Download links do nothing in a WebView</b> — a <code>DownloadListener</code> hands http(s) downloads to the system browser/manager.</li>
-      <li><b>sdkmanager “Failed to find package 'tools'”</b> — the obsolete <code>setup-android</code> action is gone; the runner's SDK is used directly with an explicit <code>--sdk_root</code>.</li>
-      <li><b>“SDK location not found”</b> — <code>local.properties</code> and <code>ANDROID_HOME</code> are written before Gradle runs.</li>
-      <li><b>Content wider than the screen</b> — measured live at 360 px and flagged before you waste a build.</li>
-      <li><b>Missing viewport meta tag</b> — injected automatically.</li>
-      <li><b>Notch / gesture-bar overlap</b> — <code>viewport-fit=cover</code> plus safe-area padding.</li>
-      <li><b>Missing <code>workflow</code> scope</b> — checked before anything is pushed.</li>
-      <li><b>“Workflow does not exist”</b> on first run — dispatch is retried with backoff.</li>
-      <li><b>Unsigned release APKs won't install</b> — debug default; release auto-signed.</li>
-      <li><b>Artifact ZIPs need auth</b> — a GitHub Release with the raw <code>.apk</code> is published too.</li>
-      <li><b>UTF-8 breakage</b> — files base64-encoded from raw bytes.</li>
-      <li><b>Invalid package ids</b> rejected before the build starts.</li>
-      <li><b>Stale assets</b> — each build commits a clean tree by default.</li>
-      <li><b>Blank white app</b> — JS, DOM storage and wide-viewport enabled; load errors render a readable page.</li>
-      <li><b>Back button exits instantly</b> — hardware back navigates WebView history first.</li>
-      <li><b>Rotation reloads the page</b> — handled by <code>configChanges</code>.</li>
-      <li><b>API rate limiting</b> — polling backs off and reports the reset time.</li>
-    </ul></div>
-  </details>
-</div>
-
-<!-- SIDEBAR -->
-<div class="col-side">
-  <div class="card">
-    <h2>Live preview — 360 px phone</h2>
-    <p class="hint">Scroll inside the phone to watch the watermark fade.</p>
-    <div class="phone"><div class="notch"></div><iframe id="preview" sandbox="allow-scripts"></iframe></div>
-    <div class="gauge" id="gauge">Measuring width…</div>
-  </div>
-  <div class="card">
-    <h2>Preflight</h2>
-    <div id="checks"><div class="chk warn"><i>!</i><span>Load a token and an HTML file to run checks.</span></div></div>
-  </div>
-  <div class="card">
-    <h2>Build recipe</h2>
-    <div class="inline">
-      <span class="tag">JDK 17</span><span class="tag">Gradle 8.7</span><span class="tag">AGP 8.4</span>
-      <span class="tag">compileSdk 34</span><span class="tag">minSdk 23</span><span class="tag">AssetLoader HTTPS</span>
-    </div>
-    <div class="mini">A native WebView shell serving your files over a real HTTPS origin — fully offline-capable,
-      but with working CORS, storage and file pickers. Typical build: 3–6 minutes.</div>
-  </div>
-</div>
-</div>
 </div>
 
 <script>
-/* ────────────────────────── helpers ────────────────────────── */
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const human=b=>b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':(b/1048576).toFixed(2)+' MB';
-
-function log(msg,cls=''){
-  const el=$('#log');
-  const t=new Date().toLocaleTimeString();
-  el.innerHTML+=`\n<span class="t">${t}</span>  <span class="${cls}">${esc(msg)}</span>`;
-  el.scrollTop=el.scrollHeight;
+/* ---------- crash reporter: show problems instead of a blank page ---------- */
+function fail(msg){
+  var b=document.getElementById('errbar');
+  if(b){ b.style.display='block'; b.innerHTML='&#9888; '+msg; }
 }
-function status(txt,cls){ $('#statusTxt').textContent=txt; $('#statusDot').className='dot '+(cls||''); }
-function step(k,s){ const li=document.querySelector(`#steps li[data-k="${k}"]`); if(!li)return;
-  li.className=s; li.querySelector('.ic').textContent = s==='done'?'✓':s==='fail'?'✕':[...li.parentNode.children].indexOf(li)+1; }
-function resetSteps(){ $$('#steps li').forEach((li,i)=>{li.className='';li.querySelector('.ic').textContent=i+1;}); }
+window.onerror=function(m,src,line){ fail('Script error: '+m+' (line '+line+')'); };
 
-function b64(bytes){
-  let bin='',chunk=0x8000;
-  for(let i=0;i<bytes.length;i+=chunk) bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+chunk));
-  return btoa(bin);
-}
-const enc=new TextEncoder();
-const readBytes=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(new Uint8Array(r.result));r.onerror=rej;r.readAsArrayBuffer(f);});
-const readText=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsText(f,'utf-8');});
+/* ---------- DATA ---------- */
+var DATA=[
+ {id:'ch',pat:'ch',emoji:'\uD83D\uDC35',name:'Chatty Chimp',
+  tip:'"ch" says /ch/ - like in chip and lunch.',conf:['sh','th','tch','j'],
+  words:['chip','chop','chin','chat','chess','chick','cheese','much','rich','lunch','bench','church']},
+ {id:'sh',pat:'sh',emoji:'\uD83D\uDC11',name:'Shiny Sheep',
+  tip:'"sh" says /sh/ - the quiet sound: shhh!',conf:['ch','th','s','ss'],
+  words:['ship','shop','shed','shell','fish','wish','dish','brush','crash','shark','shut','splash']},
+ {id:'th',pat:'th',emoji:'\uD83E\uDDB7',name:'Thumbs Up',
+  tip:'"th" - poke your tongue out a tiny bit!',conf:['ch','sh','f','v'],
+  words:['thin','this','that','then','with','bath','moth','path','think','three','cloth','teeth']},
+ {id:'ou',pat:'ou',emoji:'\uD83D\uDC2D',name:'Loud Mouse',
+  tip:'"ou" says /ow/ - a loud shout in a house.',conf:['ow','oo','au','aw'],
+  words:['out','loud','cloud','round','found','sound','shout','mouth','south','house','mouse','proud']},
+ {id:'ow',pat:'ow',emoji:'\uD83E\uDD89',name:'Wow Owl',
+  tip:'"ow" often ends a word: cow, now, how!',conf:['ou','oa','au','oi'],
+  words:['owl','cow','how','now','down','town','brown','clown','crown','growl','flower','power']},
+ {id:'ie',pat:'ie',emoji:'\uD83E\uDD67',name:'Pie in the Sky',
+  tip:'"ie" can say /igh/ - pie, tie, flies.',conf:['igh','y','ei','ye'],
+  words:['pie','tie','lie','die','flies','cries','tries','fries','dries','dried','spied','replied']},
+ {id:'oo1',pat:'oo',emoji:'\uD83C\uDF19',name:'Moon Zoo',
+  tip:'Long "oo" - a big round oooo sound!',conf:['u','ue','ew','o'],
+  words:['moon','zoo','food','pool','room','boot','roof','cool','spoon','broom','tooth','balloon']},
+ {id:'oo2',pat:'oo',emoji:'\uD83D\uDCDA',name:'Good Book',
+  tip:'Short "oo" - a quick oo, like book and foot.',conf:['u','ou','oul','ue'],
+  words:['book','look','cook','took','good','wood','hood','foot','wool','hook','stood','shook']},
+ {id:'aw',pat:'aw',emoji:'\uD83D\uDC3E',name:'Yawning Paw',
+  tip:'"aw" says /or/ - saw, paw, yawn. Big yawn!',conf:['or','au','ar','oa'],
+  words:['saw','paw','jaw','law','raw','claw','draw','straw','crawl','lawn','dawn','yawn']},
+ {id:'ck',pat:'ck',emoji:'\uD83E\uDD86',name:'Quack Duck',
+  tip:'Short vowel then /k/ at the end? Use "ck"!',conf:['k','c','cc','ke'],
+  words:['duck','pack','sock','kick','rock','lock','black','stick','clock','truck','neck','brick']},
+ {id:'ee',pat:'ee',emoji:'\uD83D\uDC1D',name:'Deep Sea Bee',
+  tip:'"ee" says /ee/ - see the green tree!',conf:['ea','ie','e','ey'],
+  words:['see','bee','tree','feet','keep','green','sleep','sheep','queen','street','sweet','three']},
+ {id:'ai',pat:'ai',emoji:'\uD83D\uDE82',name:'Rainy Train',
+  tip:'"ai" says /ay/ in the MIDDLE of a word.',conf:['ay','a','ei','ae'],
+  words:['rain','train','pain','main','sail','tail','nail','paint','chain','snail','brain','afraid']},
+ {id:'ar',pat:'ar',emoji:'\u2B50',name:'Star Car',
+  tip:'"ar" says /ar/ - like a pirate: arrr!',conf:['or','a','er','ir'],
+  words:['car','star','park','dark','farm','arm','hard','sharp','yard','party','garden','market']},
+ {id:'or',pat:'or',emoji:'\u26A1',name:'Storm Fork',
+  tip:'"or" says /or/ - a short morning storm.',conf:['ar','aw','ur','oar'],
+  words:['for','fork','horn','corn','sort','short','storm','north','thorn','sport','morning','forty']},
+ {id:'cork',pat:'c',emoji:'\uD83D\uDC31',name:'Cat or Kite?',mixed:true,
+  tip:'Rule: use "c" before a, o, u - use "k" before e and i.',conf:['c','k'],
+  words:[{w:'cat',p:'c'},{w:'cup',p:'c'},{w:'cot',p:'c'},{w:'cold',p:'c'},{w:'come',p:'c'},{w:'card',p:'c'},
+         {w:'corn',p:'c'},{w:'curl',p:'c'},{w:'kit',p:'k'},{w:'kid',p:'k'},{w:'king',p:'k'},{w:'kept',p:'k'},
+         {w:'kiss',p:'k'},{w:'keep',p:'k'},{w:'kind',p:'k'},{w:'key',p:'k'}]},
+ {id:'mix',pat:'*',emoji:'\uD83C\uDFAA',name:'Mixed Challenge',challenge:true,
+  tip:'Words from EVERY club. Super speller time!',conf:[],words:[]}
+];
 
-/* ────────────────────────── environment sniffing ────────────────────────── */
-const ENV={
-  isFile: location.protocol==='file:',
-  inApp:  location.hostname==='appassets.androidplatform.net',
-  android:/Android/i.test(navigator.userAgent)
-};
-(function(){
-  const b=$('#envBanner');
-  if(ENV.isFile && ENV.android){
-    b.innerHTML='⚠️ This page is running from a <code>file://</code> URL inside an old APK shell. '+
-      'Network requests to GitHub are blocked by Android, so the token can never verify. '+
-      'Rebuild this builder with the current version (it serves content over HTTPS), or just use a normal browser.';
-    b.classList.add('show');
-  } else if(ENV.inApp){
-    b.innerHTML='📱 Running inside an APK Forge app over HTTPS — token verification, file picking and downloads are all enabled.';
-    b.classList.add('show');
-  }
-  if(ENV.android) $('#pickHelp').style.display='block';
-})();
+/* ---------- small helpers ---------- */
+function el(id){ return document.getElementById(id); }
+function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+function norm(entry,ses){ return (typeof entry==='string') ? {w:entry,p:ses.pat,ses:ses} : {w:entry.w,p:entry.p,ses:ses}; }
 
-/* ────────────────────────── state ────────────────────────── */
-const S={ token:'', user:null, scopes:[], fineGrained:false,
-          mainFile:null, mainText:'', assets:[], icon:null, overflow:null };
+/* ---------- saved progress ---------- */
+var KEY='spellingStars_v2';
+var save={best:{},sound:true,voice:true,slow:false};
+try{ var raw=localStorage.getItem(KEY); if(raw){ var s=JSON.parse(raw); for(var k in s) save[k]=s[k]; } }catch(e){}
+function persist(){ try{ localStorage.setItem(KEY,JSON.stringify(save)); }catch(e){} }
 
-/* ────────────────────────── GitHub API ────────────────────────── */
-async function gh(path,opts={}){
-  let res;
+/* ---------- sound ---------- */
+var actx=null;
+function beep(freqs,type,dur,vol){
+  if(!save.sound) return;
+  type=type||'sine'; dur=dur||.14; vol=vol||.22;
   try{
-    res=await fetch('https://api.github.com'+path,{
-      ...opts,
-      headers:{
-        'Authorization':'Bearer '+S.token,
-        'Accept':'application/vnd.github+json',
-        'X-GitHub-Api-Version':'2022-11-28',
-        ...(opts.body?{'Content-Type':'application/json'}:{}) ,
-        ...(opts.headers||{})
-      }
-    });
-  }catch(netErr){
-    let m='Network request failed: '+netErr.message+'.';
-    if(ENV.isFile) m+=' This page is loaded from a file:// URL, which Android blocks from making cross-origin requests. Rebuild the app with the current APK Forge, or open this file in a browser.';
-    else m+=' Check your internet connection.';
-    const e=new Error(m); e.status=0; throw e;
-  }
-  if(res.status===204) return {__ok:true,__headers:res.headers};
-  const txt=await res.text();
-  let data; try{ data=txt?JSON.parse(txt):{}; }catch(e){ data={raw:txt}; }
-  if(!res.ok){
-    const rem=res.headers.get('x-ratelimit-remaining');
-    let m=data.message||('HTTP '+res.status);
-    if(res.status===401) m='Token rejected (401). It is wrong, expired, or revoked.';
-    if(res.status===403 && rem==='0'){
-      const reset=new Date(+res.headers.get('x-ratelimit-reset')*1000).toLocaleTimeString();
-      m=`Rate limit exhausted. Resets at ${reset}.`;
-    } else if(res.status===403) m='Forbidden (403): '+m+' — the token most likely lacks the required permission.';
-    if(res.status===404) m='Not found (404): '+path+' — missing resource, or the token cannot see it.';
-    if(data.errors) m+=' | '+data.errors.map(e=>e.message||e.code+' on '+e.field).join('; ');
-    const err=new Error(m); err.status=res.status; err.data=data; throw err;
-  }
-  data.__headers=res.headers;
-  return data;
+    var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+    actx=actx||new AC(); if(actx.state==='suspended') actx.resume();
+    var t0=actx.currentTime;
+    for(var i=0;i<freqs.length;i++){
+      var o=actx.createOscillator(), g=actx.createGain();
+      o.type=type; o.frequency.value=freqs[i];
+      g.gain.setValueAtTime(.0001,t0+i*dur);
+      g.gain.exponentialRampToValueAtTime(vol,t0+i*dur+.02);
+      g.gain.exponentialRampToValueAtTime(.0001,t0+i*dur+dur);
+      o.connect(g); g.connect(actx.destination);
+      o.start(t0+i*dur); o.stop(t0+i*dur+dur+.05);
+    }
+  }catch(e){}
 }
+function sndGood(){ beep([660,880,1320],'sine',.12); }
+function sndBad(){ beep([320,240],'triangle',.17,.16); }
+function sndTap(){ beep([720],'square',.05,.08); }
+function sndWin(){ beep([523,659,784,1047,1319],'sine',.13); }
 
-async function verifyToken(){
-  S.token=$('#token').value.trim();
-  if(!S.token){ status('No token','err'); log('Enter a token first.','e'); return false; }
-  status('Verifying…','busy');
+/* ---------- voice ---------- */
+var voices=[];
+function loadVoices(){ try{ voices=window.speechSynthesis?speechSynthesis.getVoices():[]; }catch(e){ voices=[]; } }
+try{ if(window.speechSynthesis){ loadVoices(); speechSynthesis.onvoiceschanged=loadVoices; } }catch(e){}
+function bestVoice(){
+  if(!voices.length) return null;
+  var i;
+  for(i=0;i<voices.length;i++) if(/en-GB/i.test(voices[i].lang)&&/female|kate|serena|sonia|libby/i.test(voices[i].name)) return voices[i];
+  for(i=0;i<voices.length;i++) if(/en-GB/i.test(voices[i].lang)) return voices[i];
+  for(i=0;i<voices.length;i++) if(/^en/i.test(voices[i].lang)) return voices[i];
+  return voices[0];
+}
+function say(text,rate){
+  if(!save.voice) return;
   try{
-    const u=await gh('/user');
-    S.user=u.login;
-    const sc=u.__headers.get('x-oauth-scopes');
-    S.fineGrained = sc===null;
-    S.scopes = sc?sc.split(',').map(s=>s.trim()).filter(Boolean):[];
-    status('@'+u.login,'ok');
-    log('Authenticated as '+u.login+(S.fineGrained?' (fine-grained token)':' — scopes: '+(S.scopes.join(', ')||'none')),'s');
-    if($('#remember').checked) localStorage.setItem('apkforge_token',S.token);
-    else sessionStorage.setItem('apkforge_token',S.token);
-    preflight();
-    return true;
-  }catch(e){ status('Auth failed','err'); log(e.message,'e'); preflight(); return false; }
+    if(!window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text);
+    u.rate=(save.slow?(rate||.85)*.7:(rate||.85)); u.pitch=1.15;
+    var v=bestVoice(); if(v) u.voice=v;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function sayWord(w){ say(w,.78); }
+function spellOut(w){ say(w.split('').join(' , ')+' . '+w,.7); }
+
+/* ---------- confetti ---------- */
+var cvs,cx,parts=[],raf=null;
+function sizeC(){ if(!cvs) return; cvs.width=window.innerWidth; cvs.height=window.innerHeight; }
+function confetti(n){
+  if(!cx) return;
+  var CC=['#ff6b6b','#ffc93c','#28c76f','#8b5cf6','#ff7eb6','#36c5f0'];
+  for(var i=0;i<(n||70);i++) parts.push({x:Math.random()*cvs.width,y:-20-Math.random()*200,
+    r:7+Math.random()*9,c:CC[i%CC.length],vy:2.5+Math.random()*4,vx:-1.6+Math.random()*3.2,
+    a:Math.random()*6,va:-.25+Math.random()*.5});
+  if(!raf) raf=requestAnimationFrame(tickC);
+}
+function tickC(){
+  cx.clearRect(0,0,cvs.width,cvs.height);
+  for(var i=0;i<parts.length;i++){ var p=parts[i];
+    p.x+=p.vx;p.y+=p.vy;p.a+=p.va;
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;
+    cx.fillRect(-p.r/2,-p.r/2,p.r,p.r*.62);cx.restore(); }
+  parts=parts.filter(function(p){return p.y<cvs.height+40;});
+  if(parts.length) raf=requestAnimationFrame(tickC);
+  else { raf=null; cx.clearRect(0,0,cvs.width,cvs.height); }
 }
 
-/* ────────────────────────── validation / preflight ────────────────────────── */
-const JAVA_KW=new Set(['abstract','assert','boolean','break','byte','case','catch','char','class','const','continue','default','do','double','else','enum','extends','final','finally','float','for','goto','if','implements','import','instanceof','int','interface','long','native','new','package','private','protected','public','return','short','static','strictfp','super','switch','synchronized','this','throw','throws','transient','try','void','volatile','while','true','false','null']);
+/* ---------- state ---------- */
+var state={ses:null,q:[],i:0,stars:0,tries:0,locked:false,picked:[],missed:[]};
+var TYPES=['gap','choose','build','type'];
 
-function validPkg(p){
-  if(!/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/.test(p)) return 'must be lowercase, at least two dot-separated parts, e.g. com.example.app';
-  if(p.split('.').some(s=>JAVA_KW.has(s))) return 'contains a reserved Java keyword';
-  return null;
+function showScreen(id){
+  all('.screen').forEach(function(s){ s.className='screen'; });
+  var t=el(id); if(t) t.className='screen active';
+  window.scrollTo(0,0);
 }
-const validRepo=r=>/^[A-Za-z0-9._-]{1,100}$/.test(r);
-
-function preflight(){
-  const c=[];
-  const add=(lvl,html)=>c.push(`<div class="chk ${lvl}"><i>${lvl==='ok'?'✓':lvl==='warn'?'!':'✕'}</i><span>${html}</span></div>`);
-
-  if(ENV.isFile) add('err','Running from <code>file://</code> — Android blocks network calls from this origin. Use a browser or a current-version APK.');
-  if(!S.user) add('err','No verified token yet — press <b>Verify</b>.');
-  else {
-    add('ok','Signed in as <b>'+esc(S.user)+'</b>.');
-    if(S.fineGrained) add('warn','Fine-grained token: needs <b>Contents</b>, <b>Actions</b> and <b>Workflows</b> = Read&amp;write, and it <b>cannot create a repo</b> — create <code>'+esc($('#repo').value)+'</code> manually first.');
-    else{
-      S.scopes.includes('repo')?add('ok','Scope <code>repo</code> present.'):add('err','Missing scope <code>repo</code> — cannot write files.');
-      S.scopes.includes('workflow')?add('ok','Scope <code>workflow</code> present.'):add('err','Missing scope <code>workflow</code> — GitHub will reject the workflow file.');
-    }
-  }
-  validRepo($('#repo').value.trim())?add('ok','Repository name is valid.'):add('err','Repository name may only contain letters, digits, <code>.</code>, <code>-</code>, <code>_</code>.');
-  const pe=validPkg($('#pkgId').value.trim());
-  pe?add('err','Package id invalid — '+pe+'.'):add('ok','Package id is valid.');
-  if(/^com\.example\./.test($('#pkgId').value.trim())) add('warn','<code>com.example.*</code> is fine for sideloading but is rejected by Google Play.');
-  (/^#[0-9a-fA-F]{6}$/.test($('#themeColor').value.trim()))?add('ok','Theme colour is a valid hex.'):add('err','Theme colour must look like <code>#101014</code>.');
-  Number.isInteger(+$('#verCode').value) && +$('#verCode').value>0 ? add('ok','Version code is a positive integer.') : add('err','Version code must be a whole number ≥ 1.');
-
-  if(!S.mainFile) add('err','No HTML file selected.');
-  else{
-    add('ok','Main file <b>'+esc(S.mainFile.name)+'</b> ('+human(S.mainFile.size)+').');
-    if(S.mainFile.size>8*1024*1024) add('warn','Over 8 MB — upload will be slow and the APK large.');
-    const t=S.mainText;
-    if(!/<\/body>/i.test(t)) add('warn','No <code>&lt;/body&gt;</code> tag found — the watermark will be appended at the end of the document instead.');
-    if(!/<meta[^>]+viewport/i.test(t)){
-      if($('#fitMode').value==='off') add('err','No viewport meta tag and Screen fit is <b>Off</b> — the page will render at 980 px and look microscopic. Switch to Safe.');
-      else add('ok','No viewport tag in your file — one is being injected automatically.');
-    } else add('ok','Viewport meta tag present.');
-    const extRefs=(t.match(/(?:src|href)\s*=\s*["'](?!https?:|data:|#|mailto:|tel:|\/\/)([^"']+)["']/gi)||[]).length;
-    if(extRefs>0 && S.assets.length===0) add('warn',extRefs+' relative file reference(s) found but no extra assets added — those will 404 inside the app.');
-    else if(S.assets.length) add('ok',S.assets.length+' extra asset file(s) queued.');
-    if(typeof S.overflow==='number'){
-      if(S.overflow>2) add('err','Content overflows a 360 px phone by ~<b>'+S.overflow+'px</b> — it <b>will</b> bleed off screen. Switch Screen fit to <b>Strict</b>, or find the fixed-width element.');
-      else add('ok','No horizontal overflow at 360 px — fits a real phone.');
-    }
-    if(/localStorage|indexedDB/.test(t)) add('ok','Local storage APIs detected — DOM storage is enabled and works on the HTTPS origin.');
-    if(/navigator\.(geolocation|mediaDevices)/.test(t)) add('warn','Geolocation/camera APIs detected — these need runtime permissions not included in this shell.');
-  }
-  if($('#buildType').value==='release') add('warn','Release builds are signed with a <b>newly generated key each time</b>, so a later build cannot upgrade an installed one. Use Debug unless you know you need Release.');
-  if($('#vis').value==='private') add('warn','Private repo: the release link will not work in your phone browser — download the APK here and transfer it.');
-  else add('ok','Public repo: the release URL opens straight on your phone.');
-  $('#checks').innerHTML=c.join('');
+function totalStars(){ var n=0; for(var k in save.best) n+=save.best[k]; return n; }
+function renderHome(){
+  var g=el('sessionGrid'); if(!g) return;
+  var html='';
+  DATA.forEach(function(s){
+    var best=save.best[s.id]||0;
+    var eg=s.challenge?'all the clubs!':s.words.slice(0,3).map(function(w){return typeof w==='string'?w:w.w;}).join(' - ');
+    html+='<div class="card" data-act="open" data-id="'+s.id+'">'+
+      (best>=8?'<div class="ribbon">PERFECT</div>':'')+
+      '<span class="emoji">'+s.emoji+'</span>'+
+      '<div class="pat">'+(s.challenge?'\u2605':'"'+(s.mixed?'c / k':s.pat)+'"')+'</div>'+
+      '<div class="nm">'+s.name+'</div><div class="eg">'+eg+'</div>'+
+      '<div class="best">'+(best?new Array(best+1).join('\u2B50'):'<span style="opacity:.4">not played yet</span>')+'</div></div>';
+  });
+  g.innerHTML=html;
+  el('totalStars').innerHTML='\u2B50 '+totalStars();
 }
 
-/* ────────────────────────── screen-fit injection ────────────────────────── */
-function fitSnippet(){
-  const mode=$('#fitMode').value;
-  if(mode==='off') return '';
-  let css=`
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-html,body{max-width:100%;overflow-x:hidden}
-body{overflow-wrap:break-word;word-wrap:break-word}
-img,video,svg,canvas,iframe,embed,object{max-width:100%;height:auto}
-pre,code,kbd,samp{white-space:pre-wrap;word-break:break-word}
-`;
-  if($('#fitCover').checked)
-    css+=`body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}\n`;
-  if(mode==='strict') css+=`
-*,*::before,*::after{box-sizing:border-box}
-body *{max-width:100%}
-table{display:block;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
-[width]{max-width:100%!important;height:auto}
-`;
-  return '<style id="__affit">'+css+'</style>';
-}
-
-function injectFit(html){
-  if($('#fitMode').value==='off') return html;
-  const vpRe=/<meta[^>]+name\s*=\s*["']?viewport["']?[^>]*>/i;
-  const want='width=device-width, initial-scale=1, viewport-fit=cover';
-  let out=html;
-  const found=out.match(vpRe);
-  if(!found){
-    const tag='<meta name="viewport" content="'+want+'">';
-    if(/<head[^>]*>/i.test(out))      out=out.replace(/<head[^>]*>/i,m=>m+'\n'+tag);
-    else if(/<html[^>]*>/i.test(out)) out=out.replace(/<html[^>]*>/i,m=>m+'\n<head>'+tag+'</head>');
-    else                              out=tag+'\n'+out;
-  }else if($('#fitCover').checked && !/viewport-fit/i.test(found[0])){
-    out=out.replace(vpRe,m=>m.replace(/content\s*=\s*(["'])([^"']*)\1/i,
-      (x,q,v)=>'content='+q+v.trim().replace(/,$/,'')+', viewport-fit=cover'+q));
-  }
-  const s=fitSnippet();
-  if(s) out=/<\/head\s*>/i.test(out)?out.replace(/<\/head\s*>/i,s+'\n</head>'):s+'\n'+out;
+/* ---------- round building ---------- */
+function allWords(){
+  var out=[];
+  DATA.forEach(function(s){ if(!s.challenge) s.words.forEach(function(w){ out.push(norm(w,s)); }); });
   return out;
 }
-
-/* ────────────────────────── watermark injection ────────────────────────── */
-function watermarkSnippet(){
-  if(!$('#wmOn').checked) return '';
-  const text=$('#wmText').value||'';
-  const link=$('#wmLink').value.trim();
-  const fade=+$('#wmFade').value, min=+$('#wmMin').value, pad=$('#wmPad').checked?1:0;
-  const style=$('#wmStyle').value;
-  const bg = style==='gradient' ? 'background:linear-gradient(90deg,#6d5efc 0%,#b14cff 100%);color:#fff;'
-          : style==='glass'    ? 'background:rgba(16,16,22,.62);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;border-top:1px solid rgba(255,255,255,.14);'
-                               : 'background:#101016;color:#f0f0f6;border-top:1px solid rgba(255,255,255,.1);';
-  const inner = link ? '<a href="'+esc(link)+'" target="_blank" rel="noopener">'+esc(text)+'</a>' : esc(text);
-
-  return [
-'<!-- APK Forge watermark -->',
-'<style>',
-'#__afwm{position:fixed;left:0;right:0;bottom:0;z-index:2147483647;display:flex;align-items:center;',
-'justify-content:center;gap:.5em;padding:10px 14px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));',
-'font:600 12px/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:.35px;',
-'text-align:center;pointer-events:none;will-change:opacity,transform;transition:opacity .12s linear;',
-'max-width:100%;box-sizing:border-box;box-shadow:0 -8px 24px rgba(0,0,0,.28);'+bg+'}',
-'#__afwm a{color:inherit;text-decoration:none;pointer-events:auto}',
-'@media print{#__afwm{display:none}}',
-'</style>',
-'<div id="__afwm">'+inner+'</div>',
-'<script>(function(){',
-'var el=document.getElementById("__afwm");if(!el)return;',
-'var FADE='+fade+',MIN='+min+',PAD='+pad+',last=0,tick=false;',
-'function winTop(){return Math.max(window.pageYOffset||0,(document.documentElement||{}).scrollTop||0,(document.body||{}).scrollTop||0);}',
-'function paint(top){var p=Math.min(1,Math.max(0,top/Math.max(1,FADE)));var o=1-(1-MIN)*p;',
-'el.style.opacity=o.toFixed(3);el.style.transform="translateY("+(p*10).toFixed(1)+"px)";',
-'el.style.visibility=o<0.012?"hidden":"visible";}',
-'function onScroll(e){var t=winTop();',
-'if(e&&e.target&&e.target!==document&&e.target!==window&&typeof e.target.scrollTop==="number"){t=Math.max(t,e.target.scrollTop);}',
-'last=t;if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;paint(last);});}',
-'window.addEventListener("scroll",onScroll,{passive:true});',
-'document.addEventListener("scroll",onScroll,{passive:true,capture:true});',
-'window.addEventListener("touchmove",onScroll,{passive:true});',
-'window.addEventListener("resize",function(){if(PAD)reserve();},{passive:true});',
-'function reserve(){try{var h=el.offsetHeight||44;document.body.style.paddingBottom=h+"px";}catch(_){}}',
-'function boot(){if(PAD)reserve();paint(winTop());}',
-'if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();',
-'setTimeout(boot,400);',
-'})();<\/script>'
-  ].join('\n');
+function makeQueue(ses){
+  var pool = ses.challenge ? shuffle(allWords()).slice(0,8)
+           : shuffle(ses.words).slice(0,8).map(function(w){ return norm(w,ses); });
+  while(pool.length<8) pool=pool.concat(pool);
+  pool=pool.slice(0,8);
+  var types=shuffle(TYPES.concat(TYPES));
+  return pool.map(function(item,i){
+    var t=types[i];
+    if(item.w.indexOf(item.p)<0 && (t==='gap')) t='type';
+    if(t==='build' && item.w.length>7) t='type';
+    if(t==='type' && item.w.length>9) t='choose';
+    return {w:item.w,p:item.p,ses:item.ses,type:t,result:null};
+  });
 }
-
-function injectWatermark(html){
-  const snip=watermarkSnippet();
-  if(!snip) return html;
-  if(/<\/body\s*>/i.test(html)) return html.replace(/<\/body\s*>/i, snip+'\n</body>');
-  if(/<\/html\s*>/i.test(html)) return html.replace(/<\/html\s*>/i, snip+'\n</html>');
-  return html+'\n'+snip;
-}
-
-const prepareHtml = t => injectWatermark(injectFit(t));
-
-/* ────────────────────────── preview + overflow probe ────────────────────────── */
-const PROBE=`<script>(function(){function p(){try{var d=document.documentElement,b=document.body;
-var w=Math.max(d.scrollWidth,b?b.scrollWidth:0);parent.postMessage({__af:1,over:w-d.clientWidth},'*');}catch(e){}}
-if(document.readyState!=='loading')p();window.addEventListener('load',p);setTimeout(p,700);setTimeout(p,1800);})();<\/script>`;
-
-window.addEventListener('message',e=>{
-  if(e.data&&e.data.__af){
-    const v=Math.round(e.data.over);
-    const g=$('#gauge');
-    g.innerHTML = v>2 ? 'Overflow: <b class="bad">+'+v+' px</b> past the screen edge'
-                      : 'Width check: <b class="good">fits 360 px</b>';
-    if(v!==S.overflow){ S.overflow=v; preflight(); }
+function swapPat(word,pat,rep){ var i=word.indexOf(pat); return i<0?word+rep:word.slice(0,i)+rep+word.slice(i+pat.length); }
+function wrongSpellings(q,n){
+  n=n||2;
+  var conf=(q.ses.conf||[]).filter(function(c){return c!==q.p;});
+  var out=[],i;
+  shuffle(conf).forEach(function(c){ var alt=swapPat(q.w,q.p,c); if(out.length<n && alt!==q.w && out.indexOf(alt)<0) out.push(alt); });
+  var guard=0;
+  while(out.length<n && guard++<25){
+    var k=1+Math.floor(Math.random()*(q.w.length-1));
+    var alt2=q.w.slice(0,k)+q.w.charAt(k)+q.w.slice(k);
+    if(alt2!==q.w && out.indexOf(alt2)<0) out.push(alt2);
   }
-});
-
-let pvTimer;
-function refreshPreview(){
-  clearTimeout(pvTimer);
-  pvTimer=setTimeout(()=>{
-    const base=S.mainText||`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<style>body{font:15px/1.7 -apple-system,sans-serif;margin:0;padding:18px;color:#222}h3{margin:0 0 10px}p{color:#555}</style></head>
-<body><h3>Preview</h3><p>Choose your HTML file to preview it here at true phone width.</p>${'<p>Scroll down to watch the watermark fade away gradually as the page moves.</p>'.repeat(14)}</body></html>`;
-    $('#preview').srcdoc=prepareHtml(base)+PROBE;
-  },220);
+  return out.slice(0,n);
 }
 
-/* ────────────────────────── workflow file ────────────────────────── */
-const WORKFLOW = `name: Build APK
-run-name: build-\${{ inputs.build_id }}
+/* ---------- game ---------- */
+function startSession(id){
+  var ses=null;
+  DATA.forEach(function(s){ if(s.id===id) ses=s; });
+  if(!ses) return;
+  state.ses=ses; state.q=makeQueue(ses); state.i=0; state.stars=0; state.missed=[];
+  el('sessionHead').innerHTML=ses.emoji+' '+ses.name+(ses.challenge?'':' - the "'+(ses.mixed?'c / k':ses.pat)+'" club');
+  el('sessionTip').textContent='\uD83D\uDCA1 '+ses.tip;
+  el('roundStars').innerHTML='\u2B50 0';
+  showScreen('game'); renderQ();
+}
+function renderDots(){
+  el('dots').innerHTML=state.q.map(function(q,i){
+    return '<div class="dot '+(q.result||'')+' '+(i===state.i?'now':'')+'"></div>'; }).join('');
+}
+function renderQ(){
+  var q=state.q[state.i];
+  state.tries=0; state.locked=false; state.picked=[];
+  renderDots();
+  el('feedback').textContent=''; el('feedback').className='feedback';
+  var c=el('qcard'), ctl=el('controls');
+  var listen='<button class="btn small" data-act="listen">\uD83D\uDD0A Say it</button>';
+  var spell='<button class="btn small ghost" data-act="spell">\uD83D\uDC22 Spell it</button>';
+  var peek='<button class="btn small ghost" data-act="peek">\uD83D\uDC40 Peek</button>';
 
-on:
-  workflow_dispatch:
-    inputs:
-      build_id:
-        description: "Unique build id"
-        required: true
-      app_name:
-        description: "App display name"
-        required: true
-        default: "My App"
-      package_id:
-        description: "Application id"
-        required: true
-        default: "com.example.myapp"
-      version_name:
-        description: "Version name"
-        required: false
-        default: "1.0.0"
-      version_code:
-        description: "Version code"
-        required: false
-        default: "1"
-      build_type:
-        description: "debug or release"
-        required: false
-        default: "debug"
-      orientation:
-        description: "unspecified | portrait | landscape"
-        required: false
-        default: "unspecified"
-      theme_color:
-        description: "#RRGGBB"
-        required: false
-        default: "#101014"
-
-permissions:
-  contents: write
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 35
-    env:
-      BUILD_ID: \${{ inputs.build_id }}
-      APP_NAME: \${{ inputs.app_name }}
-      PACKAGE_ID: \${{ inputs.package_id }}
-      VERSION_NAME: \${{ inputs.version_name }}
-      VERSION_CODE: \${{ inputs.version_code }}
-      BUILD_TYPE: \${{ inputs.build_type }}
-      ORIENTATION: \${{ inputs.orientation }}
-      THEME_COLOR: \${{ inputs.theme_color }}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-
-      - name: Validate inputs
-        run: |
-          set -euo pipefail
-          test -f www/index.html || { echo "::error::www/index.html is missing"; exit 1; }
-          echo "\$PACKAGE_ID" | grep -Eq '^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+\$' || { echo "::error::Invalid package id: \$PACKAGE_ID"; exit 1; }
-          echo "\$VERSION_CODE" | grep -Eq '^[0-9]+\$' || { echo "::error::Invalid version code"; exit 1; }
-          echo "\$THEME_COLOR" | grep -Eq '^#[0-9a-fA-F]{6}\$' || { echo "::error::Invalid theme colour"; exit 1; }
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: "17"
-
-      - name: Prepare Android SDK
-        run: |
-          set -euo pipefail
-          SDK="\${ANDROID_HOME:-\${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
-          echo "Using SDK root: \$SDK"
-          SDKMANAGER="\$(ls -d "\$SDK"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | sort -V | tail -n1 || true)"
-          if [ -z "\$SDKMANAGER" ]; then
-            echo "cmdline-tools not present - downloading"
-            mkdir -p "\$SDK/cmdline-tools"
-            curl -sSLo /tmp/cmdtools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
-            unzip -q /tmp/cmdtools.zip -d /tmp/cmdtools
-            rm -rf "\$SDK/cmdline-tools/latest"
-            mv /tmp/cmdtools/cmdline-tools "\$SDK/cmdline-tools/latest"
-            SDKMANAGER="\$SDK/cmdline-tools/latest/bin/sdkmanager"
-          fi
-          echo "sdkmanager: \$SDKMANAGER"
-          yes | "\$SDKMANAGER" --sdk_root="\$SDK" --licenses >/dev/null 2>&1 || true
-          "\$SDKMANAGER" --sdk_root="\$SDK" --install "platform-tools" "platforms;android-34" "build-tools;34.0.0" > /dev/null
-          echo "ANDROID_HOME=\$SDK"     >> \$GITHUB_ENV
-          echo "ANDROID_SDK_ROOT=\$SDK" >> \$GITHUB_ENV
-          echo "sdk.dir=\$SDK" > local.properties
-          echo "Installed platforms / build-tools:"
-          ls "\$SDK/platforms" "\$SDK/build-tools"
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "8.7"
-
-      - name: Scaffold Android project
-        run: |
-          set -euo pipefail
-          python3 - <<'PY'
-          import os, html, shutil, pathlib
-          env = os.environ
-          pkg   = env['PACKAGE_ID']
-          name  = env['APP_NAME']
-          vn    = env['VERSION_NAME'] or '1.0.0'
-          vc    = env['VERSION_CODE'] or '1'
-          orient= env['ORIENTATION'] or 'unspecified'
-          color = env['THEME_COLOR'] or '#101014'
-
-          java_dir = pathlib.Path('app/src/main/java') / pkg.replace('.', '/')
-          res      = pathlib.Path('app/src/main/res')
-          assets   = pathlib.Path('app/src/main/assets')
-          for d in [java_dir, res/'values', res/'mipmap-xxxhdpi', res/'drawable', assets]:
-              d.mkdir(parents=True, exist_ok=True)
-
-          shutil.copytree('www', str(assets), dirs_exist_ok=True)
-
-          icon_ref = '@drawable/ic_launcher'
-          if os.path.exists('app/icon.png'):
-              shutil.copy('app/icon.png', str(res/'mipmap-xxxhdpi'/'ic_launcher.png'))
-              icon_ref = '@mipmap/ic_launcher'
-          else:
-              (res/'drawable'/'ic_launcher.xml').write_text(
-                '<?xml version="1.0" encoding="utf-8"?>\\n'
-                '<layer-list xmlns:android="http://schemas.android.com/apk/res/android">\\n'
-                '  <item><shape android:shape="oval"><solid android:color="' + color + '"/></shape></item>\\n'
-                '  <item android:top="26dp" android:bottom="26dp" android:left="26dp" android:right="26dp">\\n'
-                '    <shape android:shape="rectangle"><corners android:radius="8dp"/>'
-                '<solid android:color="#6D5EFC"/></shape></item>\\n'
-                '</layer-list>\\n', encoding='utf-8')
-
-          pathlib.Path('settings.gradle').write_text(
-            "pluginManagement {\\n"
-            "    repositories { google(); mavenCentral(); gradlePluginPortal() }\\n"
-            "}\\n"
-            "dependencyResolutionManagement {\\n"
-            "    repositories { google(); mavenCentral() }\\n"
-            "}\\n"
-            "rootProject.name = 'webapp'\\n"
-            "include ':app'\\n", encoding='utf-8')
-
-          pathlib.Path('gradle.properties').write_text(
-            "org.gradle.jvmargs=-Xmx4096m -XX:MaxMetaspaceSize=1024m\\n"
-            "org.gradle.parallel=true\\n"
-            "org.gradle.caching=true\\n"
-            "android.useAndroidX=true\\n"
-            "android.nonTransitiveRClass=true\\n"
-            "android.defaults.buildfeatures.buildconfig=false\\n", encoding='utf-8')
-
-          pathlib.Path('app').mkdir(exist_ok=True)
-          pathlib.Path('app/build.gradle').write_text(
-            "plugins { id 'com.android.application' version '8.4.0' }\\n\\n"
-            "android {\\n"
-            "    namespace '" + pkg + "'\\n"
-            "    compileSdk 34\\n\\n"
-            "    defaultConfig {\\n"
-            "        applicationId '" + pkg + "'\\n"
-            "        minSdk 23\\n"
-            "        targetSdk 34\\n"
-            "        versionCode " + vc + "\\n"
-            "        versionName '" + vn + "'\\n"
-            "    }\\n\\n"
-            "    signingConfigs {\\n"
-            "        release {\\n"
-            "            storeFile file('release.keystore')\\n"
-            "            storePassword 'apkforge'\\n"
-            "            keyAlias 'apkforge'\\n"
-            "            keyPassword 'apkforge'\\n"
-            "        }\\n"
-            "    }\\n\\n"
-            "    buildTypes {\\n"
-            "        debug { minifyEnabled false }\\n"
-            "        release {\\n"
-            "            minifyEnabled false\\n"
-            "            signingConfig signingConfigs.release\\n"
-            "        }\\n"
-            "    }\\n\\n"
-            "    compileOptions {\\n"
-            "        sourceCompatibility JavaVersion.VERSION_17\\n"
-            "        targetCompatibility JavaVersion.VERSION_17\\n"
-            "    }\\n"
-            "    packagingOptions { resources { excludes += ['META-INF/*'] } }\\n"
-            "}\\n\\n"
-            "dependencies {\\n"
-            "    implementation 'androidx.webkit:webkit:1.11.0'\\n"
-            "}\\n", encoding='utf-8')
-
-          (res/'values'/'strings.xml').write_text(
-            '<?xml version="1.0" encoding="utf-8"?>\\n<resources>\\n'
-            '    <string name="app_name">' + html.escape(name) + '</string>\\n</resources>\\n', encoding='utf-8')
-
-          (res/'values'/'colors.xml').write_text(
-            '<?xml version="1.0" encoding="utf-8"?>\\n<resources>\\n'
-            '    <color name="app_bg">' + color + '</color>\\n</resources>\\n', encoding='utf-8')
-
-          (res/'values'/'styles.xml').write_text(
-            '<?xml version="1.0" encoding="utf-8"?>\\n<resources>\\n'
-            '    <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar">\\n'
-            '        <item name="android:windowBackground">@color/app_bg</item>\\n'
-            '        <item name="android:statusBarColor">@color/app_bg</item>\\n'
-            '        <item name="android:navigationBarColor">@color/app_bg</item>\\n'
-            '    </style>\\n</resources>\\n', encoding='utf-8')
-
-          pathlib.Path('app/src/main/AndroidManifest.xml').write_text(
-            '<?xml version="1.0" encoding="utf-8"?>\\n'
-            '<manifest xmlns:android="http://schemas.android.com/apk/res/android">\\n'
-            '    <uses-permission android:name="android.permission.INTERNET"/>\\n'
-            '    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>\\n'
-            '    <application\\n'
-            '        android:allowBackup="true"\\n'
-            '        android:icon="' + icon_ref + '"\\n'
-            '        android:label="@string/app_name"\\n'
-            '        android:supportsRtl="true"\\n'
-            '        android:hardwareAccelerated="true"\\n'
-            '        android:usesCleartextTraffic="true"\\n'
-            '        android:theme="@style/AppTheme">\\n'
-            '        <activity\\n'
-            '            android:name=".MainActivity"\\n'
-            '            android:exported="true"\\n'
-            '            android:launchMode="singleTop"\\n'
-            '            android:resizeableActivity="true"\\n'
-            '            android:screenOrientation="' + orient + '"\\n'
-            '            android:windowSoftInputMode="adjustResize"\\n'
-            '            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density|fontScale">\\n'
-            '            <intent-filter>\\n'
-            '                <action android:name="android.intent.action.MAIN"/>\\n'
-            '                <category android:name="android.intent.category.LAUNCHER"/>\\n'
-            '            </intent-filter>\\n'
-            '        </activity>\\n'
-            '    </application>\\n'
-            '</manifest>\\n', encoding='utf-8')
-
-          java = []
-          java.append('package ' + pkg + ';')
-          java.append('')
-          java.append('import android.app.Activity;')
-          java.append('import android.content.Intent;')
-          java.append('import android.net.Uri;')
-          java.append('import android.os.Bundle;')
-          java.append('import android.view.KeyEvent;')
-          java.append('import android.view.ViewGroup;')
-          java.append('import android.webkit.DownloadListener;')
-          java.append('import android.webkit.ValueCallback;')
-          java.append('import android.webkit.WebChromeClient;')
-          java.append('import android.webkit.WebResourceError;')
-          java.append('import android.webkit.WebResourceRequest;')
-          java.append('import android.webkit.WebResourceResponse;')
-          java.append('import android.webkit.WebSettings;')
-          java.append('import android.webkit.WebView;')
-          java.append('import android.webkit.WebViewClient;')
-          java.append('import android.widget.Toast;')
-          java.append('import androidx.webkit.WebViewAssetLoader;')
-          java.append('')
-          java.append('public class MainActivity extends Activity {')
-          java.append('    private WebView web;')
-          java.append('    private ValueCallback<Uri[]> picker;')
-          java.append('    private WebViewAssetLoader loader;')
-          java.append('    private static final int FILE_REQ = 4321;')
-          java.append('    private static final String HOST = "appassets.androidplatform.net";')
-          java.append('    private static final String START = "https://appassets.androidplatform.net/assets/index.html";')
-          java.append('')
-          java.append('    @Override protected void onCreate(Bundle b) {')
-          java.append('        super.onCreate(b);')
-          java.append('')
-          java.append('        loader = new WebViewAssetLoader.Builder()')
-          java.append('                .setDomain(HOST)')
-          java.append('                .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))')
-          java.append('                .build();')
-          java.append('')
-          java.append('        web = new WebView(this);')
-          java.append('        web.setLayoutParams(new ViewGroup.LayoutParams(-1, -1));')
-          java.append('        setContentView(web);')
-          java.append('')
-          java.append('        WebSettings s = web.getSettings();')
-          java.append('        s.setJavaScriptEnabled(true);')
-          java.append('        s.setDomStorageEnabled(true);')
-          java.append('        s.setDatabaseEnabled(true);')
-          java.append('        s.setAllowFileAccess(true);')
-          java.append('        s.setAllowContentAccess(true);')
-          java.append('        s.setAllowFileAccessFromFileURLs(true);')
-          java.append('        s.setAllowUniversalAccessFromFileURLs(true);')
-          java.append('        s.setLoadWithOverviewMode(true);')
-          java.append('        s.setUseWideViewPort(true);')
-          java.append('        s.setSupportMultipleWindows(false);')
-          java.append('        s.setBuiltInZoomControls(false);')
-          java.append('        s.setDisplayZoomControls(false);')
-          java.append('        s.setMediaPlaybackRequiresUserGesture(false);')
-          java.append('        s.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);')
-          java.append('        s.setCacheMode(WebSettings.LOAD_DEFAULT);')
-          java.append('        s.setJavaScriptCanOpenWindowsAutomatically(true);')
-          java.append('        web.setOverScrollMode(WebView.OVER_SCROLL_NEVER);')
-          java.append('        web.setHorizontalScrollBarEnabled(false);')
-          java.append('        WebView.setWebContentsDebuggingEnabled(true);')
-          java.append('')
-          java.append('        web.setDownloadListener(new DownloadListener() {')
-          java.append('            @Override public void onDownloadStart(String url, String ua, String cd, String mime, long len) {')
-          java.append('                if (url == null) return;')
-          java.append('                if (url.startsWith("blob:") || url.startsWith("data:")) {')
-          java.append('                    Toast.makeText(MainActivity.this, "Open this download in a browser instead.", Toast.LENGTH_LONG).show();')
-          java.append('                    return;')
-          java.append('                }')
-          java.append('                try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); }')
-          java.append('                catch (Exception e) { Toast.makeText(MainActivity.this, "No app can handle this download.", Toast.LENGTH_LONG).show(); }')
-          java.append('            }')
-          java.append('        });')
-          java.append('')
-          java.append('        web.setWebChromeClient(new WebChromeClient() {')
-          java.append('            @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams params) {')
-          java.append('                if (picker != null) { picker.onReceiveValue(null); }')
-          java.append('                picker = cb;')
-          java.append('                try {')
-          java.append('                    Intent i = params.createIntent();')
-          java.append('                    i.addCategory(Intent.CATEGORY_OPENABLE);')
-          java.append('                    startActivityForResult(Intent.createChooser(i, "Select a file"), FILE_REQ);')
-          java.append('                } catch (Exception e) {')
-          java.append('                    picker = null;')
-          java.append('                    Toast.makeText(MainActivity.this, "No file manager available.", Toast.LENGTH_LONG).show();')
-          java.append('                    return false;')
-          java.append('                }')
-          java.append('                return true;')
-          java.append('            }')
-          java.append('        });')
-          java.append('')
-          java.append('        web.setWebViewClient(new WebViewClient() {')
-          java.append('            @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {')
-          java.append('                return loader.shouldInterceptRequest(r.getUrl());')
-          java.append('            }')
-          java.append('            @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {')
-          java.append('                return handle(r.getUrl().toString(), r.isForMainFrame());')
-          java.append('            }')
-          java.append('            @Override public boolean shouldOverrideUrlLoading(WebView v, String url) {')
-          java.append('                return handle(url, true);')
-          java.append('            }')
-          java.append('            private boolean handle(String url, boolean mainFrame) {')
-          java.append('                if (url == null) return false;')
-          java.append('                Uri u = Uri.parse(url);')
-          java.append('                String host = u.getHost();')
-          java.append('                if (host != null && host.equals(HOST)) return false;')
-          java.append('                if (!mainFrame) return false;')
-          java.append('                try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception ignored) {}')
-          java.append('                return true;')
-          java.append('            }')
-          java.append('            @Override public void onReceivedError(WebView v, WebResourceRequest req, WebResourceError err) {')
-          java.append('                if (req != null && req.isForMainFrame()) {')
-          java.append('                    v.loadDataWithBaseURL(null,')
-          java.append('                      "<html><head><meta name=\\'viewport\\' content=\\'width=device-width,initial-scale=1\\'></head>"')
-          java.append('                      + "<body style=\\'font-family:sans-serif;padding:28px;background:#101014;color:#eee\\'>"')
-          java.append('                      + "<h3>Could not load the page</h3><p style=\\'color:#999\\'>" + err.getDescription() + "</p>"')
-          java.append('                      + "<p style=\\'color:#999\\'>If this page needs the internet, check your connection and reopen the app.</p>"')
-          java.append('                      + "</body></html>", "text/html", "utf-8", null);')
-          java.append('                }')
-          java.append('            }')
-          java.append('        });')
-          java.append('')
-          java.append('        if (b != null) { web.restoreState(b); } else { web.loadUrl(START); }')
-          java.append('    }')
-          java.append('')
-          java.append('    @Override protected void onActivityResult(int req, int res, Intent data) {')
-          java.append('        if (req == FILE_REQ) {')
-          java.append('            if (picker != null) {')
-          java.append('                picker.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(res, data));')
-          java.append('                picker = null;')
-          java.append('            }')
-          java.append('        } else { super.onActivityResult(req, res, data); }')
-          java.append('    }')
-          java.append('')
-          java.append('    @Override protected void onSaveInstanceState(Bundle out) { super.onSaveInstanceState(out); web.saveState(out); }')
-          java.append('')
-          java.append('    @Override public boolean onKeyDown(int code, KeyEvent e) {')
-          java.append('        if (code == KeyEvent.KEYCODE_BACK && web != null && web.canGoBack()) { web.goBack(); return true; }')
-          java.append('        return super.onKeyDown(code, e);')
-          java.append('    }')
-          java.append('}')
-          (java_dir / 'MainActivity.java').write_text('\\n'.join(java) + '\\n', encoding='utf-8')
-          print('Scaffold complete for ' + pkg)
-          PY
-
-      - name: Generate signing key
-        run: |
-          set -euo pipefail
-          keytool -genkeypair -v -keystore app/release.keystore -alias apkforge \\
-            -keyalg RSA -keysize 2048 -validity 10000 \\
-            -storepass apkforge -keypass apkforge \\
-            -dname "CN=APK Forge, OU=Build, O=APK Forge, L=NA, S=NA, C=IE" >/dev/null
-          echo "Keystore created."
-
-      - name: Build APK
-        run: |
-          set -euo pipefail
-          BT="\$BUILD_TYPE"
-          TASK="assemble\${BT^}"
-          echo "Running gradle \$TASK"
-          gradle "\$TASK" --no-daemon --stacktrace --warning-mode=summary
-
-      - name: Collect APK
-        id: collect
-        run: |
-          set -euo pipefail
-          APK=\$(find app/build/outputs/apk -name "*.apk" | head -n 1)
-          test -n "\$APK" || { echo "::error::No APK produced"; exit 1; }
-          SLUG=\$(echo "\$APP_NAME" | tr '[:upper:]' '[:lower:]' | tr -cs 'a-z0-9' '-' | sed 's/^-//;s/-\$//')
-          OUT="\${SLUG:-app}-\${VERSION_NAME}-\${BUILD_TYPE}.apk"
-          mkdir -p dist && cp "\$APK" "dist/\$OUT"
-          echo "apk_path=dist/\$OUT" >> \$GITHUB_OUTPUT
-          echo "apk_name=\$OUT" >> \$GITHUB_OUTPUT
-          SIZE=\$(du -h "dist/\$OUT" | cut -f1)
-          {
-            echo "### APK built"
-            echo ""
-            echo "- File: \$OUT"
-            echo "- Size: \$SIZE"
-            echo "- Package: \$PACKAGE_ID"
-            echo "- Version: \$VERSION_NAME (\$VERSION_CODE)"
-            echo "- Build type: \$BUILD_TYPE"
-          } >> \$GITHUB_STEP_SUMMARY
-
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: apk-\${{ inputs.build_id }}
-          path: dist/*.apk
-          retention-days: 30
-          if-no-files-found: error
-
-      - name: Publish release
-        continue-on-error: true
-        env:
-          GH_TOKEN: \${{ github.token }}
-        run: |
-          set -euo pipefail
-          gh release create "build-\$BUILD_ID" "\${{ steps.collect.outputs.apk_path }}" \\
-            --title "\$APP_NAME \$VERSION_NAME (\$BUILD_TYPE)" \\
-            --notes "Package: \$PACKAGE_ID
-          Version: \$VERSION_NAME (\$VERSION_CODE)
-          Build type: \$BUILD_TYPE
-          Built by APK Forge." || gh release upload "build-\$BUILD_ID" "\${{ steps.collect.outputs.apk_path }}" --clobber
-`;
-
-const README = `# APK Forge builds
-
-This repository is managed by the **APK Forge** single-page builder.
-
-Each build commits your web content to \`www/\`, then GitHub Actions scaffolds a native
-Android WebView shell around it and compiles an APK. Content is served to the WebView
-over \`https://appassets.androidplatform.net/\` so that CORS, storage and file pickers
-behave exactly as they do in a browser.
-
-- \`www/index.html\` — your app content (plus any extra assets)
-- \`.github/workflows/build-apk.yml\` — the build pipeline
-- Finished APKs appear under **Releases** and as workflow **Artifacts**
-
-Nothing here needs to be edited by hand.
-`;
-
-/* ────────────────────────── git plumbing ────────────────────────── */
-async function ensureRepo(owner,repo,isPrivate){
-  try{
-    const r=await gh(`/repos/${owner}/${repo}`);
-    log('Using existing repository '+r.full_name+' (default branch: '+r.default_branch+').');
-    return r;
-  }catch(e){
-    if(e.status!==404) throw e;
-    log('Repository not found — creating it…');
-    if(S.fineGrained) throw new Error('Fine-grained tokens cannot create repositories. Create "'+repo+'" manually on GitHub, then retry.');
-    const r=await gh('/user/repos',{method:'POST',body:JSON.stringify({
-      name:repo, private:isPrivate, auto_init:true, description:'APK builds generated by APK Forge'
-    })});
-    log('Created '+r.full_name,'s');
-    await sleep(2500);
-    return r;
+  if(q.type==='gap'){
+    var at=q.w.indexOf(q.p);
+    var before=q.w.slice(0,at), after=q.w.slice(at+q.p.length);
+    var others=shuffle((q.ses.conf||['sh','th','oo']).filter(function(x){return x!==q.p;})).slice(0,2);
+    var opts=shuffle([q.p].concat(others));
+    c.innerHTML='<div class="qtype">\uD83E\uDDE9 Fill in the missing letters</div>'+
+      '<div class="wordline">'+before+'<span class="blank">?</span>'+after+'</div>'+
+      '<div class="opts">'+opts.map(function(o){return '<button class="opt" data-act="opt" data-ans="'+o+'">'+o+'</button>';}).join('')+'</div>';
+    ctl.innerHTML=listen+spell; sayWord(q.w);
+  }
+  else if(q.type==='choose'){
+    var o2=shuffle([q.w].concat(wrongSpellings(q,2)));
+    c.innerHTML='<div class="qtype">\uD83D\uDD0D Which spelling is correct?</div>'+
+      '<div style="font-size:1.05rem;margin-top:8px">Listen... which one looks right?</div>'+
+      '<div class="opts">'+o2.map(function(o){return '<button class="opt" style="font-size:1.5rem" data-act="opt" data-ans="'+o+'">'+o+'</button>';}).join('')+'</div>';
+    ctl.innerHTML=listen; sayWord(q.w);
+  }
+  else if(q.type==='build'){
+    var letters=shuffle(q.w.split(''));
+    c.innerHTML='<div class="qtype">\uD83E\uDDF1 Listen and build the word</div>'+
+      '<div class="slots" id="slots">'+q.w.split('').map(function(_,i){return '<div class="slot" data-act="slot" data-i="'+i+'"></div>';}).join('')+'</div>'+
+      '<div class="tiles" id="tiles">'+letters.map(function(l,i){return '<button class="tile" data-act="tile" data-tile="'+i+'" data-l="'+l+'">'+l+'</button>';}).join('')+'</div>';
+    ctl.innerHTML=listen+spell+peek+'<button class="btn small warn" data-act="clear">\u21A9 Clear</button>';
+    sayWord(q.w);
+  }
+  else {
+    c.innerHTML='<div class="qtype">\u2328 Listen and type it!</div>'+
+      '<div style="margin:10px 0;font-size:1rem">Tap Say it, then write the word.</div>'+
+      '<input class="typebox" id="typebox" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="type here">';
+    ctl.innerHTML=listen+spell+peek+'<button class="btn go small" data-act="check">\u2705 Check</button>';
+    sayWord(q.w);
+    setTimeout(function(){ var t=el('typebox'); if(t) t.focus(); },150);
   }
 }
-
-async function ensureActions(owner,repo){
-  try{
-    const p=await gh(`/repos/${owner}/${repo}/actions/permissions`);
-    if(p.enabled===false){
-      log('Actions are disabled on this repo — enabling…','w');
-      await gh(`/repos/${owner}/${repo}/actions/permissions`,{method:'PUT',body:JSON.stringify({enabled:true,allowed_actions:'all'})});
-      log('Actions enabled.','s');
-    }
-  }catch(e){ log('Could not read Actions settings ('+e.message+') — continuing.','w'); }
+function paintSlots(){
+  all('#slots .slot').forEach(function(s,i){
+    var p=state.picked[i];
+    s.textContent=p?p.l:'';
+    s.className='slot'+(p?' full':'');
+  });
 }
-
-async function commitFiles(owner,repo,branch,files,message,keepTree){
-  let baseSha=null, baseTree=null;
-  try{
-    const ref=await gh(`/repos/${owner}/${repo}/git/ref/heads/${encodeURIComponent(branch)}`);
-    baseSha=ref.object.sha;
-    const c=await gh(`/repos/${owner}/${repo}/git/commits/${baseSha}`);
-    baseTree=c.tree.sha;
-  }catch(e){
-    if(e.status===404||e.status===409) log('Repository has no commits yet — creating the first one.','w');
-    else throw e;
-  }
-
-  const tree=[];
-  let i=0;
-  for(const f of files){
-    i++;
-    log(`  blob ${i}/${files.length}: ${f.path} (${human(f.bytes.length)})`);
-    const blob=await gh(`/repos/${owner}/${repo}/git/blobs`,{method:'POST',
-      body:JSON.stringify({content:b64(f.bytes),encoding:'base64'})});
-    tree.push({path:f.path,mode:'100644',type:'blob',sha:blob.sha});
-  }
-
-  const body={tree};
-  if(keepTree && baseTree) body.base_tree=baseTree;
-  const newTree=await gh(`/repos/${owner}/${repo}/git/trees`,{method:'POST',body:JSON.stringify(body)});
-
-  const commit=await gh(`/repos/${owner}/${repo}/git/commits`,{method:'POST',
-    body:JSON.stringify({message,tree:newTree.sha,parents:baseSha?[baseSha]:[]})});
-
-  if(baseSha){
-    await gh(`/repos/${owner}/${repo}/git/refs/heads/${encodeURIComponent(branch)}`,{method:'PATCH',
-      body:JSON.stringify({sha:commit.sha,force:true})});
+function clearSlots(){
+  state.picked=[];
+  all('.tile').forEach(function(t){ t.className='tile'; });
+  paintSlots();
+}
+function checkTyped(){
+  if(state.locked) return;
+  var q=state.q[state.i], box=el('typebox'); if(!box) return;
+  var val=box.value.replace(/\s/g,'').toLowerCase();
+  if(!val) return;
+  if(val===q.w){ box.style.borderColor='var(--good)'; win(); }
+  else { box.style.borderColor='var(--bad)'; lose(); }
+}
+var PRAISE=['Brilliant! \uD83C\uDF1F','Super spelling! \uD83C\uDF89','You got it! \uD83E\uDD73','Amazing! \uD83D\uDE80','Spot on! \uD83D\uDC4F','Word wizard! \uD83E\uDDD9'];
+var NUDGE=['Nearly! Try once more','Oops - have another go!','Close! Listen again','Not quite... you can do it!'];
+function win(){
+  state.locked=true;
+  var q=state.q[state.i], first=(state.tries===0);
+  q.result=first?'ok':'half';
+  if(first){ state.stars++; el('roundStars').innerHTML='\u2B50 '+state.stars; }
+  sndGood(); confetti(first?55:25);
+  el('feedback').className='feedback ok';
+  el('feedback').innerHTML=pick(PRAISE)+' <span class="answer">'+q.w+'</span>';
+  say(first?'Yes! '+q.w:'Well done. '+q.w,.85);
+  renderDots();
+  el('controls').innerHTML='<button class="btn go" data-act="next">Next \u27A1</button>';
+  setTimeout(function(){ if(state.locked && state.q[state.i]===q) nextQ(); },1700);
+}
+function lose(){
+  var q=state.q[state.i];
+  state.tries++;
+  sndBad();
+  if(state.tries===1){
+    el('feedback').className='feedback no';
+    el('feedback').textContent=pick(NUDGE);
+    say('Try again',.9);
+    if(q.type==='build') setTimeout(clearSlots,600);
+    if(q.type==='type'){ var b=el('typebox'); if(b) b.select(); }
   }else{
-    await gh(`/repos/${owner}/${repo}/git/refs`,{method:'POST',
-      body:JSON.stringify({ref:'refs/heads/'+branch,sha:commit.sha})});
-  }
-  log('Commit '+commit.sha.slice(0,7)+' pushed to '+branch,'s');
-  return commit.sha;
-}
-
-async function dispatch(owner,repo,branch,inputs){
-  for(let a=1;a<=12;a++){
-    try{
-      await gh(`/repos/${owner}/${repo}/actions/workflows/build-apk.yml/dispatches`,{
-        method:'POST',body:JSON.stringify({ref:branch,inputs})});
-      log('Workflow dispatched.','s');
-      return;
-    }catch(e){
-      if(e.status===404){
-        log(`GitHub has not indexed the workflow yet (attempt ${a}/12) — retrying in 5s…`,'w');
-        await sleep(5000); continue;
-      }
-      if(e.status===422){
-        throw new Error('Dispatch rejected (422): '+e.message+
-          ' — usually the workflow file on the default branch is older than this build. Re-run once more.');
-      }
-      throw e;
-    }
-  }
-  throw new Error('Workflow never became dispatchable. Open the repository Actions tab, enable workflows, then retry.');
-}
-
-async function findRun(owner,repo,buildId){
-  const want='build-'+buildId;
-  for(let a=0;a<40;a++){
-    const d=await gh(`/repos/${owner}/${repo}/actions/runs?event=workflow_dispatch&per_page=30`);
-    const hit=(d.workflow_runs||[]).find(r=>r.name===want||r.display_title===want);
-    if(hit) return hit;
-    await sleep(3000);
-  }
-  throw new Error('Could not locate the workflow run. Check the Actions tab manually.');
-}
-
-async function waitRun(owner,repo,runId){
-  let last='', delay=5000;
-  for(let a=0;a<220;a++){
-    const r=await gh(`/repos/${owner}/${repo}/actions/runs/${runId}`);
-    const s=r.status+(r.conclusion?'/'+r.conclusion:'');
-    if(s!==last){ log('  runner: '+s); last=s; }
-    if(r.status==='completed'){
-      if(r.conclusion==='success') return r;
-      throw new Error('Build failed ('+r.conclusion+'). Full log: '+r.html_url);
-    }
-    await sleep(delay);
-    delay=Math.min(delay+500,12000);
-  }
-  throw new Error('Timed out waiting for the build.');
-}
-
-/* ────────────────────────── main build ────────────────────────── */
-let building=false;
-async function build(){
-  if(building) return;
-  const btn=$('#buildBtn');
-  $('#log').innerHTML='<span class="t">Starting…</span>';
-  $('#result').classList.remove('show');
-  resetSteps(); building=true; btn.disabled=true; btn.textContent='Building…';
-
-  try{
-    step('prep','run');
-    if(!S.token||!S.user){ if(!await verifyToken()) throw new Error('Token verification failed.'); }
-    if(!S.fineGrained){
-      if(!S.scopes.includes('repo')) throw new Error('Token is missing the "repo" scope.');
-      if(!S.scopes.includes('workflow')) throw new Error('Token is missing the "workflow" scope — GitHub refuses to accept workflow files without it.');
-    }
-    if(!S.mainFile) throw new Error('No HTML file selected.');
-    const repo=$('#repo').value.trim();
-    if(!validRepo(repo)) throw new Error('Invalid repository name.');
-    const pkg=$('#pkgId').value.trim();
-    const pe=validPkg(pkg); if(pe) throw new Error('Package id '+pe+'.');
-    const appName=$('#appName').value.trim()||'My App';
-    const verName=$('#verName').value.trim()||'1.0.0';
-    const verCode=String(parseInt($('#verCode').value,10)||1);
-    const color=$('#themeColor').value.trim();
-    if(!/^#[0-9a-fA-F]{6}$/.test(color)) throw new Error('Theme colour must be #RRGGBB.');
-    if(typeof S.overflow==='number' && S.overflow>2)
-      log('Note: content still overflows a 360 px screen by ~'+S.overflow+'px — building anyway.','w');
-    const owner=S.user;
-    log('Inputs validated.','s'); step('prep','done');
-
-    step('repo','run');
-    const r=await ensureRepo(owner,repo,$('#vis').value==='private');
-    const branch=r.default_branch||'main';
-    await ensureActions(owner,repo);
-    step('repo','done');
-
-    step('push','run');
-    const files=[
-      {path:'.github/workflows/build-apk.yml',bytes:enc.encode(WORKFLOW)},
-      {path:'README.md',bytes:enc.encode(README)},
-      {path:'.gitignore',bytes:enc.encode('build/\n.gradle/\nlocal.properties\n*.keystore\ndist/\n')},
-      {path:'www/index.html',bytes:enc.encode(prepareHtml(S.mainText))}
-    ];
-    for(const a of S.assets) files.push({path:'www/'+a.path,bytes:await readBytes(a.file)});
-    if(S.icon) files.push({path:'app/icon.png',bytes:await readBytes(S.icon)});
-    const total=files.reduce((n,f)=>n+f.bytes.length,0);
-    log(`Committing ${files.length} file(s), ${human(total)} total…`);
-    if(total>40*1024*1024) throw new Error('Payload too large for the GitHub contents API (>40 MB). Trim your assets.');
-    const buildId=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-    await commitFiles(owner,repo,branch,files,`APK Forge build ${buildId}: ${appName} ${verName}`,$('#keepFiles').checked);
-    step('push','done');
-
-    step('disp','run');
-    await sleep(2500);
-    await dispatch(owner,repo,branch,{
-      build_id:buildId, app_name:appName, package_id:pkg, version_name:verName,
-      version_code:verCode, build_type:$('#buildType').value,
-      orientation:$('#orient').value, theme_color:color
+    state.locked=true; q.result='no'; state.missed.push(q.w);
+    el('feedback').className='feedback no';
+    el('feedback').innerHTML='The word is <span class="answer">'+q.w+'</span><br><span style="font-size:.9rem;color:#555">Say it, then tap Next</span>';
+    spellOut(q.w);
+    all('#qcard .opt').forEach(function(o){
+      o.disabled=true;
+      if(o.getAttribute('data-ans')===(q.type==='gap'?q.p:q.w)) o.className='opt right';
     });
-    step('disp','done');
+    el('controls').innerHTML='<button class="btn" data-act="spell">\uD83D\uDC22 Spell it</button><button class="btn go" data-act="next">Next \u27A1</button>';
+    renderDots();
+  }
+}
+function nextQ(){ state.i++; if(state.i>=state.q.length) finish(); else renderQ(); }
+function finish(){
+  var s=state.stars, ses=state.ses;
+  if(!save.best[ses.id]||s>save.best[ses.id]) save.best[ses.id]=s;
+  persist(); renderHome();
+  el('doneStars').innerHTML=new Array(s+1).join('\u2B50')+new Array(8-s+1).join('\u2606');
+  el('trophy').innerHTML=s>=8?'\uD83C\uDFC6':s>=6?'\uD83E\uDD47':s>=4?'\uD83C\uDF96':'\uD83C\uDF31';
+  el('doneTitle').textContent=s>=8?'PERFECT! Super Speller!':s>=6?'Fantastic work!':s>=4?'Great effort!':'Good try - keep going!';
+  el('doneMsg').textContent='You earned '+s+' out of 8 stars in the '+ses.name+' club.';
+  var uniq=state.missed.filter(function(v,i,a){return a.indexOf(v)===i;});
+  el('missedBox').innerHTML=uniq.length?'Words to practise again: <b>'+uniq.join(', ')+'</b>':'You spelled every word! \uD83C\uDF8A';
+  sndWin(); confetti(140);
+  say(s>=6?'Wow! Super spelling!':'Good job! Keep practising!',.9);
+  showScreen('done');
+}
 
-    step('wait','run');
-    log('Locating the run…');
-    const run=await findRun(owner,repo,buildId);
-    log('Run #'+run.run_number+' → '+run.html_url);
-    const done=await waitRun(owner,repo,run.id);
-    log('Build succeeded in '+Math.round((new Date(done.updated_at)-new Date(done.created_at))/1000)+'s.','s');
-    step('wait','done');
+/* ---------- one click handler for everything ---------- */
+document.addEventListener('click',function(e){
+  var t=e.target;
+  var node=(t&&t.closest)?t.closest('[data-act]'):null;
+  if(!node) return;
+  var act=node.getAttribute('data-act');
+  var q=state.q[state.i];
 
-    step('get','run');
-    let releaseUrl=null, assetUrl=null, apkName=null, apkSize=0;
-    for(let a=0;a<10;a++){
-      try{
-        const rel=await gh(`/repos/${owner}/${repo}/releases/tags/build-${buildId}`);
-        releaseUrl=rel.html_url;
-        const asset=(rel.assets||[]).find(x=>x.name.endsWith('.apk'));
-        if(asset){ assetUrl=asset.browser_download_url; apkName=asset.name; apkSize=asset.size; break; }
-      }catch(e){}
-      await sleep(3000);
+  if(act==='open'){ sndTap(); startSession(node.getAttribute('data-id')); return; }
+  if(act==='map'){ sndTap(); try{speechSynthesis.cancel();}catch(e2){} showScreen('home'); return; }
+  if(act==='again'){ sndTap(); startSession(state.ses.id); return; }
+  if(act==='face'){ sndTap(); node.innerHTML=pick(['\uD83E\uDD8A','\uD83D\uDC3C','\uD83D\uDC38','\uD83D\uDC19','\uD83E\uDD84','\uD83D\uDC28','\uD83D\uDC25','\uD83D\uDC1D']); return; }
+  if(act==='grown-open'){ el('grownModal').className='modal open'; return; }
+  if(act==='grown-close'){ el('grownModal').className='modal'; return; }
+  if(act==='tgl-sound'){ save.sound=!save.sound; persist(); renderSwitches(); sndTap(); return; }
+  if(act==='tgl-voice'){ save.voice=!save.voice; persist(); renderSwitches(); return; }
+  if(act==='tgl-slow'){ save.slow=!save.slow; persist(); renderSwitches(); say('Like this'); return; }
+  if(act==='reset'){ if(confirm('Clear all stars and start again?')){ save.best={}; persist(); renderHome(); } return; }
+
+  if(!q) return;
+  if(act==='listen'){ sayWord(q.w); return; }
+  if(act==='spell'){ spellOut(q.w); return; }
+  if(act==='clear'){ sndTap(); clearSlots(); return; }
+  if(act==='check'){ checkTyped(); return; }
+  if(act==='next'){ sndTap(); nextQ(); return; }
+  if(act==='peek'){
+    node.disabled=true;
+    el('feedback').className='feedback';
+    el('feedback').innerHTML='<span class="answer">'+q.w+'</span>';
+    spellOut(q.w);
+    setTimeout(function(){ el('feedback').innerHTML='\uD83D\uDC40 Now cover it and spell it!'; node.disabled=false; },2600);
+    return;
+  }
+  if(act==='opt'){
+    if(state.locked||node.disabled) return;
+    sndTap();
+    var good=node.getAttribute('data-ans')===(q.type==='gap'?q.p:q.w);
+    if(good){ node.className='opt right'; win(); }
+    else { node.className='opt wrong'; node.disabled=true; lose(); }
+    return;
+  }
+  if(act==='tile'){
+    if(state.locked||node.className.indexOf('used')>=0) return;
+    sndTap(); node.className='tile used';
+    state.picked.push({l:node.getAttribute('data-l'),t:node.getAttribute('data-tile')});
+    paintSlots();
+    if(state.picked.length===q.w.length){
+      var built=state.picked.map(function(p){return p.l;}).join('');
+      if(built===q.w) win(); else lose();
     }
-    const arts=await gh(`/repos/${owner}/${repo}/actions/runs/${run.id}/artifacts`);
-    const art=(arts.artifacts||[])[0];
-
-    const btns=[];
-    if(assetUrl) btns.push(`<a class="btn primary" style="text-decoration:none;display:inline-block" href="${esc(assetUrl)}" download>⬇ Download ${esc(apkName)}</a>`);
-    if(releaseUrl) btns.push(`<a class="btn" style="text-decoration:none;display:inline-block" href="${esc(releaseUrl)}" target="_blank" rel="noopener">Open release page (share to phone)</a>`);
-    if(art) btns.push(`<button class="btn" id="artBtn" data-id="${art.id}">Download artifact .zip</button>`);
-    btns.push(`<a class="btn" style="text-decoration:none;display:inline-block" href="${esc(done.html_url)}" target="_blank" rel="noopener">Build log</a>`);
-    $('#resultBtns').innerHTML=btns.join('');
-    $('#resultMeta').innerHTML=`<b>${esc(appName)} ${esc(verName)}</b> · ${esc(pkg)} · ${$('#buildType').value} build`+
-      (apkSize?` · ${human(apkSize)}`:'')+
-      ($('#vis').value==='public'&&releaseUrl?` · <b>open the release page on your phone to install directly</b>`:'');
-    $('#result').classList.add('show');
-    const ab=$('#artBtn'); if(ab) ab.onclick=()=>downloadArtifact(owner,repo,ab.dataset.id,done.html_url);
-    step('get','done');
-    log('Done. 🎉','s');
-    status('Build complete','ok');
-    $('#result').scrollIntoView({behavior:'smooth',block:'center'});
-
-  }catch(e){
-    log('ERROR: '+e.message,'e');
-    $$('#steps li.run').forEach(li=>li.className='fail');
-    status('Build failed','err');
-  }finally{
-    building=false; btn.disabled=false; btn.textContent='⚡ Build my APK';
+    return;
   }
-}
-
-async function downloadArtifact(owner,repo,id,runUrl){
-  log('Fetching artifact zip…');
-  try{
-    const res=await fetch(`https://api.github.com/repos/${owner}/${repo}/actions/artifacts/${id}/zip`,
-      {headers:{'Authorization':'Bearer '+S.token,'Accept':'application/vnd.github+json'}});
-    if(!res.ok) throw new Error('HTTP '+res.status);
-    const blob=await res.blob();
-    const a=document.createElement('a');
-    a.href=URL.createObjectURL(blob); a.download='apk-build.zip'; a.click();
-    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-    log('Artifact downloaded (unzip it to get the .apk).','s');
-  }catch(e){
-    log('Artifact download blocked ('+e.message+'). Use the release link, or download it from '+runUrl,'w');
-    window.open(runUrl,'_blank','noopener');
+  if(act==='slot'){
+    if(state.locked) return;
+    var idx=parseInt(node.getAttribute('data-i'),10);
+    var p=state.picked[idx];
+    if(p){
+      state.picked.splice(idx,1);
+      all('.tile').forEach(function(tl){ if(tl.getAttribute('data-tile')===p.t) tl.className='tile'; });
+      paintSlots();
+    }
+    return;
   }
-}
-
-/* ────────────────────────── wiring ────────────────────────── */
-function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'').slice(0,24)||'webapp';}
-let pkgTouched=false;
-$('#pkgId').addEventListener('input',()=>{pkgTouched=true;preflight();});
-$('#appName').addEventListener('input',()=>{ if(!pkgTouched) $('#pkgId').value='com.example.'+slug($('#appName').value); preflight(); });
-['repo','vis','verName','verCode','buildType','orient','themeColor'].forEach(id=>$('#'+id).addEventListener('input',preflight));
-$('#buildType').addEventListener('change',preflight); $('#vis').addEventListener('change',preflight);
-$('#verifyBtn').onclick=verifyToken;
-$('#token').addEventListener('keydown',e=>{if(e.key==='Enter')verifyToken();});
-$('#remember').addEventListener('change',e=>{
-  if(!e.target.checked){ localStorage.removeItem('apkforge_token'); if(S.token) sessionStorage.setItem('apkforge_token',S.token); }
-  else if(S.token) localStorage.setItem('apkforge_token',S.token);
 });
+document.addEventListener('keydown',function(e){
+  if(e.key==='Enter' && el('typebox') && document.activeElement===el('typebox')) checkTyped();
+});
+window.addEventListener('resize',sizeC);
 
-/* main file */
-async function setMain(f){
-  if(!f) return;
-  if(!/\.html?$/i.test(f.name)) log('Note: "'+f.name+'" is not an .html file — packaging it anyway as index.html.','w');
-  try{
-    S.mainText=await readText(f);
-  }catch(err){ log('Could not read that file: '+err.message,'e'); return; }
-  S.mainFile=f; S.overflow=null;
-  $('#mainInfo').innerHTML=`<div class="file">📄 <b>${esc(f.name)}</b> → <code>index.html</code><span class="sz">${human(f.size)}</span></div>`;
-  log('Loaded '+f.name+' ('+human(f.size)+').','s');
-  preflight(); refreshPreview();
+/* ---------- boot ---------- */
+function renderSwitches(){
+  var map=[['tglSound',save.sound],['tglVoice',save.voice],['tglSlow',save.slow]];
+  map.forEach(function(m){
+    var b=el(m[0]); if(!b) return;
+    b.textContent=m[1]?'ON':'OFF';
+    b.style.background=m[1]?'var(--good)':'#bbb';
+  });
 }
-$('#dropMain').onclick=()=>$('#mainFile').click();
-$('#mainFile').onchange=e=>setMain(e.target.files[0]);
-['dragenter','dragover'].forEach(ev=>$('#dropMain').addEventListener(ev,e=>{e.preventDefault();$('#dropMain').classList.add('over');}));
-['dragleave','drop'].forEach(ev=>$('#dropMain').addEventListener(ev,e=>{e.preventDefault();$('#dropMain').classList.remove('over');}));
-$('#dropMain').addEventListener('drop',e=>{ if(e.dataTransfer&&e.dataTransfer.files.length) setMain(e.dataTransfer.files[0]); });
-
-/* assets */
-function renderAssets(){
-  $('#assetList').innerHTML=S.assets.map(a=>
-    `<div class="file">📦 ${esc(a.path)}<span class="sz">${human(a.file.size)}</span></div>`).join('');
-  preflight();
+function renderWordlist(){
+  var w=el('wordlist'); if(!w) return;
+  w.innerHTML=DATA.filter(function(s){return !s.challenge;}).map(function(s){
+    return '<div><b>'+s.emoji+' '+(s.mixed?'c / k':s.pat)+'</b> '+
+      s.words.map(function(x){return typeof x==='string'?x:x.w;}).join(', ')+'</div>';
+  }).join('');
 }
-function addAssets(list,strip){
-  for(const f of list){
-    let p=f.webkitRelativePath||f.name;
-    if(strip&&p.includes('/')) p=p.split('/').slice(1).join('/');
-    if(p.toLowerCase()==='index.html'){ log('Skipped "'+p+'" — the main file already becomes index.html.','w'); continue; }
-    if(S.assets.some(a=>a.path===p)) continue;
-    S.assets.push({path:p,file:f});
+function boot(){
+  var need=['home','game','done','sessionGrid','qcard','controls','feedback','dots','grownModal','wordlist','confetti'];
+  var missing=need.filter(function(id){ return !el(id); });
+  if(missing.length){
+    fail('This saved file looks incomplete (missing: '+missing.join(', ')+
+         '). Please copy the file again from the first line &lt;!DOCTYPE html&gt; to the last line &lt;/html&gt;.');
+    return;
   }
-  renderAssets();
+  cvs=el('confetti'); cx=cvs.getContext('2d'); sizeC();
+  renderSwitches(); renderWordlist(); renderHome();
+  el('errbar').style.display='none';   // all good - hide the status bar
 }
-$('#addFilesBtn').onclick=()=>$('#assetFiles').click();
-$('#addFolderBtn').onclick=()=>$('#assetFolder').click();
-$('#assetFiles').onchange=e=>addAssets(e.target.files,false);
-$('#assetFolder').onchange=e=>addAssets(e.target.files,true);
-$('#clearAssetsBtn').onclick=()=>{S.assets=[];renderAssets();};
-$('#iconFile').onchange=e=>{
-  const f=e.target.files[0]; if(!f) return;
-  if(f.size>1024*1024) log('Icon is large ('+human(f.size)+') — 512×512 PNG under 300 KB is ideal.','w');
-  S.icon=f; log('Icon set: '+f.name,'s');
-};
-
-/* watermark controls */
-['wmOn','wmText','wmLink','wmFade','wmMin','wmStyle','wmPad'].forEach(id=>
-  $('#'+id).addEventListener('input',()=>{
-    $('#wmFadeV').textContent=$('#wmFade').value;
-    $('#wmMinV').textContent=(+$('#wmMin').value).toFixed(2);
-    $('#wmOpts').style.opacity=$('#wmOn').checked?'1':'.4';
-    $('#wmOpts').style.pointerEvents=$('#wmOn').checked?'auto':'none';
-    refreshPreview();
-  }));
-
-/* screen-fit controls */
-['fitMode','fitCover'].forEach(id=>$('#'+id).addEventListener('change',()=>{
-  S.overflow=null; $('#gauge').textContent='Measuring width…'; refreshPreview(); preflight();
-}));
-
-$('#buildBtn').onclick=build;
-
-/* boot */
-(function(){
-  let t=null;
-  try{ t=localStorage.getItem('apkforge_token')||sessionStorage.getItem('apkforge_token'); }catch(e){}
-  if(t){ $('#token').value=t; S.token=t;
-    try{ if(localStorage.getItem('apkforge_token'))$('#remember').checked=true; }catch(e){}
-    log('Saved token found — verifying…'); verifyToken(); }
-  refreshPreview(); preflight();
-})();
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
+else boot();
 </script>
 </body>
 </html>
