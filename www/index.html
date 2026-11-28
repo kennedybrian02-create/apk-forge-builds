@@ -1,108 +1,1080 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Spelling Stars - Fun Phonics Games</title>
-<style>
-:root{
-  --ink:#2b2250; --card:#fff; --good:#28c76f; --bad:#ff6b6b;
-  --gold:#ffc93c; --pink:#ff7eb6; --purple:#8b5cf6;
-  --shadow:0 8px 0 rgba(0,0,0,.12), 0 14px 26px rgba(0,0,0,.12);
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;min-height:100%}
-body{
-  font-family:"Comic Sans MS","Chalkboard SE","Trebuchet MS",system-ui,sans-serif;
-  color:var(--ink);
-  background:linear-gradient(180deg,#7ee0ff 0%,#c9f3ff 60%,#eafff3 100%);
-  background-attachment:fixed;
-}
-#errbar{
-  background:#fff3cd;color:#664d03;border-bottom:3px solid #ffc93c;
-  padding:10px 14px;font-size:.95rem;text-align:center;position:relative;z-index:200
-}
-#confetti{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:150}
-.wrap{max-width:900px;margin:0 auto;padding:14px 14px 50px;position:relative;z-index:2}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 2px 12px}
-.logo{font-size:1.5rem;font-weight:bold;text-shadow:2px 2px 0 #fff}
-.starbox{background:#fff;border-radius:999px;padding:8px 15px;font-size:1.1rem;box-shadow:0 4px 0 #0001;white-space:nowrap}
-.btn{border:0;cursor:pointer;font-family:inherit;font-weight:bold;color:#fff;background:var(--purple);
-  border-radius:18px;padding:14px 20px;font-size:1.05rem;box-shadow:0 6px 0 #0003}
-.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #0003}
-.btn.small{padding:10px 14px;font-size:.92rem;border-radius:14px}
-.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 5px 0 #0002}
-.btn.go{background:var(--good)}
-.btn.warn{background:var(--pink)}
-.screen{display:none}
-.screen.active{display:block;animation:pop .3s ease}
-@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.hello{background:#fff;border-radius:26px;padding:16px;box-shadow:var(--shadow);margin-bottom:16px;
-  display:flex;gap:14px;align-items:center}
-.face{font-size:3rem;cursor:pointer;animation:bob 2.4s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
-.card{background:var(--card);border-radius:24px;padding:14px;cursor:pointer;text-align:center;
-  box-shadow:var(--shadow);position:relative;overflow:hidden}
-.card:active{transform:translateY(3px)}
-.card .emoji{font-size:2.5rem;display:block;line-height:1.1}
-.card .pat{font-size:1.9rem;font-weight:bold;margin:2px 0}
-.card .nm{font-size:.92rem;opacity:.75}
-.card .eg{font-size:.82rem;opacity:.6;margin-top:4px}
-.card .best{margin-top:6px;font-size:.92rem;min-height:1.2em}
-.ribbon{position:absolute;top:9px;right:-30px;background:var(--gold);color:#4a3b00;font-size:.68rem;
-  padding:3px 34px;transform:rotate(38deg);font-weight:bold}
-.gamebar{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
-.dots{display:flex;gap:6px;flex:1;flex-wrap:wrap}
-.dot{width:16px;height:16px;border-radius:50%;background:#ffffffcc;box-shadow:inset 0 0 0 2px #0001}
-.dot.ok{background:var(--good)}
-.dot.half{background:var(--gold)}
-.dot.no{background:var(--bad)}
-.dot.now{outline:3px solid var(--purple);outline-offset:2px}
-.panel{background:#fff;border-radius:28px;padding:18px;box-shadow:var(--shadow);text-align:center}
-.qtype{display:inline-block;background:var(--purple);color:#fff;border-radius:999px;padding:6px 16px;
-  font-size:.92rem;margin-bottom:4px}
-.tip{font-size:.92rem;background:#fff6d6;border-radius:14px;padding:8px 12px;display:inline-block;margin:8px auto}
-.wordline{font-size:9vw;letter-spacing:3px;margin:14px 0 6px;font-weight:bold}
-@media(min-width:620px){.wordline{font-size:3.4rem}}
-.blank{display:inline-block;min-width:1.5em;border-bottom:8px dashed var(--pink);color:var(--pink)}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px;margin-top:14px}
-.opt{border:0;font-family:inherit;font-weight:bold;cursor:pointer;background:#f3f0ff;color:var(--ink);
-  border-radius:20px;padding:18px 8px;font-size:1.7rem;box-shadow:0 6px 0 #0002}
-.opt:active{transform:translateY(4px);box-shadow:0 2px 0 #0002}
-.opt.right{background:var(--good);color:#fff;animation:cheer .4s}
-.opt.wrong{background:var(--bad);color:#fff;animation:shake .35s}
-.opt[disabled]{opacity:.5;cursor:default}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
-@keyframes cheer{50%{transform:scale(1.12)}}
-.slots,.tiles{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
-.slot{width:52px;height:60px;border-radius:14px;background:#f6f4ff;border:3px dashed #c9bffd;
-  display:flex;align-items:center;justify-content:center;font-size:1.9rem;font-weight:bold}
-.slot.full{border-style:solid;background:#fff;border-color:var(--purple);cursor:pointer}
-.tile{width:52px;height:60px;border-radius:14px;border:0;font-family:inherit;font-size:1.9rem;
-  font-weight:bold;background:var(--gold);color:#4a3b00;box-shadow:0 6px 0 #0002;cursor:pointer}
-.tile:active{transform:translateY(4px);box-shadow:0 2px 0 #0002}
-.tile.used{visibility:hidden}
-.typebox{font-family:inherit;font-size:2rem;text-align:center;border:4px solid #c9bffd;border-radius:18px;
-  padding:10px;width:100%;max-width:340px;letter-spacing:3px;outline:none}
-.typebox:focus{border-color:var(--purple)}
-.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
-.feedback{min-height:52px;margin-top:12px;font-size:1.2rem;font-weight:bold}
-.feedback.ok{color:var(--good)}
-.feedback.no{color:#e0564f}
-.answer{font-size:1.8rem;letter-spacing:3px;color:var(--purple)}
-.trophy{font-size:4.6rem;animation:bob 2s infinite}
-.bigstars{font-size:1.8rem;letter-spacing:3px;margin:8px 0}
-.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.45);
-  display:none;align-items:center;justify-content:center;padding:14px;z-index:180}
-.modal.open{display:flex}
-.modal .box{background:#fff;border-radius:24px;padding:18px;max-width:620px;width:100%;
-  max-height:88vh;overflow:auto;box-shadow:var(--shadow)}
-.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed #ddd}
-.wordlist{font-size:.88rem;line-height:1.75}
-.wordlist b{display:inline-block;min-width:86px}
-footer{text-align:center;font-size:.82rem;opacity:.65;padding:16px}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Race Pace &amp; Split Calculator</title>
+  <style>
+    /* ==========================================================================
+       CSS VARIABLES & THEME TOKENS (FRESH OCEAN SKY & EMERALD PALETTE)
+       ========================================================================== */
+    :root {
+      --bg-page: #f0f7ff;
+      --bg-card: #ffffff;
+      --bg-subtle: #e0f2fe;
+      --bg-input: #f8fafc;
+      --bg-highlight: #e0f2fe;
+      --bg-checkpoint: #ecfdf5;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-color: #cbd5e1;
+      --border-focus: #0284c7;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-contrast: #ffffff;
+      --accent-secondary: #059669;
+      --checkpoint-pill: #059669;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 18px -4px rgba(2, 132, 199, 0.12), 0 2px 6px -1px rgba(15, 23, 42, 0.06);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #060d1a;
+      --bg-card: #0f1b2e;
+      --bg-subtle: #162640;
+      --bg-input: #0a1322;
+      --bg-highlight: rgba(14, 165, 233, 0.18);
+      --bg-checkpoint: rgba(16, 185, 129, 0.16);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #1e3252;
+      --border-focus: #38bdf8;
+      --accent: #0ea5e9;
+      --accent-hover: #38bdf8;
+      --accent-contrast: #041322;
+      --accent-secondary: #10b981;
+      --checkpoint-pill: #10b981;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 8px 20px -4px rgba(0, 0, 0, 0.55);
+    }
+
+    /* ==========================================================================
+       RESET & STRICT MOBILE VIEWPORT CONTAINMENT (NO HORIZONTAL SCROLL)
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0.75rem 0.75rem 3rem;
+    }
+
+    @media (min-width: 600px) {
+      .app-container {
+        padding: 1.25rem 1.25rem 3.5rem;
+      }
+    }
+
+    /* ==========================================================================
+       HEADER & GLOBAL CONTROLS
+       ========================================================================== */
+    .app-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.28);
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .segmented-control {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    .segmented-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 0.4rem 0.65rem;
+      border-radius: 6px;
+      cursor: pointer;
+      min-height: 34px;
+      transition: all 0.15s ease;
+    }
+
+    .segmented-btn.active {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+    }
+
+    /* ==========================================================================
+       GRID & CARDS
+       ========================================================================== */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 820px) {
+      .main-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: start;
+        gap: 1.15rem;
+      }
+      .span-full {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      box-shadow: var(--shadow-md);
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    @media (min-width: 600px) {
+      .card {
+        padding: 1.25rem;
+      }
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       MODE SELECTOR & PRESET CHIPS
+       ========================================================================== */
+    .mode-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.35rem;
+      background: var(--bg-subtle);
+      padding: 0.25rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      margin-bottom: 0.85rem;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.45rem 0.2rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      min-height: 36px;
+      text-align: center;
+      line-height: 1.2;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--bg-card);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.35rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .preset-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.2rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 38px;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .preset-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    /* ==========================================================================
+       THREE-WAY INPUT GROUPS
+       ========================================================================== */
+    .input-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .field-group {
+      background: var(--bg-input);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.7rem 0.8rem;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+      min-width: 0;
+    }
+
+    .field-group.is-target {
+      background: var(--bg-highlight);
+      border-color: var(--accent);
+    }
+
+    .field-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.4rem;
+      gap: 0.4rem;
+    }
+
+    .field-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .target-badge {
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.12rem 0.45rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      display: none;
+    }
+
+    .field-group.is-target .target-badge {
+      display: inline-block;
+    }
+
+    .multi-input-row {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      width: 100%;
+    }
+
+    .input-unit-box {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0 0.45rem;
+      min-height: 44px;
+    }
+
+    .input-unit-box:focus-within {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.18);
+    }
+
+    .num-input {
+      width: 100%;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 1.15rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+      text-align: center;
+    }
+
+    .num-input.left-align {
+      text-align: left;
+    }
+
+    .unit-suffix {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-left: 0.25rem;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .colon-sep {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       PACING STRATEGY, GPS DRIFT & GPX ELEVATION CONTROLS
+       ========================================================================== */
+    .control-block {
+      margin-bottom: 1rem;
+    }
+
+    .control-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.45rem;
+      gap: 0.4rem;
+    }
+
+    .slider-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .slider-val {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--bg-highlight);
+      padding: 0.18rem 0.5rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      height: 30px;
+      cursor: pointer;
+    }
+
+    .range-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: -0.2rem;
+    }
+
+    .half-comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-top: 0.65rem;
+    }
+
+    .half-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.65rem;
+      min-width: 0;
+    }
+
+    .half-box span {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .half-box strong {
+      display: block;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-top: 0.1rem;
+    }
+
+    .gps-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.4rem;
+      margin-top: 0.45rem;
+    }
+
+    .gps-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.25rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 38px;
+    }
+
+    .gps-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    .watch-pace-banner {
+      margin-top: 0.6rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-checkpoint);
+      border: 1px solid var(--accent-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+    }
+
+    .watch-pace-banner strong {
+      font-size: 0.96rem;
+      color: var(--accent-secondary);
+      white-space: nowrap;
+    }
+
+    .gpx-dropzone {
+      border: 1.5px dashed var(--border-color);
+      background: var(--bg-input);
+      border-radius: var(--radius-md);
+      padding: 0.75rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .gpx-dropzone:hover, .gpx-dropzone.dragover {
+      border-color: var(--accent);
+      background: var(--bg-highlight);
+    }
+
+    .gpx-summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: 0.6rem;
+      padding: 0.6rem 0.75rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 0.76rem;
+    }
+
+    /* ==========================================================================
+       SPEED & EQUIVALENT METRICS CARD
+       ========================================================================== */
+    .metrics-trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .metric-tile {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.35rem;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .metric-tile .m-label {
+      font-size: 0.67rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .metric-tile .m-value {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-top: 0.15rem;
+      color: var(--text-primary);
+    }
+
+    .predictions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.45rem;
+    }
+
+    @media (min-width: 600px) {
+      .predictions-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .pred-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      min-width: 0;
+    }
+
+    .pred-dist {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--accent-secondary);
+    }
+
+    .pred-time {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .pred-pace {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       SPLIT TABLE & INTERACTIVE PACE TWEAKING
+       ========================================================================== */
+    .table-actions {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 38px;
+      transition: background-color 0.15s ease;
+    }
+
+    .action-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .action-btn.secondary {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .action-btn.secondary:hover {
+      border-color: var(--accent);
+    }
+
+    .table-wrapper {
+      width: 100%;
+      margin-top: 0.65rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-variant-numeric: tabular-nums;
+    }
+
+    thead {
+      background: var(--bg-subtle);
+    }
+
+    th {
+      padding: 0.55rem 0.35rem;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border-color);
+      text-align: left;
+      word-wrap: break-word;
+    }
+
+    th:nth-child(1), td:nth-child(1) { width: 31%; }
+    th:nth-child(2), td:nth-child(2) { width: 31%; }
+    th:nth-child(3), td:nth-child(3) { width: 17%; }
+    th:nth-child(4), td:nth-child(4) { width: 21%; }
+
+    th:nth-child(3), th:nth-child(4),
+    td:nth-child(3), td:nth-child(4) {
+      text-align: right;
+    }
+
+    td {
+      padding: 0.52rem 0.35rem;
+      font-size: 0.8rem;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-primary);
+      word-wrap: break-word;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:nth-child(even) {
+      background: rgba(148, 163, 184, 0.04);
+    }
+
+    tbody tr.checkpoint-row {
+      background: var(--bg-checkpoint);
+      font-weight: 700;
+    }
+
+    tr.locked-row {
+      background: var(--bg-highlight) !important;
+    }
+
+    .checkpoint-pill {
+      display: inline-block;
+      margin-left: 0.2rem;
+      padding: 0.08rem 0.32rem;
+      font-size: 0.58rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      border-radius: 4px;
+      background: var(--checkpoint-pill);
+      color: #ffffff;
+      vertical-align: middle;
+    }
+
+    .elev-badge {
+      display: inline-block;
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-left: 0.2rem;
+    }
+
+    .elev-badge.up { color: #e11d48; }
+    .elev-badge.down { color: var(--accent-secondary); }
+
+    .pace-tweak-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.18rem;
+    }
+
+    .tweak-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      border-radius: 4px;
+      width: 20px;
+      height: 22px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      line-height: 1;
+    }
+
+    .tweak-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .lock-indicator {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 1px;
+      font-size: 0.72rem;
+    }
+
+    .lock-indicator.locked {
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       SLIDE-OVER RACE DRAWER
+       ========================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.65);
+      backdrop-filter: blur(3px);
+      display: none;
+      justify-content: flex-end;
+      z-index: 1100;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 380px;
+      height: 100%;
+      background: var(--bg-card);
+      border-left: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .drawer-header {
+      padding: 1rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-header h2 {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .drawer-save-box {
+      padding: 0.9rem 1rem;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .text-input {
+      flex: 1;
+      min-width: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.65rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--border-focus);
+    }
+
+    .drawer-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .saved-plan-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .saved-plan-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .saved-plan-name {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .saved-plan-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .saved-plan-actions {
+      display: flex;
+      gap: 0.4rem;
+      margin-top: 0.2rem;
+    }
+
+    /* ==========================================================================
+       MODAL: WRIST PACE BAND JPG GENERATOR
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 400px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-header {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .modal-body {
+      padding: 0.9rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #e2e8f0;
+    }
+
+    .wristband-sheet {
+      width: 100%;
+      max-width: 260px;
+      background: #ffffff;
+      color: #000000;
+      border: 2.5px solid #000000;
+      padding: 0.55rem;
+      font-family: var(--font-mono);
+    }
+
+    .wb-header {
+      border-bottom: 2px solid #000000;
+      padding-bottom: 0.35rem;
+      margin-bottom: 0.35rem;
+      text-align: center;
+    }
+
+    .wb-title {
+      font-size: 0.85rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .wb-meta {
+      font-size: 0.7rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .wb-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .wb-table th {
+      background: #000000;
+      color: #ffffff;
+      font-size: 0.65rem;
+      padding: 0.25rem 0.25rem;
+      border: 1px solid #000000;
+    }
+
+    .wb-table td {
+      color: #000000;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.25rem;
+      border: 1px solid #000000;
+    }
+
+    .wb-table th:nth-child(1), .wb-table td:nth-child(1) { width: 32%; text-align: left; }
+    .wb-table th:nth-child(2), .wb-table td:nth-child(2) { width: 32%; text-align: right; }
+    .wb-table th:nth-child(3), .wb-table td:nth-child(3) { width: 36%; text-align: right; }
+
+    .wb-table tr.wb-cp td {
+      background: #e2e8f0;
+      font-weight: 900;
+    }
+
+    .modal-footer {
+      padding: 0.75rem 1rem;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+    }
+
+    /* ==========================================================================
+       TOAST NOTIFICATION
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(150%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      transition: transform 0.25s ease;
+      z-index: 1200;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
 <style id="__affit">
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{max-width:100%;overflow-x:hidden}
@@ -113,524 +1085,1525 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
 </style>
 </head>
 <body>
+  <div class="app-container">
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="13" r="8"></circle>
+            <path d="M12 9v4l2.5 2.5"></path>
+            <path d="M9 2h6"></path>
+            <path d="M12 2v3"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>Race Pace &amp; Splits</h1>
+          <p>Offline Pacing, GPX &amp; Split Planner</p>
+        </div>
+      </div>
 
-<div id="errbar">Loading the game... if this message stays here, JavaScript is switched off in this browser.</div>
-<canvas id="confetti"></canvas>
+      <div class="header-controls">
+        <!-- Race Drawer Button -->
+        <button type="button" class="action-btn secondary" id="openDrawerBtn" aria-label="Open Saved Race Drawer" style="min-height:40px; padding:0.4rem 0.65rem;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Drawer (<span id="drawerCountBadge">0</span>)</span>
+        </button>
 
-<div class="wrap">
-  <div class="top">
-    <div class="logo">&#11088; Spelling Stars</div>
-    <div style="display:flex;gap:8px;align-items:center">
-      <div class="starbox" id="totalStars">&#11088; 0</div>
-      <button class="btn small ghost" data-act="grown-open">&#128105;&#8205;&#127979;</button>
+        <!-- Global Unit Toggle -->
+        <div class="segmented-control" role="group" aria-label="Distance Unit">
+          <button type="button" class="segmented-btn active" id="unitKmBtn" data-unit="km">KM</button>
+          <button type="button" class="segmented-btn" id="unitMiBtn" data-unit="mi">MILES</button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle dark or light mode" title="Toggle Theme">
+          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <!-- 1. THREE-WAY CALCULATOR CARD -->
+      <section class="card" aria-labelledby="calcHeading">
+        <div class="card-header">
+          <h2 class="card-title" id="calcHeading">1. Target &amp; Pacing Inputs</h2>
+        </div>
+
+        <!-- Mode Selector -->
+        <div class="mode-bar" role="group" aria-label="Calculation Mode">
+          <button type="button" class="mode-btn active" data-mode="pace">Calc Pace</button>
+          <button type="button" class="mode-btn" data-mode="time">Calc Time</button>
+          <button type="button" class="mode-btn" data-mode="distance">Calc Distance</button>
+        </div>
+
+        <!-- Distance Presets -->
+        <div class="preset-row" role="group" aria-label="Race Distance Presets">
+          <button type="button" class="preset-btn" data-km="5">5K</button>
+          <button type="button" class="preset-btn active" data-km="10">10K</button>
+          <button type="button" class="preset-btn" data-km="21.0975">Half</button>
+          <button type="button" class="preset-btn" data-km="42.195">Marathon</button>
+        </div>
+
+        <div class="input-stack">
+          <!-- Distance Input -->
+          <div class="field-group" id="groupDistance">
+            <div class="field-top">
+              <label class="field-label" for="inputDistance">Race Distance</label>
+              <span class="target-badge">Calculated</span>
+            </div>
+            <div class="multi-input-row">
+              <div class="input-unit-box">
+                <input type="number" id="inputDistance" class="num-input left-align" inputmode="decimal" step="any" min="0.01" value="10" aria-label="Race Distance" />
+                <span class="unit-suffix" id="distanceUnitLabel">km</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Target Finish Time Input -->
+          <div class="field-group" id="groupTime">
+            <div class="field-top">
+              <span class="field-label">Target Finish Time</span>
+              <span class="target-badge">Calculated</span>
+            </div>
+            <div class="multi-input-row">
+              <div class="input-unit-box">
+                <input type="number" id="inputHours" class="num-input" inputmode="numeric" min="0" max="99" value="0" aria-label="Hours" />
+                <span class="unit-suffix">hr</span>
+              </div>
+              <span class="colon-sep">:</span>
+              <div class="input-unit-box">
+                <input type="number" id="inputMinutes" class="num-input" inputmode="numeric" min="0" max="59" value="45" aria-label="Minutes" />
+                <span class="unit-suffix">min</span>
+              </div>
+              <span class="colon-sep">:</span>
+              <div class="input-unit-box">
+                <input type="number" id="inputSeconds" class="num-input" inputmode="numeric" min="0" max="59" value="00" aria-label="Seconds" />
+                <span class="unit-suffix">sec</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Average Pace Input -->
+          <div class="field-group is-target" id="groupPace">
+            <div class="field-top">
+              <span class="field-label" id="paceUnitLabel">Average Pace (min/km)</span>
+              <span class="target-badge">Calculated</span>
+            </div>
+            <div class="multi-input-row">
+              <div class="input-unit-box">
+                <input type="number" id="inputPaceMin" class="num-input" inputmode="numeric" min="0" max="59" value="4" aria-label="Pace Minutes" />
+                <span class="unit-suffix">min</span>
+              </div>
+              <span class="colon-sep">:</span>
+              <div class="input-unit-box">
+                <input type="number" id="inputPaceSec" class="num-input" inputmode="numeric" min="0" max="59" value="30" aria-label="Pace Seconds" />
+                <span class="unit-suffix" id="paceSecUnitSuffix">/km</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PACING STRATEGY, GPS DRIFT & GPX ELEVATION -->
+      <section class="card" aria-labelledby="strategyHeading">
+        <div class="card-header">
+          <h2 class="card-title" id="strategyHeading">2. Strategy, GPS &amp; GPX</h2>
+        </div>
+
+        <!-- Pacing Strategy Slider -->
+        <div class="control-block">
+          <div class="slider-header">
+            <label class="slider-title" for="strategySlider">Split Strategy Curve</label>
+            <span class="slider-val tabular" id="strategyLabel">0% (Even Pace)</span>
+          </div>
+          <input type="range" id="strategySlider" min="-5" max="5" step="0.5" value="0" />
+          <div class="range-ticks">
+            <span>-5% Negative</span>
+            <span>0% Even</span>
+            <span>+5% Positive</span>
+          </div>
+
+          <div class="half-comparison">
+            <div class="half-box">
+              <span>1st Half Avg Pace</span>
+              <strong class="tabular" id="firstHalfPace">4:30 /km</strong>
+            </div>
+            <div class="half-box">
+              <span>2nd Half Avg Pace</span>
+              <strong class="tabular" id="secondHalfPace">4:30 /km</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- GPS Drift Buffer Toggle -->
+        <div class="control-block">
+          <div class="slider-header">
+            <span class="slider-title">GPS Course Drift Buffer</span>
+            <span class="slider-val" id="gpsStatusLabel">Off (0%)</span>
+          </div>
+          <div class="gps-options" role="group" aria-label="GPS Drift Buffer">
+            <button type="button" class="gps-btn active" data-gps="0">Off</button>
+            <button type="button" class="gps-btn" data-gps="1">+1.0%</button>
+            <button type="button" class="gps-btn" data-gps="1.5">+1.5%</button>
+          </div>
+          <div class="watch-pace-banner">
+            <span>Target Watch Pace:</span>
+            <strong class="tabular" id="watchTargetPace">4:30 /km</strong>
+          </div>
+        </div>
+
+        <!-- GPX Elevation Course Upload -->
+        <div class="control-block">
+          <div class="slider-header">
+            <span class="slider-title">Course GPX Elevation Profile</span>
+            <span class="slider-val" id="gpxStatusBadge">Flat Course</span>
+          </div>
+          <div class="gpx-dropzone" id="gpxDropzone" role="button" tabindex="0" aria-label="Upload GPX course file">
+            <input type="file" id="gpxFileInput" accept=".gpx,application/gpx+xml" style="display:none;" />
+            <div style="font-size:0.8rem; font-weight:800; color:var(--accent);">+ Upload .GPX Course File</div>
+            <div style="font-size:0.71rem; color:var(--text-muted); margin-top:2px;">Auto-adjusts split paces for hills &amp; climbs offline</div>
+          </div>
+          <div class="gpx-summary-bar" id="gpxSummaryBar" style="display:none;">
+            <div>
+              <strong id="gpxFileName" style="display:block; color:var(--text-primary);">course.gpx</strong>
+              <span class="tabular" id="gpxElevStats" style="color:var(--text-muted);">+0m / -0m</span>
+            </div>
+            <button type="button" class="action-btn secondary" id="clearGpxBtn" style="min-height:30px; padding:0.25rem 0.55rem; font-size:0.72rem;">Clear GPX</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SPEED & EQUIVALENT METRICS CARD -->
+      <section class="card span-full" aria-labelledby="metricsHeading">
+        <div class="card-header">
+          <h2 class="card-title" id="metricsHeading">3. Speed &amp; Riegel Race Predictions</h2>
+        </div>
+
+        <div class="metrics-trio">
+          <div class="metric-tile">
+            <div class="m-label">Treadmill (km/h)</div>
+            <div class="m-value tabular" id="metricKmh">13.33</div>
+          </div>
+          <div class="metric-tile">
+            <div class="m-label">Treadmill (mph)</div>
+            <div class="m-value tabular" id="metricMph">8.28</div>
+          </div>
+          <div class="metric-tile">
+            <div class="m-label">400m Track Lap</div>
+            <div class="m-value tabular" id="metricLap400">1:48.0</div>
+          </div>
+        </div>
+
+        <div class="predictions-grid" id="predictionsGrid">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+
+      <!-- 4. DYNAMIC SPLIT TABLE & PACE BAND VIEW -->
+      <section class="card span-full" aria-labelledby="splitsHeading">
+        <div class="card-header">
+          <h2 class="card-title" id="splitsHeading">4. Race Split Breakdown</h2>
+          <div class="table-actions">
+            <button type="button" class="action-btn secondary" id="resetLocksBtn" style="display:none;">
+              Reset Custom Splits
+            </button>
+            <button type="button" class="action-btn secondary" id="copySplitsBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              Copy Splits
+            </button>
+            <button type="button" class="action-btn" id="openPaceBandBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              Wrist Pace Band
+            </button>
+          </div>
+        </div>
+        <p style="font-size: 0.74rem; color: var(--text-muted); margin-bottom: 0.35rem;">
+          Tap <strong>-</strong> or <strong>+</strong> on any split to manually tweak its pace; unlocked splits automatically rebalance to preserve your Goal Finish Time.
+        </p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th id="splitColHeader">Split (km)</th>
+                <th>Pace</th>
+                <th>Split</th>
+                <th>Elapsed</th>
+              </tr>
+            </thead>
+            <tbody id="splitsTableBody">
+              <!-- Populated dynamically via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- WRIST PACE BAND JPG MODAL -->
+  <div class="modal-backdrop" id="paceBandModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="modalTitle">Wrist Pace Band Preview</h3>
+        <button type="button" class="icon-btn" id="closeModalBtn" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="wristband-sheet" id="wristbandSheet">
+          <div class="wb-header">
+            <div class="wb-title" id="wbRaceTitle">10K PACE BAND</div>
+            <div class="wb-meta" id="wbMetaInfo">Goal: 45:00 | Avg: 4:30/km</div>
+          </div>
+          <table class="wb-table">
+            <thead>
+              <tr>
+                <th id="wbDistCol">KM</th>
+                <th>PACE</th>
+                <th>TIME</th>
+              </tr>
+            </thead>
+            <tbody id="wbTableBody">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="action-btn secondary" id="closeModalFooterBtn">Close</button>
+        <button type="button" class="action-btn" id="downloadJpgBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Download JPG
+        </button>
+      </div>
     </div>
   </div>
 
-  <section id="home" class="screen active">
-    <div class="hello">
-      <div class="face" id="homeFace" data-act="face">&#129418;</div>
-      <div style="text-align:left">
-        <div style="font-size:1.2rem"><b>Hi speller!</b> Pick a club to play in.</div>
-        <div style="opacity:.7;font-size:.92rem">Each club teaches one special letter team. Collect stars!</div>
+  <!-- SAVED RACE DRAWER -->
+  <div class="drawer-backdrop" id="raceDrawerBackdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h2 id="drawerTitle">Saved Race Plans</h2>
+        <button type="button" class="icon-btn" id="closeDrawerBtn" aria-label="Close Race Drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
       </div>
-    </div>
-    <div class="grid" id="sessionGrid"></div>
-  </section>
-
-  <section id="game" class="screen">
-    <div class="gamebar">
-      <button class="btn small ghost" data-act="map">&#11013; Map</button>
-      <div class="dots" id="dots"></div>
-      <div class="starbox" id="roundStars">&#11088; 0</div>
-    </div>
-    <div class="panel">
-      <div id="sessionHead" style="font-size:1.05rem;font-weight:bold"></div>
-      <div id="sessionTip" class="tip"></div>
-      <div id="qcard"></div>
-      <div class="feedback" id="feedback"></div>
-      <div class="row" id="controls"></div>
-    </div>
-  </section>
-
-  <section id="done" class="screen">
-    <div class="panel">
-      <div class="trophy" id="trophy">&#127942;</div>
-      <h2 id="doneTitle">Brilliant!</h2>
-      <div class="bigstars" id="doneStars"></div>
-      <p id="doneMsg" style="font-size:1.05rem"></p>
-      <div id="missedBox" style="font-size:.98rem"></div>
-      <div class="row">
-        <button class="btn go" data-act="again">&#128257; Play again</button>
-        <button class="btn ghost" data-act="map">&#128506; Back to map</button>
+      <div class="drawer-save-box">
+        <input type="text" id="planNameInput" class="text-input" placeholder="e.g. Dublin Marathon A-Goal" maxlength="40" />
+        <button type="button" class="action-btn" id="savePlanBtn">Save</button>
       </div>
-    </div>
-  </section>
-
-  <footer>Made for brilliant 7-year-old spellers - works offline</footer>
-</div>
-
-<div class="modal" id="grownModal">
-  <div class="box">
-    <h2 style="margin-top:0">&#128105;&#8205;&#127979; Grown-ups corner</h2>
-    <div class="sw"><span>&#128266; Sound effects</span><button class="btn small" id="tglSound" data-act="tgl-sound">ON</button></div>
-    <div class="sw"><span>&#128483; Spoken words</span><button class="btn small" id="tglVoice" data-act="tgl-voice">ON</button></div>
-    <div class="sw"><span>&#128034; Slow voice</span><button class="btn small" id="tglSlow" data-act="tgl-slow">OFF</button></div>
-    <p style="font-size:.9rem;background:#f3f0ff;padding:10px;border-radius:14px">
-      Each club drills one grapheme through 4 activities: choose the missing letters, spot the correct
-      spelling, build the word from tiles after hearing it, and free typing (with a look-cover-write-check
-      Peek button). A first wrong answer gives a friendly retry; a second shows and reads the correct word.
-      Stars are only given for first-try answers. 8 questions is about 4 minutes.
-    </p>
-    <h3>Word lists</h3>
-    <div class="wordlist" id="wordlist"></div>
-    <div class="row">
-      <button class="btn warn" data-act="reset">&#129529; Reset progress</button>
-      <button class="btn ghost" data-act="grown-close">Close</button>
+      <div class="drawer-list" id="savedPlansList">
+        <!-- Populated dynamically via JS -->
+      </div>
     </div>
   </div>
-</div>
 
-<script>
-/* ---------- crash reporter: show problems instead of a blank page ---------- */
-function fail(msg){
-  var b=document.getElementById('errbar');
-  if(b){ b.style.display='block'; b.innerHTML='&#9888; '+msg; }
-}
-window.onerror=function(m,src,line){ fail('Script error: '+m+' (line '+line+')'); };
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-/* ---------- DATA ---------- */
-var DATA=[
- {id:'ch',pat:'ch',emoji:'\uD83D\uDC35',name:'Chatty Chimp',
-  tip:'"ch" says /ch/ - like in chip and lunch.',conf:['sh','th','tch','j'],
-  words:['chip','chop','chin','chat','chess','chick','cheese','much','rich','lunch','bench','church']},
- {id:'sh',pat:'sh',emoji:'\uD83D\uDC11',name:'Shiny Sheep',
-  tip:'"sh" says /sh/ - the quiet sound: shhh!',conf:['ch','th','s','ss'],
-  words:['ship','shop','shed','shell','fish','wish','dish','brush','crash','shark','shut','splash']},
- {id:'th',pat:'th',emoji:'\uD83E\uDDB7',name:'Thumbs Up',
-  tip:'"th" - poke your tongue out a tiny bit!',conf:['ch','sh','f','v'],
-  words:['thin','this','that','then','with','bath','moth','path','think','three','cloth','teeth']},
- {id:'ou',pat:'ou',emoji:'\uD83D\uDC2D',name:'Loud Mouse',
-  tip:'"ou" says /ow/ - a loud shout in a house.',conf:['ow','oo','au','aw'],
-  words:['out','loud','cloud','round','found','sound','shout','mouth','south','house','mouse','proud']},
- {id:'ow',pat:'ow',emoji:'\uD83E\uDD89',name:'Wow Owl',
-  tip:'"ow" often ends a word: cow, now, how!',conf:['ou','oa','au','oi'],
-  words:['owl','cow','how','now','down','town','brown','clown','crown','growl','flower','power']},
- {id:'ie',pat:'ie',emoji:'\uD83E\uDD67',name:'Pie in the Sky',
-  tip:'"ie" can say /igh/ - pie, tie, flies.',conf:['igh','y','ei','ye'],
-  words:['pie','tie','lie','die','flies','cries','tries','fries','dries','dried','spied','replied']},
- {id:'oo1',pat:'oo',emoji:'\uD83C\uDF19',name:'Moon Zoo',
-  tip:'Long "oo" - a big round oooo sound!',conf:['u','ue','ew','o'],
-  words:['moon','zoo','food','pool','room','boot','roof','cool','spoon','broom','tooth','balloon']},
- {id:'oo2',pat:'oo',emoji:'\uD83D\uDCDA',name:'Good Book',
-  tip:'Short "oo" - a quick oo, like book and foot.',conf:['u','ou','oul','ue'],
-  words:['book','look','cook','took','good','wood','hood','foot','wool','hook','stood','shook']},
- {id:'aw',pat:'aw',emoji:'\uD83D\uDC3E',name:'Yawning Paw',
-  tip:'"aw" says /or/ - saw, paw, yawn. Big yawn!',conf:['or','au','ar','oa'],
-  words:['saw','paw','jaw','law','raw','claw','draw','straw','crawl','lawn','dawn','yawn']},
- {id:'ck',pat:'ck',emoji:'\uD83E\uDD86',name:'Quack Duck',
-  tip:'Short vowel then /k/ at the end? Use "ck"!',conf:['k','c','cc','ke'],
-  words:['duck','pack','sock','kick','rock','lock','black','stick','clock','truck','neck','brick']},
- {id:'ee',pat:'ee',emoji:'\uD83D\uDC1D',name:'Deep Sea Bee',
-  tip:'"ee" says /ee/ - see the green tree!',conf:['ea','ie','e','ey'],
-  words:['see','bee','tree','feet','keep','green','sleep','sheep','queen','street','sweet','three']},
- {id:'ai',pat:'ai',emoji:'\uD83D\uDE82',name:'Rainy Train',
-  tip:'"ai" says /ay/ in the MIDDLE of a word.',conf:['ay','a','ei','ae'],
-  words:['rain','train','pain','main','sail','tail','nail','paint','chain','snail','brain','afraid']},
- {id:'ar',pat:'ar',emoji:'\u2B50',name:'Star Car',
-  tip:'"ar" says /ar/ - like a pirate: arrr!',conf:['or','a','er','ir'],
-  words:['car','star','park','dark','farm','arm','hard','sharp','yard','party','garden','market']},
- {id:'or',pat:'or',emoji:'\u26A1',name:'Storm Fork',
-  tip:'"or" says /or/ - a short morning storm.',conf:['ar','aw','ur','oar'],
-  words:['for','fork','horn','corn','sort','short','storm','north','thorn','sport','morning','forty']},
- {id:'cork',pat:'c',emoji:'\uD83D\uDC31',name:'Cat or Kite?',mixed:true,
-  tip:'Rule: use "c" before a, o, u - use "k" before e and i.',conf:['c','k'],
-  words:[{w:'cat',p:'c'},{w:'cup',p:'c'},{w:'cot',p:'c'},{w:'cold',p:'c'},{w:'come',p:'c'},{w:'card',p:'c'},
-         {w:'corn',p:'c'},{w:'curl',p:'c'},{w:'kit',p:'k'},{w:'kid',p:'k'},{w:'king',p:'k'},{w:'kept',p:'k'},
-         {w:'kiss',p:'k'},{w:'keep',p:'k'},{w:'kind',p:'k'},{w:'key',p:'k'}]},
- {id:'mix',pat:'*',emoji:'\uD83C\uDFAA',name:'Mixed Challenge',challenge:true,
-  tip:'Words from EVERY club. Super speller time!',conf:[],words:[]}
-];
+  <script>
+    (function () {
+      'use strict';
 
-/* ---------- small helpers ---------- */
-function el(id){ return document.getElementById(id); }
-function all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
-function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
-function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
-function norm(entry,ses){ return (typeof entry==='string') ? {w:entry,p:ses.pat,ses:ses} : {w:entry.w,p:entry.p,ses:ses}; }
+      /* ========================================================================
+         CONSTANTS & APPLICATION STATE
+         ======================================================================== */
+      const KM_PER_MILE = 1.609344;
+      const STORAGE_KEY = 'race_pace_calculator_state_v2';
+      const DRAWER_STORAGE_KEY = 'race_pace_saved_plans_v1';
 
-/* ---------- saved progress ---------- */
-var KEY='spellingStars_v2';
-var save={best:{},sound:true,voice:true,slow:false};
-try{ var raw=localStorage.getItem(KEY); if(raw){ var s=JSON.parse(raw); for(var k in s) save[k]=s[k]; } }catch(e){}
-function persist(){ try{ localStorage.setItem(KEY,JSON.stringify(save)); }catch(e){} }
+      const PRESETS = [
+        { name: '5K', km: 5 },
+        { name: '10K', km: 10 },
+        { name: 'Half Marathon', km: 21.0975 },
+        { name: 'Marathon', km: 42.195 }
+      ];
 
-/* ---------- sound ---------- */
-var actx=null;
-function beep(freqs,type,dur,vol){
-  if(!save.sound) return;
-  type=type||'sine'; dur=dur||.14; vol=vol||.22;
-  try{
-    var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
-    actx=actx||new AC(); if(actx.state==='suspended') actx.resume();
-    var t0=actx.currentTime;
-    for(var i=0;i<freqs.length;i++){
-      var o=actx.createOscillator(), g=actx.createGain();
-      o.type=type; o.frequency.value=freqs[i];
-      g.gain.setValueAtTime(.0001,t0+i*dur);
-      g.gain.exponentialRampToValueAtTime(vol,t0+i*dur+.02);
-      g.gain.exponentialRampToValueAtTime(.0001,t0+i*dur+dur);
-      o.connect(g); g.connect(actx.destination);
-      o.start(t0+i*dur); o.stop(t0+i*dur+dur+.05);
-    }
-  }catch(e){}
-}
-function sndGood(){ beep([660,880,1320],'sine',.12); }
-function sndBad(){ beep([320,240],'triangle',.17,.16); }
-function sndTap(){ beep([720],'square',.05,.08); }
-function sndWin(){ beep([523,659,784,1047,1319],'sine',.13); }
+      let state = {
+        unit: 'km',
+        mode: 'pace',
+        distanceKm: 10,
+        totalSeconds: 2700,
+        paceSecPerKm: 270,
+        strategyPct: 0,
+        gpsDriftPct: 0,
+        theme: 'light',
+        gpxData: null,
+        lockedSplits: {}
+      };
 
-/* ---------- voice ---------- */
-var voices=[];
-function loadVoices(){ try{ voices=window.speechSynthesis?speechSynthesis.getVoices():[]; }catch(e){ voices=[]; } }
-try{ if(window.speechSynthesis){ loadVoices(); speechSynthesis.onvoiceschanged=loadVoices; } }catch(e){}
-function bestVoice(){
-  if(!voices.length) return null;
-  var i;
-  for(i=0;i<voices.length;i++) if(/en-GB/i.test(voices[i].lang)&&/female|kate|serena|sonia|libby/i.test(voices[i].name)) return voices[i];
-  for(i=0;i<voices.length;i++) if(/en-GB/i.test(voices[i].lang)) return voices[i];
-  for(i=0;i<voices.length;i++) if(/^en/i.test(voices[i].lang)) return voices[i];
-  return voices[0];
-}
-function say(text,rate){
-  if(!save.voice) return;
-  try{
-    if(!window.speechSynthesis) return;
-    speechSynthesis.cancel();
-    var u=new SpeechSynthesisUtterance(text);
-    u.rate=(save.slow?(rate||.85)*.7:(rate||.85)); u.pitch=1.15;
-    var v=bestVoice(); if(v) u.voice=v;
-    speechSynthesis.speak(u);
-  }catch(e){}
-}
-function sayWord(w){ say(w,.78); }
-function spellOut(w){ say(w.split('').join(' , ')+' . '+w,.7); }
+      let savedPlans = [];
 
-/* ---------- confetti ---------- */
-var cvs,cx,parts=[],raf=null;
-function sizeC(){ if(!cvs) return; cvs.width=window.innerWidth; cvs.height=window.innerHeight; }
-function confetti(n){
-  if(!cx) return;
-  var CC=['#ff6b6b','#ffc93c','#28c76f','#8b5cf6','#ff7eb6','#36c5f0'];
-  for(var i=0;i<(n||70);i++) parts.push({x:Math.random()*cvs.width,y:-20-Math.random()*200,
-    r:7+Math.random()*9,c:CC[i%CC.length],vy:2.5+Math.random()*4,vx:-1.6+Math.random()*3.2,
-    a:Math.random()*6,va:-.25+Math.random()*.5});
-  if(!raf) raf=requestAnimationFrame(tickC);
-}
-function tickC(){
-  cx.clearRect(0,0,cvs.width,cvs.height);
-  for(var i=0;i<parts.length;i++){ var p=parts[i];
-    p.x+=p.vx;p.y+=p.vy;p.a+=p.va;
-    cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;
-    cx.fillRect(-p.r/2,-p.r/2,p.r,p.r*.62);cx.restore(); }
-  parts=parts.filter(function(p){return p.y<cvs.height+40;});
-  if(parts.length) raf=requestAnimationFrame(tickC);
-  else { raf=null; cx.clearRect(0,0,cvs.width,cvs.height); }
-}
+      /* ========================================================================
+         DOM REFERENCES
+         ======================================================================== */
+      const dom = {
+        unitKmBtn: document.getElementById('unitKmBtn'),
+        unitMiBtn: document.getElementById('unitMiBtn'),
+        themeToggleBtn: document.getElementById('themeToggleBtn'),
+        themeIconSun: document.getElementById('themeIconSun'),
+        themeIconMoon: document.getElementById('themeIconMoon'),
 
-/* ---------- state ---------- */
-var state={ses:null,q:[],i:0,stars:0,tries:0,locked:false,picked:[],missed:[]};
-var TYPES=['gap','choose','build','type'];
+        openDrawerBtn: document.getElementById('openDrawerBtn'),
+        drawerCountBadge: document.getElementById('drawerCountBadge'),
+        raceDrawerBackdrop: document.getElementById('raceDrawerBackdrop'),
+        closeDrawerBtn: document.getElementById('closeDrawerBtn'),
+        planNameInput: document.getElementById('planNameInput'),
+        savePlanBtn: document.getElementById('savePlanBtn'),
+        savedPlansList: document.getElementById('savedPlansList'),
 
-function showScreen(id){
-  all('.screen').forEach(function(s){ s.className='screen'; });
-  var t=el(id); if(t) t.className='screen active';
-  window.scrollTo(0,0);
-}
-function totalStars(){ var n=0; for(var k in save.best) n+=save.best[k]; return n; }
-function renderHome(){
-  var g=el('sessionGrid'); if(!g) return;
-  var html='';
-  DATA.forEach(function(s){
-    var best=save.best[s.id]||0;
-    var eg=s.challenge?'all the clubs!':s.words.slice(0,3).map(function(w){return typeof w==='string'?w:w.w;}).join(' - ');
-    html+='<div class="card" data-act="open" data-id="'+s.id+'">'+
-      (best>=8?'<div class="ribbon">PERFECT</div>':'')+
-      '<span class="emoji">'+s.emoji+'</span>'+
-      '<div class="pat">'+(s.challenge?'\u2605':'"'+(s.mixed?'c / k':s.pat)+'"')+'</div>'+
-      '<div class="nm">'+s.name+'</div><div class="eg">'+eg+'</div>'+
-      '<div class="best">'+(best?new Array(best+1).join('\u2B50'):'<span style="opacity:.4">not played yet</span>')+'</div></div>';
-  });
-  g.innerHTML=html;
-  el('totalStars').innerHTML='\u2B50 '+totalStars();
-}
+        modeBtns: document.querySelectorAll('.mode-btn'),
+        presetBtns: document.querySelectorAll('.preset-btn'),
 
-/* ---------- round building ---------- */
-function allWords(){
-  var out=[];
-  DATA.forEach(function(s){ if(!s.challenge) s.words.forEach(function(w){ out.push(norm(w,s)); }); });
-  return out;
-}
-function makeQueue(ses){
-  var pool = ses.challenge ? shuffle(allWords()).slice(0,8)
-           : shuffle(ses.words).slice(0,8).map(function(w){ return norm(w,ses); });
-  while(pool.length<8) pool=pool.concat(pool);
-  pool=pool.slice(0,8);
-  var types=shuffle(TYPES.concat(TYPES));
-  return pool.map(function(item,i){
-    var t=types[i];
-    if(item.w.indexOf(item.p)<0 && (t==='gap')) t='type';
-    if(t==='build' && item.w.length>7) t='type';
-    if(t==='type' && item.w.length>9) t='choose';
-    return {w:item.w,p:item.p,ses:item.ses,type:t,result:null};
-  });
-}
-function swapPat(word,pat,rep){ var i=word.indexOf(pat); return i<0?word+rep:word.slice(0,i)+rep+word.slice(i+pat.length); }
-function wrongSpellings(q,n){
-  n=n||2;
-  var conf=(q.ses.conf||[]).filter(function(c){return c!==q.p;});
-  var out=[],i;
-  shuffle(conf).forEach(function(c){ var alt=swapPat(q.w,q.p,c); if(out.length<n && alt!==q.w && out.indexOf(alt)<0) out.push(alt); });
-  var guard=0;
-  while(out.length<n && guard++<25){
-    var k=1+Math.floor(Math.random()*(q.w.length-1));
-    var alt2=q.w.slice(0,k)+q.w.charAt(k)+q.w.slice(k);
-    if(alt2!==q.w && out.indexOf(alt2)<0) out.push(alt2);
-  }
-  return out.slice(0,n);
-}
+        groupDistance: document.getElementById('groupDistance'),
+        groupTime: document.getElementById('groupTime'),
+        groupPace: document.getElementById('groupPace'),
 
-/* ---------- game ---------- */
-function startSession(id){
-  var ses=null;
-  DATA.forEach(function(s){ if(s.id===id) ses=s; });
-  if(!ses) return;
-  state.ses=ses; state.q=makeQueue(ses); state.i=0; state.stars=0; state.missed=[];
-  el('sessionHead').innerHTML=ses.emoji+' '+ses.name+(ses.challenge?'':' - the "'+(ses.mixed?'c / k':ses.pat)+'" club');
-  el('sessionTip').textContent='\uD83D\uDCA1 '+ses.tip;
-  el('roundStars').innerHTML='\u2B50 0';
-  showScreen('game'); renderQ();
-}
-function renderDots(){
-  el('dots').innerHTML=state.q.map(function(q,i){
-    return '<div class="dot '+(q.result||'')+' '+(i===state.i?'now':'')+'"></div>'; }).join('');
-}
-function renderQ(){
-  var q=state.q[state.i];
-  state.tries=0; state.locked=false; state.picked=[];
-  renderDots();
-  el('feedback').textContent=''; el('feedback').className='feedback';
-  var c=el('qcard'), ctl=el('controls');
-  var listen='<button class="btn small" data-act="listen">\uD83D\uDD0A Say it</button>';
-  var spell='<button class="btn small ghost" data-act="spell">\uD83D\uDC22 Spell it</button>';
-  var peek='<button class="btn small ghost" data-act="peek">\uD83D\uDC40 Peek</button>';
+        inputDistance: document.getElementById('inputDistance'),
+        distanceUnitLabel: document.getElementById('distanceUnitLabel'),
 
-  if(q.type==='gap'){
-    var at=q.w.indexOf(q.p);
-    var before=q.w.slice(0,at), after=q.w.slice(at+q.p.length);
-    var others=shuffle((q.ses.conf||['sh','th','oo']).filter(function(x){return x!==q.p;})).slice(0,2);
-    var opts=shuffle([q.p].concat(others));
-    c.innerHTML='<div class="qtype">\uD83E\uDDE9 Fill in the missing letters</div>'+
-      '<div class="wordline">'+before+'<span class="blank">?</span>'+after+'</div>'+
-      '<div class="opts">'+opts.map(function(o){return '<button class="opt" data-act="opt" data-ans="'+o+'">'+o+'</button>';}).join('')+'</div>';
-    ctl.innerHTML=listen+spell; sayWord(q.w);
-  }
-  else if(q.type==='choose'){
-    var o2=shuffle([q.w].concat(wrongSpellings(q,2)));
-    c.innerHTML='<div class="qtype">\uD83D\uDD0D Which spelling is correct?</div>'+
-      '<div style="font-size:1.05rem;margin-top:8px">Listen... which one looks right?</div>'+
-      '<div class="opts">'+o2.map(function(o){return '<button class="opt" style="font-size:1.5rem" data-act="opt" data-ans="'+o+'">'+o+'</button>';}).join('')+'</div>';
-    ctl.innerHTML=listen; sayWord(q.w);
-  }
-  else if(q.type==='build'){
-    var letters=shuffle(q.w.split(''));
-    c.innerHTML='<div class="qtype">\uD83E\uDDF1 Listen and build the word</div>'+
-      '<div class="slots" id="slots">'+q.w.split('').map(function(_,i){return '<div class="slot" data-act="slot" data-i="'+i+'"></div>';}).join('')+'</div>'+
-      '<div class="tiles" id="tiles">'+letters.map(function(l,i){return '<button class="tile" data-act="tile" data-tile="'+i+'" data-l="'+l+'">'+l+'</button>';}).join('')+'</div>';
-    ctl.innerHTML=listen+spell+peek+'<button class="btn small warn" data-act="clear">\u21A9 Clear</button>';
-    sayWord(q.w);
-  }
-  else {
-    c.innerHTML='<div class="qtype">\u2328 Listen and type it!</div>'+
-      '<div style="margin:10px 0;font-size:1rem">Tap Say it, then write the word.</div>'+
-      '<input class="typebox" id="typebox" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="type here">';
-    ctl.innerHTML=listen+spell+peek+'<button class="btn go small" data-act="check">\u2705 Check</button>';
-    sayWord(q.w);
-    setTimeout(function(){ var t=el('typebox'); if(t) t.focus(); },150);
-  }
-}
-function paintSlots(){
-  all('#slots .slot').forEach(function(s,i){
-    var p=state.picked[i];
-    s.textContent=p?p.l:'';
-    s.className='slot'+(p?' full':'');
-  });
-}
-function clearSlots(){
-  state.picked=[];
-  all('.tile').forEach(function(t){ t.className='tile'; });
-  paintSlots();
-}
-function checkTyped(){
-  if(state.locked) return;
-  var q=state.q[state.i], box=el('typebox'); if(!box) return;
-  var val=box.value.replace(/\s/g,'').toLowerCase();
-  if(!val) return;
-  if(val===q.w){ box.style.borderColor='var(--good)'; win(); }
-  else { box.style.borderColor='var(--bad)'; lose(); }
-}
-var PRAISE=['Brilliant! \uD83C\uDF1F','Super spelling! \uD83C\uDF89','You got it! \uD83E\uDD73','Amazing! \uD83D\uDE80','Spot on! \uD83D\uDC4F','Word wizard! \uD83E\uDDD9'];
-var NUDGE=['Nearly! Try once more','Oops - have another go!','Close! Listen again','Not quite... you can do it!'];
-function win(){
-  state.locked=true;
-  var q=state.q[state.i], first=(state.tries===0);
-  q.result=first?'ok':'half';
-  if(first){ state.stars++; el('roundStars').innerHTML='\u2B50 '+state.stars; }
-  sndGood(); confetti(first?55:25);
-  el('feedback').className='feedback ok';
-  el('feedback').innerHTML=pick(PRAISE)+' <span class="answer">'+q.w+'</span>';
-  say(first?'Yes! '+q.w:'Well done. '+q.w,.85);
-  renderDots();
-  el('controls').innerHTML='<button class="btn go" data-act="next">Next \u27A1</button>';
-  setTimeout(function(){ if(state.locked && state.q[state.i]===q) nextQ(); },1700);
-}
-function lose(){
-  var q=state.q[state.i];
-  state.tries++;
-  sndBad();
-  if(state.tries===1){
-    el('feedback').className='feedback no';
-    el('feedback').textContent=pick(NUDGE);
-    say('Try again',.9);
-    if(q.type==='build') setTimeout(clearSlots,600);
-    if(q.type==='type'){ var b=el('typebox'); if(b) b.select(); }
-  }else{
-    state.locked=true; q.result='no'; state.missed.push(q.w);
-    el('feedback').className='feedback no';
-    el('feedback').innerHTML='The word is <span class="answer">'+q.w+'</span><br><span style="font-size:.9rem;color:#555">Say it, then tap Next</span>';
-    spellOut(q.w);
-    all('#qcard .opt').forEach(function(o){
-      o.disabled=true;
-      if(o.getAttribute('data-ans')===(q.type==='gap'?q.p:q.w)) o.className='opt right';
-    });
-    el('controls').innerHTML='<button class="btn" data-act="spell">\uD83D\uDC22 Spell it</button><button class="btn go" data-act="next">Next \u27A1</button>';
-    renderDots();
-  }
-}
-function nextQ(){ state.i++; if(state.i>=state.q.length) finish(); else renderQ(); }
-function finish(){
-  var s=state.stars, ses=state.ses;
-  if(!save.best[ses.id]||s>save.best[ses.id]) save.best[ses.id]=s;
-  persist(); renderHome();
-  el('doneStars').innerHTML=new Array(s+1).join('\u2B50')+new Array(8-s+1).join('\u2606');
-  el('trophy').innerHTML=s>=8?'\uD83C\uDFC6':s>=6?'\uD83E\uDD47':s>=4?'\uD83C\uDF96':'\uD83C\uDF31';
-  el('doneTitle').textContent=s>=8?'PERFECT! Super Speller!':s>=6?'Fantastic work!':s>=4?'Great effort!':'Good try - keep going!';
-  el('doneMsg').textContent='You earned '+s+' out of 8 stars in the '+ses.name+' club.';
-  var uniq=state.missed.filter(function(v,i,a){return a.indexOf(v)===i;});
-  el('missedBox').innerHTML=uniq.length?'Words to practise again: <b>'+uniq.join(', ')+'</b>':'You spelled every word! \uD83C\uDF8A';
-  sndWin(); confetti(140);
-  say(s>=6?'Wow! Super spelling!':'Good job! Keep practising!',.9);
-  showScreen('done');
-}
+        inputHours: document.getElementById('inputHours'),
+        inputMinutes: document.getElementById('inputMinutes'),
+        inputSeconds: document.getElementById('inputSeconds'),
 
-/* ---------- one click handler for everything ---------- */
-document.addEventListener('click',function(e){
-  var t=e.target;
-  var node=(t&&t.closest)?t.closest('[data-act]'):null;
-  if(!node) return;
-  var act=node.getAttribute('data-act');
-  var q=state.q[state.i];
+        inputPaceMin: document.getElementById('inputPaceMin'),
+        inputPaceSec: document.getElementById('inputPaceSec'),
+        paceUnitLabel: document.getElementById('paceUnitLabel'),
+        paceSecUnitSuffix: document.getElementById('paceSecUnitSuffix'),
 
-  if(act==='open'){ sndTap(); startSession(node.getAttribute('data-id')); return; }
-  if(act==='map'){ sndTap(); try{speechSynthesis.cancel();}catch(e2){} showScreen('home'); return; }
-  if(act==='again'){ sndTap(); startSession(state.ses.id); return; }
-  if(act==='face'){ sndTap(); node.innerHTML=pick(['\uD83E\uDD8A','\uD83D\uDC3C','\uD83D\uDC38','\uD83D\uDC19','\uD83E\uDD84','\uD83D\uDC28','\uD83D\uDC25','\uD83D\uDC1D']); return; }
-  if(act==='grown-open'){ el('grownModal').className='modal open'; return; }
-  if(act==='grown-close'){ el('grownModal').className='modal'; return; }
-  if(act==='tgl-sound'){ save.sound=!save.sound; persist(); renderSwitches(); sndTap(); return; }
-  if(act==='tgl-voice'){ save.voice=!save.voice; persist(); renderSwitches(); return; }
-  if(act==='tgl-slow'){ save.slow=!save.slow; persist(); renderSwitches(); say('Like this'); return; }
-  if(act==='reset'){ if(confirm('Clear all stars and start again?')){ save.best={}; persist(); renderHome(); } return; }
+        strategySlider: document.getElementById('strategySlider'),
+        strategyLabel: document.getElementById('strategyLabel'),
+        firstHalfPace: document.getElementById('firstHalfPace'),
+        secondHalfPace: document.getElementById('secondHalfPace'),
 
-  if(!q) return;
-  if(act==='listen'){ sayWord(q.w); return; }
-  if(act==='spell'){ spellOut(q.w); return; }
-  if(act==='clear'){ sndTap(); clearSlots(); return; }
-  if(act==='check'){ checkTyped(); return; }
-  if(act==='next'){ sndTap(); nextQ(); return; }
-  if(act==='peek'){
-    node.disabled=true;
-    el('feedback').className='feedback';
-    el('feedback').innerHTML='<span class="answer">'+q.w+'</span>';
-    spellOut(q.w);
-    setTimeout(function(){ el('feedback').innerHTML='\uD83D\uDC40 Now cover it and spell it!'; node.disabled=false; },2600);
-    return;
-  }
-  if(act==='opt'){
-    if(state.locked||node.disabled) return;
-    sndTap();
-    var good=node.getAttribute('data-ans')===(q.type==='gap'?q.p:q.w);
-    if(good){ node.className='opt right'; win(); }
-    else { node.className='opt wrong'; node.disabled=true; lose(); }
-    return;
-  }
-  if(act==='tile'){
-    if(state.locked||node.className.indexOf('used')>=0) return;
-    sndTap(); node.className='tile used';
-    state.picked.push({l:node.getAttribute('data-l'),t:node.getAttribute('data-tile')});
-    paintSlots();
-    if(state.picked.length===q.w.length){
-      var built=state.picked.map(function(p){return p.l;}).join('');
-      if(built===q.w) win(); else lose();
-    }
-    return;
-  }
-  if(act==='slot'){
-    if(state.locked) return;
-    var idx=parseInt(node.getAttribute('data-i'),10);
-    var p=state.picked[idx];
-    if(p){
-      state.picked.splice(idx,1);
-      all('.tile').forEach(function(tl){ if(tl.getAttribute('data-tile')===p.t) tl.className='tile'; });
-      paintSlots();
-    }
-    return;
-  }
-});
-document.addEventListener('keydown',function(e){
-  if(e.key==='Enter' && el('typebox') && document.activeElement===el('typebox')) checkTyped();
-});
-window.addEventListener('resize',sizeC);
+        gpsBtns: document.querySelectorAll('.gps-btn'),
+        gpsStatusLabel: document.getElementById('gpsStatusLabel'),
+        watchTargetPace: document.getElementById('watchTargetPace'),
 
-/* ---------- boot ---------- */
-function renderSwitches(){
-  var map=[['tglSound',save.sound],['tglVoice',save.voice],['tglSlow',save.slow]];
-  map.forEach(function(m){
-    var b=el(m[0]); if(!b) return;
-    b.textContent=m[1]?'ON':'OFF';
-    b.style.background=m[1]?'var(--good)':'#bbb';
-  });
-}
-function renderWordlist(){
-  var w=el('wordlist'); if(!w) return;
-  w.innerHTML=DATA.filter(function(s){return !s.challenge;}).map(function(s){
-    return '<div><b>'+s.emoji+' '+(s.mixed?'c / k':s.pat)+'</b> '+
-      s.words.map(function(x){return typeof x==='string'?x:x.w;}).join(', ')+'</div>';
-  }).join('');
-}
-function boot(){
-  var need=['home','game','done','sessionGrid','qcard','controls','feedback','dots','grownModal','wordlist','confetti'];
-  var missing=need.filter(function(id){ return !el(id); });
-  if(missing.length){
-    fail('This saved file looks incomplete (missing: '+missing.join(', ')+
-         '). Please copy the file again from the first line &lt;!DOCTYPE html&gt; to the last line &lt;/html&gt;.');
-    return;
-  }
-  cvs=el('confetti'); cx=cvs.getContext('2d'); sizeC();
-  renderSwitches(); renderWordlist(); renderHome();
-  el('errbar').style.display='none';   // all good - hide the status bar
-}
-if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
-else boot();
-</script>
+        gpxDropzone: document.getElementById('gpxDropzone'),
+        gpxFileInput: document.getElementById('gpxFileInput'),
+        gpxStatusBadge: document.getElementById('gpxStatusBadge'),
+        gpxSummaryBar: document.getElementById('gpxSummaryBar'),
+        gpxFileName: document.getElementById('gpxFileName'),
+        gpxElevStats: document.getElementById('gpxElevStats'),
+        clearGpxBtn: document.getElementById('clearGpxBtn'),
+
+        metricKmh: document.getElementById('metricKmh'),
+        metricMph: document.getElementById('metricMph'),
+        metricLap400: document.getElementById('metricLap400'),
+        predictionsGrid: document.getElementById('predictionsGrid'),
+
+        splitColHeader: document.getElementById('splitColHeader'),
+        splitsTableBody: document.getElementById('splitsTableBody'),
+        resetLocksBtn: document.getElementById('resetLocksBtn'),
+        copySplitsBtn: document.getElementById('copySplitsBtn'),
+        openPaceBandBtn: document.getElementById('openPaceBandBtn'),
+
+        paceBandModal: document.getElementById('paceBandModal'),
+        closeModalBtn: document.getElementById('closeModalBtn'),
+        closeModalFooterBtn: document.getElementById('closeModalFooterBtn'),
+        downloadJpgBtn: document.getElementById('downloadJpgBtn'),
+        wbRaceTitle: document.getElementById('wbRaceTitle'),
+        wbMetaInfo: document.getElementById('wbMetaInfo'),
+        wbDistCol: document.getElementById('wbDistCol'),
+        wbTableBody: document.getElementById('wbTableBody'),
+
+        toast: document.getElementById('toast')
+      };
+
+      /* ========================================================================
+         FORMATTING & MATH UTILITIES
+         ======================================================================== */
+      function pad2(num) {
+        return String(Math.floor(Math.max(0, num))).padStart(2, '0');
+      }
+
+      function formatPace(totalSec) {
+        if (!isFinite(totalSec) || totalSec <= 0) return '--:--';
+        const rounded = Math.round(totalSec);
+        const mins = Math.floor(rounded / 60);
+        const secs = rounded % 60;
+        return `${mins}:${pad2(secs)}`;
+      }
+
+      function formatElapsed(totalSec) {
+        if (!isFinite(totalSec) || totalSec < 0) return '00:00';
+        const rounded = Math.round(totalSec);
+        const hrs = Math.floor(rounded / 3600);
+        const mins = Math.floor((rounded % 3600) / 60);
+        const secs = rounded % 60;
+        if (hrs > 0) {
+          return `${hrs}:${pad2(mins)}:${pad2(secs)}`;
+        }
+        return `${pad2(mins)}:${pad2(secs)}`;
+      }
+
+      function formatLapTime(totalSec) {
+        if (!isFinite(totalSec) || totalSec <= 0) return '--';
+        const mins = Math.floor(totalSec / 60);
+        const secs = (totalSec % 60).toFixed(1).padStart(4, '0');
+        return mins > 0 ? `${mins}:${secs}` : `${secs}s`;
+      }
+
+      function kmToDisplayDist(km) {
+        return state.unit === 'km' ? km : km / KM_PER_MILE;
+      }
+
+      function displayDistToKm(dist) {
+        return state.unit === 'km' ? dist : dist * KM_PER_MILE;
+      }
+
+      function paceKmToDisplayPace(secPerKm) {
+        return state.unit === 'km' ? secPerKm : secPerKm * KM_PER_MILE;
+      }
+
+      function displayPaceToPaceKm(secPerUnit) {
+        return state.unit === 'km' ? secPerUnit : secPerUnit / KM_PER_MILE;
+      }
+
+      function formatDistanceNumber(val) {
+        if (!isFinite(val) || val <= 0) return '0';
+        return parseFloat(val.toFixed(4)).toString();
+      }
+
+      function showToast(msg) {
+        dom.toast.textContent = msg;
+        dom.toast.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          dom.toast.classList.remove('show');
+        }, 2300);
+      }
+
+      /* ========================================================================
+         PERSISTENCE (LOCALSTORAGE & SAVED RACE DRAWER)
+         ======================================================================== */
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage quota / private browsing errors
+        }
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            state = Object.assign({}, state, parsed);
+          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            state.theme = 'dark';
+          }
+          const rawPlans = localStorage.getItem(DRAWER_STORAGE_KEY);
+          if (rawPlans) {
+            savedPlans = JSON.parse(rawPlans) || [];
+          }
+        } catch (e) {
+          // Fallback to defaults
+        }
+      }
+
+      function savePlansToStorage() {
+        try {
+          localStorage.setItem(DRAWER_STORAGE_KEY, JSON.stringify(savedPlans));
+        } catch (e) {
+          showToast('Storage full—unable to save plan.');
+        }
+      }
+
+      function saveCurrentPlanToDrawer() {
+        const customName = dom.planNameInput.value.trim();
+        const unitText = state.unit === 'km' ? 'km' : 'mi';
+        const defaultName = `${formatDistanceNumber(kmToDisplayDist(state.distanceKm))} ${unitText.toUpperCase()} — ${formatElapsed(state.totalSeconds)}`;
+        const name = customName || defaultName;
+
+        const planSnapshot = {
+          id: Date.now().toString(36),
+          name,
+          createdAt: new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
+          snapshot: JSON.parse(JSON.stringify(state))
+        };
+
+        savedPlans.unshift(planSnapshot);
+        savePlansToStorage();
+        dom.planNameInput.value = '';
+        renderSavedPlansList();
+        showToast(`Saved "${name}" to drawer!`);
+      }
+
+      function loadPlanFromDrawer(planId) {
+        const found = savedPlans.find(p => p.id === planId);
+        if (!found) return;
+        const currentTheme = state.theme;
+        state = Object.assign({}, found.snapshot, { theme: currentTheme });
+        syncInputsFromState(null);
+        renderAllOutputs();
+        saveState();
+        dom.raceDrawerBackdrop.classList.remove('open');
+        showToast(`Loaded "${found.name}"`);
+      }
+
+      function deletePlanFromDrawer(planId) {
+        savedPlans = savedPlans.filter(p => p.id !== planId);
+        savePlansToStorage();
+        renderSavedPlansList();
+        showToast('Plan removed.');
+      }
+
+      function renderSavedPlansList() {
+        dom.drawerCountBadge.textContent = savedPlans.length;
+        if (savedPlans.length === 0) {
+          dom.savedPlansList.innerHTML = `
+            <div style="text-align:center; color:var(--text-muted); font-size:0.82rem; padding:2rem 1rem;">
+              No saved race plans yet.<br>Enter a name above and tap <strong>Save</strong> to store your pacing strategy, GPX profile, and custom splits.
+            </div>
+          `;
+          return;
+        }
+
+        dom.savedPlansList.innerHTML = savedPlans.map(plan => {
+          const s = plan.snapshot;
+          const u = s.unit === 'km' ? 'km' : 'mi';
+          const distStr = `${formatDistanceNumber(s.unit === 'km' ? s.distanceKm : s.distanceKm / KM_PER_MILE)} ${u}`;
+          const timeStr = formatElapsed(s.totalSeconds);
+          const paceStr = `${formatPace(s.unit === 'km' ? s.paceSecPerKm : s.paceSecPerKm * KM_PER_MILE)}/${u}`;
+          const gpxTag = s.gpxData ? ' • GPX' : '';
+          const lockCount = s.lockedSplits ? Object.keys(s.lockedSplits).length : 0;
+          const lockTag = lockCount > 0 ? ` • ${lockCount} tweaked` : '';
+
+          return `
+            <div class="saved-plan-card">
+              <div class="saved-plan-top">
+                <div>
+                  <div class="saved-plan-name">${escapeHtml(plan.name)}</div>
+                  <div class="saved-plan-meta tabular">${distStr} • ${timeStr} (${paceStr})${gpxTag}${lockTag}</div>
+                </div>
+                <span style="font-size:0.68rem; color:var(--text-muted);">${plan.createdAt}</span>
+              </div>
+              <div class="saved-plan-actions">
+                <button type="button" class="action-btn" data-load-plan="${plan.id}" style="flex:1; justify-content:center; min-height:32px; font-size:0.75rem;">Load Plan</button>
+                <button type="button" class="action-btn secondary" data-delete-plan="${plan.id}" style="min-height:32px; padding:0.35rem 0.6rem; font-size:0.75rem;">Delete</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, m => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+      }
+
+      /* ========================================================================
+         GPX FILE PARSING & ELEVATION CALCULATIONS
+         ======================================================================== */
+      function haversineKm(lat1, lon1, lat2, lon2) {
+        const R = 6371;
+        const dLat = (lat2 - lat1) * Math.PI / 180;
+        const dLon = (lon2 - lon1) * Math.PI / 180;
+        const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                  Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                  Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      }
+
+      function parseGpxFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          try {
+            const xmlText = e.target.result;
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(xmlText, 'application/xml');
+            if (doc.querySelector('parsererror')) {
+              showToast('Invalid GPX XML file.');
+              return;
+            }
+
+            let pts = Array.from(doc.getElementsByTagName('trkpt'));
+            if (pts.length === 0) {
+              pts = Array.from(doc.getElementsByTagName('rtept'));
+            }
+            if (pts.length < 2) {
+              showToast('No route trackpoints found in GPX.');
+              return;
+            }
+
+            const points = [];
+            let cumDistKm = 0;
+            let totalGainM = 0;
+            let totalLossM = 0;
+            let prevLat = null;
+            let prevLon = null;
+            let prevEle = null;
+
+            const rawCoords = pts.map(pt => {
+              const lat = parseFloat(pt.getAttribute('lat'));
+              const lon = parseFloat(pt.getAttribute('lon'));
+              const eleNode = pt.getElementsByTagName('ele')[0];
+              const ele = eleNode ? parseFloat(eleNode.textContent) : 0;
+              return { lat, lon, ele: isFinite(ele) ? ele : 0 };
+            }).filter(p => isFinite(p.lat) && isFinite(p.lon));
+
+            rawCoords.forEach((pt, idx) => {
+              const ePrev = idx > 0 ? rawCoords[idx - 1].ele : pt.ele;
+              const eNext = idx < rawCoords.length - 1 ? rawCoords[idx + 1].ele : pt.ele;
+              const smoothEle = (ePrev + pt.ele + eNext) / 3;
+
+              if (prevLat !== null) {
+                const segKm = haversineKm(prevLat, prevLon, pt.lat, pt.lon);
+                cumDistKm += segKm;
+                const dEle = smoothEle - prevEle;
+                if (dEle > 0) totalGainM += dEle;
+                else totalLossM += Math.abs(dEle);
+              }
+              points.push({ distKm: cumDistKm, eleM: smoothEle });
+              prevLat = pt.lat;
+              prevLon = pt.lon;
+              prevEle = smoothEle;
+            });
+
+            if (cumDistKm <= 0.05) {
+              showToast('GPX route distance is too short.');
+              return;
+            }
+
+            state.gpxData = {
+              fileName: file.name,
+              totalDistKm: cumDistKm,
+              totalGainM: Math.round(totalGainM),
+              totalLossM: Math.round(totalLossM),
+              points
+            };
+
+            state.distanceKm = parseFloat(cumDistKm.toFixed(4));
+            state.lockedSplits = {};
+            if (state.mode === 'distance') state.mode = 'time';
+
+            syncInputsFromState(null);
+            recalculateFromInputs('distance');
+            showToast(`Loaded GPX: ${cumDistKm.toFixed(2)} km (+${Math.round(totalGainM)}m)`);
+          } catch (err) {
+            showToast('Error parsing GPX file.');
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      function getElevationAtKm(targetKm) {
+        if (!state.gpxData || !state.gpxData.points || state.gpxData.points.length === 0) return 0;
+        const pts = state.gpxData.points;
+        if (targetKm <= pts[0].distKm) return pts[0].eleM;
+        if (targetKm >= pts[pts.length - 1].distKm) return pts[pts.length - 1].eleM;
+
+        let lo = 0;
+        let hi = pts.length - 1;
+        while (lo <= hi) {
+          const mid = (lo + hi) >> 1;
+          if (pts[mid].distKm < targetKm) lo = mid + 1;
+          else hi = mid - 1;
+        }
+        const p1 = pts[Math.max(0, lo - 1)];
+        const p2 = pts[Math.min(pts.length - 1, lo)];
+        const span = p2.distKm - p1.distKm;
+        if (span <= 0) return p1.eleM;
+        const t = (targetKm - p1.distKm) / span;
+        return p1.eleM + t * (p2.eleM - p1.eleM);
+      }
+
+      /* ========================================================================
+         CORE CALCULATION ENGINE
+         ======================================================================== */
+      function recalculateFromInputs(sourceField) {
+        const rawDist = parseFloat(dom.inputDistance.value);
+        const distDisplay = isFinite(rawDist) && rawDist > 0 ? rawDist : 0;
+
+        const hrs = Math.max(0, parseInt(dom.inputHours.value, 10) || 0);
+        const mins = Math.max(0, parseInt(dom.inputMinutes.value, 10) || 0);
+        const secs = Math.max(0, parseInt(dom.inputSeconds.value, 10) || 0);
+        const timeSec = hrs * 3600 + mins * 60 + secs;
+
+        const pMin = Math.max(0, parseInt(dom.inputPaceMin.value, 10) || 0);
+        const pSec = Math.max(0, parseInt(dom.inputPaceSec.value, 10) || 0);
+        const paceDisplaySec = pMin * 60 + pSec;
+
+        let targetToSolve = state.mode;
+
+        if (sourceField && sourceField === state.mode) {
+          if (sourceField === 'pace') targetToSolve = 'time';
+          else if (sourceField === 'time') targetToSolve = 'pace';
+          else if (sourceField === 'distance') targetToSolve = 'time';
+          state.mode = targetToSolve;
+        }
+
+        if (targetToSolve === 'pace') {
+          state.distanceKm = displayDistToKm(distDisplay);
+          state.totalSeconds = timeSec;
+          state.paceSecPerKm = state.distanceKm > 0 ? state.totalSeconds / state.distanceKm : 0;
+        } else if (targetToSolve === 'time') {
+          state.distanceKm = displayDistToKm(distDisplay);
+          state.paceSecPerKm = displayPaceToPaceKm(paceDisplaySec);
+          state.totalSeconds = state.distanceKm * state.paceSecPerKm;
+        } else if (targetToSolve === 'distance') {
+          state.totalSeconds = timeSec;
+          state.paceSecPerKm = displayPaceToPaceKm(paceDisplaySec);
+          state.distanceKm = state.paceSecPerKm > 0 ? state.totalSeconds / state.paceSecPerKm : 0;
+        }
+
+        if (sourceField === 'distance') {
+          state.lockedSplits = {};
+        }
+
+        syncInputsFromState(sourceField);
+        renderAllOutputs();
+        saveState();
+      }
+
+      function syncInputsFromState(activeSource) {
+        if (activeSource !== 'distance') {
+          dom.inputDistance.value = formatDistanceNumber(kmToDisplayDist(state.distanceKm));
+        }
+
+        if (activeSource !== 'time') {
+          const roundedTime = Math.round(state.totalSeconds);
+          const h = Math.floor(roundedTime / 3600);
+          const m = Math.floor((roundedTime % 3600) / 60);
+          const s = roundedTime % 60;
+          dom.inputHours.value = h;
+          dom.inputMinutes.value = pad2(m);
+          dom.inputSeconds.value = pad2(s);
+        }
+
+        if (activeSource !== 'pace') {
+          const displayPace = Math.round(paceKmToDisplayPace(state.paceSecPerKm));
+          const pm = Math.floor(displayPace / 60);
+          const ps = displayPace % 60;
+          dom.inputPaceMin.value = pm;
+          dom.inputPaceSec.value = pad2(ps);
+        }
+      }
+
+      /* ========================================================================
+         SPLIT CURVE, GPX GRADE WEIGHTING & LOCKED SPLIT REBALANCING
+         ======================================================================== */
+      function computeSplitsData() {
+        const totalDisplayDist = kmToDisplayDist(state.distanceKm);
+        const totalTime = state.totalSeconds;
+        const unitLabel = state.unit;
+
+        if (totalDisplayDist <= 0 || totalTime <= 0) {
+          return [];
+        }
+
+        const avgPaceDisplay = totalTime / totalDisplayDist;
+        const delta = state.strategyPct / 100;
+        const pStart = avgPaceDisplay * (1 - delta / 2);
+        const pEnd = avgPaceDisplay * (1 + delta / 2);
+
+        const fullUnits = Math.floor(totalDisplayDist);
+        const remainder = totalDisplayDist - fullUnits;
+        const totalSegments = remainder > 0.001 ? fullUnits + 1 : fullUnits;
+
+        const checkpointsKm = [
+          { km: 5, label: '5K' },
+          { km: 10, label: '10K' },
+          { km: state.distanceKm / 2, label: 'Halfway' },
+          { km: 30, label: '30K' },
+          { km: state.distanceKm, label: 'Finish' }
+        ];
+
+        const rawSegments = [];
+        for (let i = 1; i <= totalSegments; i++) {
+          const segStartDist = i - 1;
+          const segEndDist = i <= fullUnits ? i : totalDisplayDist;
+          const segLength = segEndDist - segStartDist;
+          const segMidDist = (segStartDist + segEndDist) / 2;
+
+          const progress = totalDisplayDist > 0 ? segMidDist / totalDisplayDist : 0;
+          const strategyPace = pStart + (pEnd - pStart) * progress;
+
+          const segStartKm = displayDistToKm(segStartDist);
+          const segEndKm = displayDistToKm(segEndDist);
+          let elevDiffM = 0;
+          let gradeMultiplier = 1;
+
+          if (state.gpxData && state.gpxData.points.length > 1) {
+            const eleStart = getElevationAtKm(segStartKm);
+            const eleEnd = getElevationAtKm(segEndKm);
+            elevDiffM = eleEnd - eleStart;
+            const segMeters = Math.max(1, (segEndKm - segStartKm) * 1000);
+            const gradePct = (elevDiffM / segMeters) * 100;
+            if (gradePct >= 0) {
+              gradeMultiplier = 1 + Math.min(0.45, gradePct * 0.033);
+            } else {
+              gradeMultiplier = 1 + Math.max(-0.20, gradePct * 0.018);
+            }
+          }
+
+          const isLocked = state.lockedSplits && Object.prototype.hasOwnProperty.call(state.lockedSplits, i);
+          const lockedPace = isLocked ? state.lockedSplits[i] : null;
+
+          rawSegments.push({
+            index: i,
+            segStartDist,
+            segEndDist,
+            segLength,
+            segStartKm,
+            segEndKm,
+            elevDiffM: Math.round(elevDiffM),
+            weightPace: strategyPace * gradeMultiplier,
+            isLocked,
+            lockedPace
+          });
+        }
+
+        let lockedTimeSum = 0;
+        let unlockedWeightedTimeSum = 0;
+
+        rawSegments.forEach(seg => {
+          if (seg.isLocked) {
+            lockedTimeSum += seg.lockedPace * seg.segLength;
+          } else {
+            unlockedWeightedTimeSum += seg.weightPace * seg.segLength;
+          }
+        });
+
+        const remainingTimeBudget = Math.max(0, totalTime - lockedTimeSum);
+        const scaleFactor = unlockedWeightedTimeSum > 0
+          ? remainingTimeBudget / unlockedWeightedTimeSum
+          : 1;
+
+        const splits = [];
+        let cumulativeTime = 0;
+
+        rawSegments.forEach((seg, idx) => {
+          const finalPace = seg.isLocked
+            ? seg.lockedPace
+            : Math.max(30, seg.weightPace * scaleFactor);
+          const segDuration = finalPace * seg.segLength;
+          cumulativeTime += segDuration;
+
+          const matchedCheckpoints = [];
+          checkpointsKm.forEach(cp => {
+            if (cp.km <= 0.1) return;
+            if (cp.km > seg.segStartKm + 0.001 && cp.km <= seg.segEndKm + 0.001) {
+              if (cp.label === '30K' && state.distanceKm < 30.5) return;
+              if (cp.label === 'Halfway' && state.distanceKm < 4) return;
+              matchedCheckpoints.push(cp.label);
+            }
+          });
+
+          const isLast = idx === rawSegments.length - 1;
+          const distLabel = isLast && remainder > 0.001
+            ? `${seg.segEndDist.toFixed(2)} ${unitLabel}`
+            : `${seg.index} ${unitLabel}`;
+
+          splits.push({
+            index: seg.index,
+            distLabel,
+            shortLabel: isLast && remainder > 0.001 ? seg.segEndDist.toFixed(2) : String(seg.index),
+            segPace: finalPace,
+            segDuration,
+            cumulativeTime: isLast && unlockedWeightedTimeSum > 0 ? totalTime : cumulativeTime,
+            checkpoints: matchedCheckpoints,
+            elevDiffM: seg.elevDiffM,
+            isLocked: seg.isLocked
+          });
+        });
+
+        return splits;
+      }
+
+      function adjustSplitPace(splitIndex, deltaSeconds) {
+        const splits = computeSplitsData();
+        const target = splits.find(s => s.index === splitIndex);
+        if (!target) return;
+
+        const lockedKeys = Object.keys(state.lockedSplits || {});
+        if (!target.isLocked && lockedKeys.length >= splits.length - 1 && splits.length > 1) {
+          showToast('Keep at least 1 split unlocked to balance finish time.');
+          return;
+        }
+
+        const newPace = Math.max(60, Math.round(target.segPace) + deltaSeconds);
+        if (!state.lockedSplits) state.lockedSplits = {};
+        state.lockedSplits[splitIndex] = newPace;
+
+        renderAllOutputs();
+        saveState();
+      }
+
+      function toggleSplitLock(splitIndex) {
+        if (!state.lockedSplits) state.lockedSplits = {};
+        if (Object.prototype.hasOwnProperty.call(state.lockedSplits, splitIndex)) {
+          delete state.lockedSplits[splitIndex];
+        } else {
+          const splits = computeSplitsData();
+          const target = splits.find(s => s.index === splitIndex);
+          if (!target) return;
+          if (Object.keys(state.lockedSplits).length >= splits.length - 1 && splits.length > 1) {
+            showToast('Keep at least 1 split unlocked to balance finish time.');
+            return;
+          }
+          state.lockedSplits[splitIndex] = Math.round(target.segPace);
+        }
+        renderAllOutputs();
+        saveState();
+      }
+
+      /* ========================================================================
+         UI RENDERING
+         ======================================================================== */
+      function renderAllOutputs() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        dom.themeIconSun.style.display = state.theme === 'dark' ? 'block' : 'none';
+        dom.themeIconMoon.style.display = state.theme === 'light' ? 'block' : 'none';
+
+        dom.unitKmBtn.classList.toggle('active', state.unit === 'km');
+        dom.unitMiBtn.classList.toggle('active', state.unit === 'mi');
+
+        const unitText = state.unit === 'km' ? 'km' : 'mi';
+        dom.distanceUnitLabel.textContent = unitText;
+        dom.paceUnitLabel.textContent = `Average Pace (min/${unitText})`;
+        dom.paceSecUnitSuffix.textContent = `/${unitText}`;
+        dom.splitColHeader.textContent = `Split (${unitText})`;
+        dom.wbDistCol.textContent = state.unit.toUpperCase();
+
+        dom.modeBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.mode === state.mode);
+        });
+        dom.groupDistance.classList.toggle('is-target', state.mode === 'distance');
+        dom.groupTime.classList.toggle('is-target', state.mode === 'time');
+        dom.groupPace.classList.toggle('is-target', state.mode === 'pace');
+
+        dom.presetBtns.forEach(btn => {
+          const pKm = parseFloat(btn.dataset.km);
+          btn.classList.toggle('active', Math.abs(state.distanceKm - pKm) < 0.02);
+        });
+
+        dom.strategySlider.value = state.strategyPct;
+        let stratDesc = 'Even Pace';
+        if (state.strategyPct < 0) stratDesc = 'Negative Split';
+        if (state.strategyPct > 0) stratDesc = 'Positive Split';
+        const sign = state.strategyPct > 0 ? '+' : '';
+        dom.strategyLabel.textContent = `${sign}${state.strategyPct}% (${stratDesc})`;
+
+        const baseDisplayPace = paceKmToDisplayPace(state.paceSecPerKm);
+        const delta = state.strategyPct / 100;
+        const firstHalfAvg = baseDisplayPace * (1 - delta / 4);
+        const secondHalfAvg = baseDisplayPace * (1 + delta / 4);
+
+        dom.firstHalfPace.textContent = `${formatPace(firstHalfAvg)} /${unitText}`;
+        dom.secondHalfPace.textContent = `${formatPace(secondHalfAvg)} /${unitText}`;
+
+        dom.gpsBtns.forEach(btn => {
+          btn.classList.toggle('active', parseFloat(btn.dataset.gps) === state.gpsDriftPct);
+        });
+        dom.gpsStatusLabel.textContent = state.gpsDriftPct === 0
+          ? 'Off (0%)'
+          : `+${state.gpsDriftPct}% Buffer`;
+
+        const driftFactor = 1 + (state.gpsDriftPct / 100);
+        const watchPaceSec = baseDisplayPace / driftFactor;
+        dom.watchTargetPace.textContent = `${formatPace(watchPaceSec)} /${unitText}`;
+
+        if (state.gpxData) {
+          dom.gpxStatusBadge.textContent = `+${state.gpxData.totalGainM}m / -${state.gpxData.totalLossM}m`;
+          dom.gpxSummaryBar.style.display = 'flex';
+          dom.gpxFileName.textContent = state.gpxData.fileName;
+          dom.gpxElevStats.textContent = `${state.gpxData.totalDistKm.toFixed(2)} km • Gain +${state.gpxData.totalGainM}m • Loss -${state.gpxData.totalLossM}m`;
+        } else {
+          dom.gpxStatusBadge.textContent = 'Flat Course';
+          dom.gpxSummaryBar.style.display = 'none';
+        }
+
+        const hasLocks = state.lockedSplits && Object.keys(state.lockedSplits).length > 0;
+        dom.resetLocksBtn.style.display = hasLocks ? 'inline-flex' : 'none';
+
+        const hoursTotal = state.totalSeconds / 3600;
+        const speedKmh = hoursTotal > 0 ? state.distanceKm / hoursTotal : 0;
+        const speedMph = speedKmh / KM_PER_MILE;
+        const lap400Sec = state.paceSecPerKm * 0.4;
+
+        dom.metricKmh.textContent = isFinite(speedKmh) ? speedKmh.toFixed(2) : '0.00';
+        dom.metricMph.textContent = isFinite(speedMph) ? speedMph.toFixed(2) : '0.00';
+        dom.metricLap400.textContent = formatLapTime(lap400Sec);
+
+        renderPredictions(unitText);
+
+        const splits = computeSplitsData();
+        renderSplitsTable(splits, unitText);
+        renderWristBand(splits, unitText, baseDisplayPace);
+      }
+
+      function renderPredictions(unitText) {
+        if (state.distanceKm <= 0 || state.totalSeconds <= 0) {
+          dom.predictionsGrid.innerHTML = '';
+          return;
+        }
+
+        const html = PRESETS.map(race => {
+          const predTimeSec = state.totalSeconds * Math.pow(race.km / state.distanceKm, 1.06);
+          const predPaceKm = predTimeSec / race.km;
+          const predDisplayPace = paceKmToDisplayPace(predPaceKm);
+
+          return `
+            <div class="pred-card">
+              <span class="pred-dist">${race.name}</span>
+              <span class="pred-time tabular">${formatElapsed(predTimeSec)}</span>
+              <span class="pred-pace tabular">${formatPace(predDisplayPace)} /${unitText}</span>
+            </div>
+          `;
+        }).join('');
+
+        dom.predictionsGrid.innerHTML = html;
+      }
+
+      function renderSplitsTable(splits, unitText) {
+        if (splits.length === 0) {
+          dom.splitsTableBody.innerHTML = `
+            <tr>
+              <td colspan="4" style="text-align:center; color: var(--text-muted); padding: 1.5rem;">
+                Enter a valid distance and time or pace to generate splits.
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        dom.splitsTableBody.innerHTML = splits.map(s => {
+          const hasCheckpoint = s.checkpoints.length > 0;
+          const badges = s.checkpoints
+            .map(cp => `<span class="checkpoint-pill">${cp}</span>`)
+            .join('');
+
+          let elevTag = '';
+          if (state.gpxData && Math.abs(s.elevDiffM) >= 2) {
+            const sign = s.elevDiffM > 0 ? `+${s.elevDiffM}m` : `${s.elevDiffM}m`;
+            const cls = s.elevDiffM > 0 ? 'up' : 'down';
+            elevTag = `<span class="elev-badge ${cls}">${sign}</span>`;
+          }
+
+          const rowClasses = [
+            hasCheckpoint ? 'checkpoint-row' : '',
+            s.isLocked ? 'locked-row' : ''
+          ].filter(Boolean).join(' ');
+
+          return `
+            <tr class="${rowClasses}">
+              <td>${s.distLabel}${elevTag}${badges}</td>
+              <td>
+                <div class="pace-tweak-cell">
+                  <button type="button" class="tweak-btn" data-tweak-idx="${s.index}" data-tweak-delta="-5" aria-label="Faster by 5 seconds">-</button>
+                  <span>${formatPace(s.segPace)}</span>
+                  <button type="button" class="tweak-btn" data-tweak-idx="${s.index}" data-tweak-delta="5" aria-label="Slower by 5 seconds">+</button>
+                  <button type="button" class="lock-indicator ${s.isLocked ? 'locked' : ''}" data-lock-idx="${s.index}" title="${s.isLocked ? 'Unlock split pace' : 'Lock split pace'}" aria-label="Toggle split lock">
+                    ${s.isLocked ? '🔒' : '🔓'}
+                  </button>
+                </div>
+              </td>
+              <td>${formatElapsed(s.segDuration)}</td>
+              <td>${formatElapsed(s.cumulativeTime)}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderWristBand(splits, unitText, avgPaceDisplay) {
+        const matchedPreset = PRESETS.find(p => Math.abs(state.distanceKm - p.km) < 0.02);
+        const titlePrefix = matchedPreset
+          ? matchedPreset.name.toUpperCase()
+          : `${formatDistanceNumber(kmToDisplayDist(state.distanceKm))} ${unitText.toUpperCase()}`;
+
+        dom.wbRaceTitle.textContent = `${titlePrefix} PACE BAND`;
+        dom.wbMetaInfo.textContent = `Goal: ${formatElapsed(state.totalSeconds)} | Avg: ${formatPace(avgPaceDisplay)}/${unitText}`;
+
+        dom.wbTableBody.innerHTML = splits.map(s => {
+          const isCp = s.checkpoints.length > 0;
+          const cpMark = isCp ? ` (${s.checkpoints[0]})` : '';
+          return `
+            <tr class="${isCp ? 'wb-cp' : ''}">
+              <td>${s.shortLabel}${cpMark}</td>
+              <td>${formatPace(s.segPace)}</td>
+              <td>${formatElapsed(s.cumulativeTime)}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      /* ========================================================================
+         DOWNLOAD WRIST PACE BAND AS JPG (OFFLINE HTML5 CANVAS RENDERER)
+         ======================================================================== */
+      function downloadPaceBandJpg() {
+        const splits = computeSplitsData();
+        if (splits.length === 0) {
+          showToast('No splits available to export.');
+          return;
+        }
+
+        const unitText = state.unit === 'km' ? 'km' : 'mi';
+        const avgPaceDisplay = paceKmToDisplayPace(state.paceSecPerKm);
+        const matchedPreset = PRESETS.find(p => Math.abs(state.distanceKm - p.km) < 0.02);
+        const titlePrefix = matchedPreset
+          ? matchedPreset.name.toUpperCase()
+          : `${formatDistanceNumber(kmToDisplayDist(state.distanceKm))} ${unitText.toUpperCase()}`;
+
+        const scale = 2;
+        const width = 380;
+        const pad = 18;
+        const headerHeight = 68;
+        const tableHeaderHeight = 30;
+        const rowHeight = 26;
+        const footerHeight = 24;
+        const height = pad * 2 + headerHeight + tableHeaderHeight + (splits.length * rowHeight) + footerHeight;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = width * scale;
+        canvas.height = height * scale;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(scale, scale);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(pad / 2, pad / 2, width - pad, height - pad);
+
+        ctx.fillStyle = '#0284c7';
+        ctx.fillRect(pad, pad, width - pad * 2, 44);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${titlePrefix} WRIST PACE BAND`, width / 2, pad + 20);
+
+        ctx.font = '600 12px monospace';
+        ctx.fillText(`GOAL: ${formatElapsed(state.totalSeconds)}  |  AVG: ${formatPace(avgPaceDisplay)}/${unitText}`, width / 2, pad + 37);
+
+        let curY = pad + headerHeight;
+        const innerW = width - pad * 2;
+        const col1W = innerW * 0.36;
+        const col2W = innerW * 0.30;
+        const col3W = innerW * 0.34;
+
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(pad, curY, innerW, tableHeaderHeight);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 12px monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(state.unit.toUpperCase(), pad + 8, curY + 19);
+        ctx.textAlign = 'right';
+        ctx.fillText('PACE', pad + col1W + col2W - 8, curY + 19);
+        ctx.fillText('ELAPSED', pad + innerW - 8, curY + 19);
+
+        curY += tableHeaderHeight;
+
+        splits.forEach((s, idx) => {
+          const isCp = s.checkpoints.length > 0;
+          if (isCp) {
+            ctx.fillStyle = '#d1fae5';
+            ctx.fillRect(pad, curY, innerW, rowHeight);
+          } else if (idx % 2 === 1) {
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(pad, curY, innerW, rowHeight);
+          }
+
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(pad, curY, innerW, rowHeight);
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = isCp ? 'bold 12px monospace' : '600 12px monospace';
+
+          const cpLabel = isCp ? ` (${s.checkpoints[0]})` : '';
+          ctx.textAlign = 'left';
+          ctx.fillText(`${s.shortLabel}${cpLabel}`, pad + 8, curY + 17);
+
+          ctx.textAlign = 'right';
+          ctx.fillText(formatPace(s.segPace), pad + col1W + col2W - 8, curY + 17);
+          ctx.fillText(formatElapsed(s.cumulativeTime), pad + innerW - 8, curY + 17);
+
+          curY += rowHeight;
+        });
+
+        ctx.fillStyle = '#64748b';
+        ctx.font = '600 10px sans-serif';
+        ctx.textAlign = 'center';
+        const stratText = state.strategyPct === 0 ? 'Even Split' : `${state.strategyPct > 0 ? '+' : ''}${state.strategyPct}% Split`;
+        ctx.fillText(`Strategy: ${stratText} • GPS Buffer: +${state.gpsDriftPct}%`, width / 2, curY + 16);
+
+        try {
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.95);
+          const link = document.createElement('a');
+          const safeFilename = titlePrefix.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+          link.download = `${safeFilename}-pace-band.jpg`;
+          link.href = dataUrl;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          showToast('Wrist Pace Band JPG downloaded!');
+        } catch (err) {
+          showToast('Unable to download JPG image.');
+        }
+      }
+
+      /* ========================================================================
+         EVENT LISTENERS
+         ======================================================================== */
+      function bindEvents() {
+        dom.unitKmBtn.addEventListener('click', () => {
+          if (state.unit === 'km') return;
+          if (state.lockedSplits) {
+            const converted = {};
+            Object.keys(state.lockedSplits).forEach(k => {
+              converted[k] = Math.round(state.lockedSplits[k] / KM_PER_MILE);
+            });
+            state.lockedSplits = converted;
+          }
+          state.unit = 'km';
+          syncInputsFromState(null);
+          renderAllOutputs();
+          saveState();
+        });
+
+        dom.unitMiBtn.addEventListener('click', () => {
+          if (state.unit === 'mi') return;
+          if (state.lockedSplits) {
+            const converted = {};
+            Object.keys(state.lockedSplits).forEach(k => {
+              converted[k] = Math.round(state.lockedSplits[k] * KM_PER_MILE);
+            });
+            state.lockedSplits = converted;
+          }
+          state.unit = 'mi';
+          syncInputsFromState(null);
+          renderAllOutputs();
+          saveState();
+        });
+
+        dom.themeToggleBtn.addEventListener('click', () => {
+          state.theme = state.theme === 'light' ? 'dark' : 'light';
+          renderAllOutputs();
+          saveState();
+        });
+
+        dom.openDrawerBtn.addEventListener('click', () => {
+          renderSavedPlansList();
+          dom.raceDrawerBackdrop.classList.add('open');
+        });
+        dom.closeDrawerBtn.addEventListener('click', () => {
+          dom.raceDrawerBackdrop.classList.remove('open');
+        });
+        dom.raceDrawerBackdrop.addEventListener('click', (e) => {
+          if (e.target === dom.raceDrawerBackdrop) {
+            dom.raceDrawerBackdrop.classList.remove('open');
+          }
+        });
+        dom.savePlanBtn.addEventListener('click', saveCurrentPlanToDrawer);
+        dom.planNameInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') saveCurrentPlanToDrawer();
+        });
+        dom.savedPlansList.addEventListener('click', (e) => {
+          const loadBtn = e.target.closest('[data-load-plan]');
+          if (loadBtn) {
+            loadPlanFromDrawer(loadBtn.dataset.loadPlan);
+            return;
+          }
+          const delBtn = e.target.closest('[data-delete-plan]');
+          if (delBtn) {
+            deletePlanFromDrawer(delBtn.dataset.deletePlan);
+          }
+        });
+
+        dom.gpxDropzone.addEventListener('click', () => dom.gpxFileInput.click());
+        dom.gpxDropzone.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            dom.gpxFileInput.click();
+          }
+        });
+        dom.gpxFileInput.addEventListener('change', (e) => {
+          if (e.target.files && e.target.files[0]) {
+            parseGpxFile(e.target.files[0]);
+            e.target.value = '';
+          }
+        });
+        dom.gpxDropzone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          dom.gpxDropzone.classList.add('dragover');
+        });
+        dom.gpxDropzone.addEventListener('dragleave', () => {
+          dom.gpxDropzone.classList.remove('dragover');
+        });
+        dom.gpxDropzone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          dom.gpxDropzone.classList.remove('dragover');
+          if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+            parseGpxFile(e.dataTransfer.files[0]);
+          }
+        });
+        dom.clearGpxBtn.addEventListener('click', () => {
+          state.gpxData = null;
+          renderAllOutputs();
+          saveState();
+          showToast('GPX elevation profile cleared.');
+        });
+
+        dom.splitsTableBody.addEventListener('click', (e) => {
+          const tweakBtn = e.target.closest('[data-tweak-idx]');
+          if (tweakBtn) {
+            const idx = parseInt(tweakBtn.dataset.tweakIdx, 10);
+            const delta = parseInt(tweakBtn.dataset.tweakDelta, 10);
+            adjustSplitPace(idx, delta);
+            return;
+          }
+          const lockBtn = e.target.closest('[data-lock-idx]');
+          if (lockBtn) {
+            const idx = parseInt(lockBtn.dataset.lockIdx, 10);
+            toggleSplitLock(idx);
+          }
+        });
+
+        dom.resetLocksBtn.addEventListener('click', () => {
+          state.lockedSplits = {};
+          renderAllOutputs();
+          saveState();
+          showToast('Custom split locks reset.');
+        });
+
+        dom.modeBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.mode = btn.dataset.mode;
+            renderAllOutputs();
+            saveState();
+          });
+        });
+
+        dom.presetBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const presetKm = parseFloat(btn.dataset.km);
+            state.distanceKm = presetKm;
+            state.lockedSplits = {};
+            if (state.mode === 'distance') {
+              state.mode = 'time';
+            }
+            syncInputsFromState(null);
+            recalculateFromInputs('distance');
+          });
+        });
+
+        dom.inputDistance.addEventListener('input', () => recalculateFromInputs('distance'));
+
+        [dom.inputHours, dom.inputMinutes, dom.inputSeconds].forEach(el => {
+          el.addEventListener('input', () => recalculateFromInputs('time'));
+        });
+
+        [dom.inputPaceMin, dom.inputPaceSec].forEach(el => {
+          el.addEventListener('input', () => recalculateFromInputs('pace'));
+        });
+
+        dom.strategySlider.addEventListener('input', () => {
+          state.strategyPct = parseFloat(dom.strategySlider.value) || 0;
+          renderAllOutputs();
+          saveState();
+        });
+
+        dom.gpsBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.gpsDriftPct = parseFloat(btn.dataset.gps) || 0;
+            renderAllOutputs();
+            saveState();
+          });
+        });
+
+        dom.copySplitsBtn.addEventListener('click', () => {
+          const splits = computeSplitsData();
+          if (splits.length === 0) return;
+
+          const unitText = state.unit === 'km' ? 'km' : 'mi';
+          const header = `Race Splits (${formatDistanceNumber(kmToDisplayDist(state.distanceKm))} ${unitText} in ${formatElapsed(state.totalSeconds)})`;
+          const lines = splits.map(s => {
+            const cp = s.checkpoints.length ? ` [${s.checkpoints.join(', ')}]` : '';
+            return `${s.distLabel.padEnd(9)} | Pace: ${formatPace(s.segPace)}/${unitText} | Elapsed: ${formatElapsed(s.cumulativeTime)}${cp}`;
+          });
+          const fullText = [header, '-'.repeat(48), ...lines].join('\n');
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(fullText)
+              .then(() => showToast('Splits copied to clipboard!'))
+              .catch(() => showToast('Unable to copy splits.'));
+          } else {
+            showToast('Clipboard not available in this browser.');
+          }
+        });
+
+        const openModal = () => dom.paceBandModal.classList.add('open');
+        const closeModal = () => dom.paceBandModal.classList.remove('open');
+
+        dom.openPaceBandBtn.addEventListener('click', openModal);
+        dom.closeModalBtn.addEventListener('click', closeModal);
+        dom.closeModalFooterBtn.addEventListener('click', closeModal);
+        dom.paceBandModal.addEventListener('click', (e) => {
+          if (e.target === dom.paceBandModal) closeModal();
+        });
+        dom.downloadJpgBtn.addEventListener('click', downloadPaceBandJpg);
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            if (dom.paceBandModal.classList.contains('open')) closeModal();
+            if (dom.raceDrawerBackdrop.classList.contains('open')) {
+              dom.raceDrawerBackdrop.classList.remove('open');
+            }
+          }
+        });
+      }
+
+      /* ========================================================================
+         INITIALIZATION
+         ======================================================================== */
+      loadState();
+      syncInputsFromState(null);
+      bindEvents();
+      renderSavedPlansList();
+      renderAllOutputs();
+    })();
+  </script>
 </body>
 </html>
