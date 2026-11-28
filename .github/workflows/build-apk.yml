@@ -1,0 +1,382 @@
+name: Build APK
+run-name: build-${{ inputs.build_id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_id:
+        description: "Unique build id"
+        required: true
+      app_name:
+        description: "App display name"
+        required: true
+        default: "My App"
+      package_id:
+        description: "Application id"
+        required: true
+        default: "com.example.myapp"
+      version_name:
+        description: "Version name"
+        required: false
+        default: "1.0.0"
+      version_code:
+        description: "Version code"
+        required: false
+        default: "1"
+      build_type:
+        description: "debug or release"
+        required: false
+        default: "debug"
+      orientation:
+        description: "unspecified | portrait | landscape"
+        required: false
+        default: "unspecified"
+      theme_color:
+        description: "#RRGGBB"
+        required: false
+        default: "#101014"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      BUILD_ID: ${{ inputs.build_id }}
+      APP_NAME: ${{ inputs.app_name }}
+      PACKAGE_ID: ${{ inputs.package_id }}
+      VERSION_NAME: ${{ inputs.version_name }}
+      VERSION_CODE: ${{ inputs.version_code }}
+      BUILD_TYPE: ${{ inputs.build_type }}
+      ORIENTATION: ${{ inputs.orientation }}
+      THEME_COLOR: ${{ inputs.theme_color }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate inputs
+        run: |
+          set -euo pipefail
+          test -f www/index.html || { echo "::error::www/index.html is missing"; exit 1; }
+          echo "$PACKAGE_ID" | grep -Eq '^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$' || { echo "::error::Invalid package id: $PACKAGE_ID"; exit 1; }
+          echo "$VERSION_CODE" | grep -Eq '^[0-9]+$' || { echo "::error::Invalid version code"; exit 1; }
+          echo "$THEME_COLOR" | grep -Eq '^#[0-9a-fA-F]{6}$' || { echo "::error::Invalid theme colour"; exit 1; }
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK packages
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" >/dev/null
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Scaffold Android project
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, html, shutil, pathlib
+          env = os.environ
+          pkg   = env['PACKAGE_ID']
+          name  = env['APP_NAME']
+          vn    = env['VERSION_NAME'] or '1.0.0'
+          vc    = env['VERSION_CODE'] or '1'
+          orient= env['ORIENTATION'] or 'unspecified'
+          color = env['THEME_COLOR'] or '#101014'
+
+          java_dir = pathlib.Path('app/src/main/java') / pkg.replace('.', '/')
+          res      = pathlib.Path('app/src/main/res')
+          assets   = pathlib.Path('app/src/main/assets')
+          for d in [java_dir, res/'values', res/'mipmap-xxxhdpi', res/'drawable', assets]:
+              d.mkdir(parents=True, exist_ok=True)
+
+          shutil.copytree('www', str(assets), dirs_exist_ok=True)
+
+          icon_ref = '@drawable/ic_launcher'
+          if os.path.exists('app/icon.png'):
+              shutil.copy('app/icon.png', str(res/'mipmap-xxxhdpi'/'ic_launcher.png'))
+              icon_ref = '@mipmap/ic_launcher'
+          else:
+              (res/'drawable'/'ic_launcher.xml').write_text(
+                '<?xml version="1.0" encoding="utf-8"?>\n'
+                '<layer-list xmlns:android="http://schemas.android.com/apk/res/android">\n'
+                '  <item><shape android:shape="oval"><solid android:color="' + color + '"/></shape></item>\n'
+                '  <item android:top="26dp" android:bottom="26dp" android:left="26dp" android:right="26dp">\n'
+                '    <shape android:shape="rectangle"><corners android:radius="8dp"/>'
+                '<solid android:color="#6D5EFC"/></shape></item>\n'
+                '</layer-list>\n', encoding='utf-8')
+
+          pathlib.Path('settings.gradle').write_text(
+            "pluginManagement {\n"
+            "    repositories { google(); mavenCentral(); gradlePluginPortal() }\n"
+            "}\n"
+            "dependencyResolutionManagement {\n"
+            "    repositories { google(); mavenCentral() }\n"
+            "}\n"
+            "rootProject.name = 'webapp'\n"
+            "include ':app'\n", encoding='utf-8')
+
+          pathlib.Path('gradle.properties').write_text(
+            "org.gradle.jvmargs=-Xmx4096m -XX:MaxMetaspaceSize=1024m\n"
+            "org.gradle.parallel=true\n"
+            "org.gradle.caching=true\n"
+            "android.useAndroidX=true\n"
+            "android.nonTransitiveRClass=true\n"
+            "android.defaults.buildfeatures.buildconfig=false\n", encoding='utf-8')
+
+          pathlib.Path('app').mkdir(exist_ok=True)
+          pathlib.Path('app/build.gradle').write_text(
+            "plugins { id 'com.android.application' version '8.4.0' }\n\n"
+            "android {\n"
+            "    namespace '" + pkg + "'\n"
+            "    compileSdk 34\n\n"
+            "    defaultConfig {\n"
+            "        applicationId '" + pkg + "'\n"
+            "        minSdk 23\n"
+            "        targetSdk 34\n"
+            "        versionCode " + vc + "\n"
+            "        versionName '" + vn + "'\n"
+            "    }\n\n"
+            "    signingConfigs {\n"
+            "        release {\n"
+            "            storeFile file('release.keystore')\n"
+            "            storePassword 'apkforge'\n"
+            "            keyAlias 'apkforge'\n"
+            "            keyPassword 'apkforge'\n"
+            "        }\n"
+            "    }\n\n"
+            "    buildTypes {\n"
+            "        debug { minifyEnabled false }\n"
+            "        release {\n"
+            "            minifyEnabled false\n"
+            "            signingConfig signingConfigs.release\n"
+            "        }\n"
+            "    }\n\n"
+            "    compileOptions {\n"
+            "        sourceCompatibility JavaVersion.VERSION_17\n"
+            "        targetCompatibility JavaVersion.VERSION_17\n"
+            "    }\n"
+            "    packagingOptions { resources { excludes += ['META-INF/*'] } }\n"
+            "}\n", encoding='utf-8')
+
+          (res/'values'/'strings.xml').write_text(
+            '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
+            '    <string name="app_name">' + html.escape(name) + '</string>\n</resources>\n', encoding='utf-8')
+
+          (res/'values'/'colors.xml').write_text(
+            '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
+            '    <color name="app_bg">' + color + '</color>\n</resources>\n', encoding='utf-8')
+
+          (res/'values'/'styles.xml').write_text(
+            '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
+            '    <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar">\n'
+            '        <item name="android:windowBackground">@color/app_bg</item>\n'
+            '        <item name="android:statusBarColor">@color/app_bg</item>\n'
+            '        <item name="android:navigationBarColor">@color/app_bg</item>\n'
+            '    </style>\n</resources>\n', encoding='utf-8')
+
+          pathlib.Path('app/src/main/AndroidManifest.xml').write_text(
+            '<?xml version="1.0" encoding="utf-8"?>\n'
+            '<manifest xmlns:android="http://schemas.android.com/apk/res/android">\n'
+            '    <uses-permission android:name="android.permission.INTERNET"/>\n'
+            '    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>\n'
+            '    <application\n'
+            '        android:allowBackup="true"\n'
+            '        android:icon="' + icon_ref + '"\n'
+            '        android:label="@string/app_name"\n'
+            '        android:supportsRtl="true"\n'
+            '        android:hardwareAccelerated="true"\n'
+            '        android:usesCleartextTraffic="true"\n'
+            '        android:theme="@style/AppTheme">\n'
+            '        <activity\n'
+            '            android:name=".MainActivity"\n'
+            '            android:exported="true"\n'
+            '            android:launchMode="singleTop"\n'
+            '            android:resizeableActivity="true"\n'
+            '            android:screenOrientation="' + orient + '"\n'
+            '            android:windowSoftInputMode="adjustResize"\n'
+            '            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density|fontScale">\n'
+            '            <intent-filter>\n'
+            '                <action android:name="android.intent.action.MAIN"/>\n'
+            '                <category android:name="android.intent.category.LAUNCHER"/>\n'
+            '            </intent-filter>\n'
+            '        </activity>\n'
+            '    </application>\n'
+            '</manifest>\n', encoding='utf-8')
+
+          java = []
+          java.append('package ' + pkg + ';')
+          java.append('')
+          java.append('import android.app.Activity;')
+          java.append('import android.content.Intent;')
+          java.append('import android.net.Uri;')
+          java.append('import android.os.Bundle;')
+          java.append('import android.view.KeyEvent;')
+          java.append('import android.view.ViewGroup;')
+          java.append('import android.webkit.ValueCallback;')
+          java.append('import android.webkit.WebChromeClient;')
+          java.append('import android.webkit.WebResourceError;')
+          java.append('import android.webkit.WebResourceRequest;')
+          java.append('import android.webkit.WebSettings;')
+          java.append('import android.webkit.WebView;')
+          java.append('import android.webkit.WebViewClient;')
+          java.append('')
+          java.append('public class MainActivity extends Activity {')
+          java.append('    private WebView web;')
+          java.append('    private ValueCallback<Uri[]> picker;')
+          java.append('    private static final int FILE_REQ = 4321;')
+          java.append('    private static final String START = "file:///android_asset/index.html";')
+          java.append('')
+          java.append('    @Override protected void onCreate(Bundle b) {')
+          java.append('        super.onCreate(b);')
+          java.append('        web = new WebView(this);')
+          java.append('        web.setLayoutParams(new ViewGroup.LayoutParams(-1, -1));')
+          java.append('        setContentView(web);')
+          java.append('        WebSettings s = web.getSettings();')
+          java.append('        s.setJavaScriptEnabled(true);')
+          java.append('        s.setDomStorageEnabled(true);')
+          java.append('        s.setDatabaseEnabled(true);')
+          java.append('        s.setAllowFileAccess(true);')
+          java.append('        s.setAllowContentAccess(true);')
+          java.append('        s.setLoadWithOverviewMode(true);')
+          java.append('        s.setUseWideViewPort(true);')
+          java.append('        s.setBuiltInZoomControls(false);')
+          java.append('        s.setDisplayZoomControls(false);')
+          java.append('        s.setMediaPlaybackRequiresUserGesture(false);')
+          java.append('        s.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);')
+          java.append('        s.setCacheMode(WebSettings.LOAD_DEFAULT);')
+          java.append('        s.setJavaScriptCanOpenWindowsAutomatically(true);')
+          java.append('        web.setOverScrollMode(WebView.OVER_SCROLL_NEVER);')
+          java.append('        web.setHorizontalScrollBarEnabled(false);')
+          java.append('        WebView.setWebContentsDebuggingEnabled(true);')
+          java.append('')
+          java.append('        web.setWebChromeClient(new WebChromeClient() {')
+          java.append('            @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams params) {')
+          java.append('                if (picker != null) { picker.onReceiveValue(null); }')
+          java.append('                picker = cb;')
+          java.append('                try { startActivityForResult(params.createIntent(), FILE_REQ); }')
+          java.append('                catch (Exception e) { picker = null; return false; }')
+          java.append('                return true;')
+          java.append('            }')
+          java.append('        });')
+          java.append('')
+          java.append('        web.setWebViewClient(new WebViewClient() {')
+          java.append('            @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {')
+          java.append('                return handle(r.getUrl().toString());')
+          java.append('            }')
+          java.append('            @Override public boolean shouldOverrideUrlLoading(WebView v, String url) {')
+          java.append('                return handle(url);')
+          java.append('            }')
+          java.append('            private boolean handle(String url) {')
+          java.append('                if (url.startsWith("file:") || url.startsWith("data:") || url.startsWith("about:")) return false;')
+          java.append('                if (url.startsWith("http:") || url.startsWith("https:")) return false;')
+          java.append('                try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (Exception ignored) {}')
+          java.append('                return true;')
+          java.append('            }')
+          java.append('            @Override public void onReceivedError(WebView v, WebResourceRequest req, WebResourceError err) {')
+          java.append('                if (req != null && req.isForMainFrame()) {')
+          java.append('                    v.loadDataWithBaseURL(null,')
+          java.append('                      "<html><head><meta name=\'viewport\' content=\'width=device-width,initial-scale=1\'></head>"')
+          java.append('                      + "<body style=\'font-family:sans-serif;padding:28px;background:#101014;color:#eee\'>"')
+          java.append('                      + "<h3>Could not load the page</h3><p style=\'color:#999\'>" + err.getDescription() + "</p>"')
+          java.append('                      + "<p style=\'color:#999\'>If this page needs the internet, check your connection and reopen the app.</p>"')
+          java.append('                      + "</body></html>", "text/html", "utf-8", null);')
+          java.append('                }')
+          java.append('            }')
+          java.append('        });')
+          java.append('')
+          java.append('        if (b != null) { web.restoreState(b); } else { web.loadUrl(START); }')
+          java.append('    }')
+          java.append('')
+          java.append('    @Override protected void onActivityResult(int req, int res, Intent data) {')
+          java.append('        if (req == FILE_REQ) {')
+          java.append('            if (picker != null) {')
+          java.append('                picker.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(res, data));')
+          java.append('                picker = null;')
+          java.append('            }')
+          java.append('        } else { super.onActivityResult(req, res, data); }')
+          java.append('    }')
+          java.append('')
+          java.append('    @Override protected void onSaveInstanceState(Bundle out) { super.onSaveInstanceState(out); web.saveState(out); }')
+          java.append('')
+          java.append('    @Override public boolean onKeyDown(int code, KeyEvent e) {')
+          java.append('        if (code == KeyEvent.KEYCODE_BACK && web != null && web.canGoBack()) { web.goBack(); return true; }')
+          java.append('        return super.onKeyDown(code, e);')
+          java.append('    }')
+          java.append('}')
+          (java_dir / 'MainActivity.java').write_text('\n'.join(java) + '\n', encoding='utf-8')
+          print('Scaffold complete for ' + pkg)
+          PY
+
+      - name: Generate signing key
+        run: |
+          set -euo pipefail
+          keytool -genkeypair -v -keystore app/release.keystore -alias apkforge \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass apkforge -keypass apkforge \
+            -dname "CN=APK Forge, OU=Build, O=APK Forge, L=NA, S=NA, C=IE" >/dev/null
+          echo "Keystore created."
+
+      - name: Build APK
+        run: |
+          set -euo pipefail
+          BT="$BUILD_TYPE"
+          TASK="assemble${BT^}"
+          echo "Running gradle $TASK"
+          gradle "$TASK" --no-daemon --stacktrace --warning-mode=summary
+
+      - name: Collect APK
+        id: collect
+        run: |
+          set -euo pipefail
+          APK=$(find app/build/outputs/apk -name "*.apk" | head -n 1)
+          test -n "$APK" || { echo "::error::No APK produced"; exit 1; }
+          SLUG=$(echo "$APP_NAME" | tr '[:upper:]' '[:lower:]' | tr -cs 'a-z0-9' '-' | sed 's/^-//;s/-$//')
+          OUT="${SLUG:-app}-${VERSION_NAME}-${BUILD_TYPE}.apk"
+          mkdir -p dist && cp "$APK" "dist/$OUT"
+          echo "apk_path=dist/$OUT" >> $GITHUB_OUTPUT
+          echo "apk_name=$OUT" >> $GITHUB_OUTPUT
+          SIZE=$(du -h "dist/$OUT" | cut -f1)
+          {
+            echo "### APK built"
+            echo ""
+            echo "- File: $OUT"
+            echo "- Size: $SIZE"
+            echo "- Package: $PACKAGE_ID"
+            echo "- Version: $VERSION_NAME ($VERSION_CODE)"
+            echo "- Build type: $BUILD_TYPE"
+          } >> $GITHUB_STEP_SUMMARY
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-${{ inputs.build_id }}
+          path: dist/*.apk
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Publish release
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create "build-$BUILD_ID" "${{ steps.collect.outputs.apk_path }}" \
+            --title "$APP_NAME $VERSION_NAME ($BUILD_TYPE)" \
+            --notes "Package: $PACKAGE_ID
+          Version: $VERSION_NAME ($VERSION_CODE)
+          Build type: $BUILD_TYPE
+          Built by APK Forge." || gh release upload "build-$BUILD_ID" "${{ steps.collect.outputs.apk_path }}" --clobber
