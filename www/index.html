@@ -1,88 +1,119 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>HabitFlow - Habit & Milestones Tracker</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Inter Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] },
-                    colors: {
-                        surface: {
-                            900: '#09090b',
-                            800: '#121215',
-                            700: '#1c1c21',
-                            600: '#27272e'
-                        },
-                        accent: {
-                            DEFAULT: '#6366f1',
-                            hover: '#4f46e5',
-                            glow: 'rgba(99, 102, 241, 0.25)'
-                        }
-                    }
-                }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>I Love Reading — Kids Book Tracker</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            frost: {
+              50: '#F4FAFE',
+              100: '#E8F4FA',
+              200: '#D6EEFA',
+              300: '#BCE2F5',
+            },
+            flare: {
+              DEFAULT: '#FF6B00',
+              light: '#FF852B',
+              soft: '#FFF0E5',
+            },
+            tealbuddy: {
+              DEFAULT: '#4ECDC4',
+              dark: '#3AB0A8',
+              soft: '#E6FAF8',
+            },
+            sunshine: {
+              DEFAULT: '#FFD166',
+              dark: '#F4B93B',
+              soft: '#FFF8E6',
             }
+          },
+          boxShadow: {
+            'phone': '0 25px 60px -15px rgba(24, 58, 90, 0.25), 0 0 0 10px #1E293B, 0 0 0 12px #334155',
+            'card': '0 4px 14px -2px rgba(24, 58, 90, 0.08)',
+            'fab': '0 8px 20px -4px rgba(255, 107, 0, 0.5)',
+          }
         }
-    </script>
-    <style>
-        html, body {
-            background-color: #09090b;
-            color: #f4f4f5;
-            -webkit-tap-highlight-color: transparent;
-            overflow-x: hidden;
-            overflow-y: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-        /* Hide scrollbars cleanly */
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        
-        /* Smooth view transitions */
-        .view-section {
-            display: none;
-            animation: fadeIn 0.2s ease-out;
-        }
-        .view-section.active {
-            display: block;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        /* Custom checkbox pulse */
-        .habit-check {
-            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        .habit-check:active {
-            transform: scale(0.85);
-        }
+      }
+    }
+  </script>
+  <style>
+    /* Outer backdrop */
+    body {
+      background: linear-gradient(135deg, #E8F4FA 0%, #F7FBFE 45%, #D6EEFA 100%);
+      font-family: 'Nunito', sans-serif;
+      min-height: 100vh;
+      margin: 0;
+    }
 
-        /* Glassmorphism Nav */
-        .glass-nav {
-            background: rgba(18, 18, 21, 0.85);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        
-        /* Safe area padding for iPhones */
-        .pb-safe {
-            padding-bottom: calc(env(safe-area-inset-bottom) + 6.5rem);
-        }
-        .nav-safe {
-            padding-bottom: env(safe-area-inset-bottom);
-        }
-    </style>
+    /* Hide scrollbars cleanly while keeping scrollability */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Smooth phone screen sizing */
+    .phone-frame {
+      width: 100%;
+      max-width: 420px;
+      height: 100vh;
+      max-height: 860px;
+      border-radius: 0;
+    }
+    @media (min-width: 480px) {
+      .phone-frame {
+        height: 840px;
+        border-radius: 44px;
+      }
+    }
+
+    /* Slide-up drawer animation */
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up {
+      animation: slideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Pop-in toast animation */
+    @keyframes toastPop {
+      0% { transform: translate(-50%, 16px) scale(0.95); opacity: 0; }
+      100% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+    }
+    .animate-toast {
+      animation: toastPop 0.22s ease-out forwards;
+    }
+
+    /* Star hover pop */
+    .star-btn {
+      transition: transform 0.12s ease;
+    }
+    .star-btn:active {
+      transform: scale(1.25);
+    }
+
+    /* Touch tap highlight removal */
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
 <style id="__affit">
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{max-width:100%;overflow-x:hidden}
@@ -92,963 +123,1813 @@ pre,code,kbd,samp{white-space:pre-wrap;word-break:break-word}
 body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 </style>
 </head>
-<body class="font-sans antialiased min-h-screen flex flex-col">
+<body class="flex items-center justify-center sm:p-4 overflow-hidden">
 
-    <!-- Top Header -->
-    <header class="sticky top-0 z-30 bg-surface-900/90 backdrop-blur-md border-b border-white/5 px-4 py-3 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
-                <i data-lucide="zap" class="w-4 h-4 text-white"></i>
-            </div>
-            <h1 id="header-title" class="text-lg font-bold tracking-tight text-white">Today</h1>
+  <!-- Realistic Mobile Viewport Container -->
+  <div id="phone-app" class="phone-frame bg-[#F7FBFE] relative flex flex-col overflow-hidden sm:shadow-phone">
+
+    <!-- Optional Status Bar / Dynamic Island (visible on desktop framing) -->
+    <div class="hidden sm:flex items-center justify-between px-7 pt-3 pb-1 bg-white/95 backdrop-blur-sm z-30 shrink-0">
+      <span class="text-xs font-extrabold text-slate-800 tracking-tight" id="status-time">9:41</span>
+      <div class="w-24 h-6 bg-slate-900 rounded-full flex items-center justify-end pr-2.5">
+        <div class="w-2.5 h-2.5 rounded-full bg-slate-700 border border-slate-600"></div>
+      </div>
+      <div class="flex items-center gap-1.5 text-slate-800">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C7.46 3 3.34 4.78.29 7.67c-.18.18-.29.43-.29.71 0 .28.11.53.29.71l11 11c.19.19.44.29.71.29s.52-.11.71-.29l11-11c.18-.18.29-.43.29-.71 0-.28-.11-.53-.29-.71C20.66 4.78 16.54 3 12 3z"/></svg>
+        <div class="w-5 h-2.5 rounded-[3px] border border-slate-800 p-[1px] flex items-center">
+          <div class="h-full w-4/5 bg-slate-800 rounded-[1px]"></div>
         </div>
-        <button onclick="openToast('All data auto-saved locally')" class="text-xs font-medium text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            Saved
+      </div>
+    </div>
+
+    <!-- Top Sticky Header -->
+    <header class="bg-white/95 backdrop-blur-md px-4 pt-3 pb-3 border-b border-frost-200/80 z-20 shrink-0">
+      <div class="flex items-center justify-between gap-3">
+        <!-- Avatar + Greeting -->
+        <button onclick="openSettings('profile')" class="flex items-center gap-3 text-left group min-w-0">
+          <div id="header-avatar" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sunshine-soft to-frost-100 border-2 border-white shadow-sm flex items-center justify-center text-2xl shrink-0 group-active:scale-95 transition-transform">
+            🦉
+          </div>
+          <div class="min-w-0">
+            <h1 id="header-greeting" class="font-display text-xl font-bold text-slate-800 truncate leading-tight">
+              Hi, Noah! 👋
+            </h1>
+            <p class="text-[11px] font-extrabold text-flare">I Love Reading 📚</p>
+          </div>
         </button>
+
+        <!-- Settings / Gear Icon -->
+        <button onclick="openSettings()" aria-label="Settings" class="w-10 h-10 rounded-2xl bg-frost-100 hover:bg-frost-200 text-slate-700 flex items-center justify-center transition-colors shrink-0 active:scale-95">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Live Search Bar -->
+      <div class="relative mt-3">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+        </svg>
+        <input
+          id="search-input"
+          type="text"
+          placeholder="Search books, authors..."
+          class="w-full bg-frost-50 border border-frost-200 rounded-2xl py-2.5 pl-10 pr-9 text-sm font-bold text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-flare/40 focus:border-flare transition-all"
+        />
+        <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-200 text-slate-600 text-xs font-bold flex items-center justify-center">×</button>
+      </div>
     </header>
 
-    <!-- Main Content Container -->
-    <main class="flex-1 w-full max-w-md mx-auto px-4 pt-4 pb-safe overflow-y-visible">
-
-        <!-- ================= VIEW 1: DASHBOARD ================= -->
-        <section id="view-dashboard" class="view-section active space-y-5">
-            
-            <!-- Timeline Highlight (Previous / Today / Next Days) -->
-            <div class="bg-surface-800 border border-white/5 rounded-2xl p-3">
-                <div class="flex items-center justify-between mb-2 px-1">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Timeline</span>
-                    <span id="current-month-year" class="text-xs text-zinc-500"></span>
-                </div>
-                <div id="timeline-strip" class="grid grid-cols-5 gap-2">
-                    <!-- Populated by JS -->
-                </div>
-            </div>
-
-            <!-- Selected Day Summary Banner -->
-            <div id="day-banner" class="flex items-center justify-between bg-gradient-to-r from-indigo-500/10 to-purple-500/10 border border-indigo-500/20 rounded-2xl p-4">
-                <div>
-                    <p id="selected-day-label" class="text-sm font-semibold text-white">Today's Focus</p>
-                    <p id="selected-day-progress-text" class="text-xs text-zinc-400 mt-0.5">0 of 0 completed</p>
-                </div>
-                <div class="relative w-12 h-12 flex items-center justify-center">
-                    <svg class="w-12 h-12 -rotate-90" viewBox="0 0 36 36">
-                        <path class="text-white/10" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"/>
-                        <path id="progress-ring" class="text-indigo-400 transition-all duration-500" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-                    </svg>
-                    <span id="progress-percent" class="absolute text-[11px] font-bold text-white">0%</span>
-                </div>
-            </div>
-
-            <!-- Habits List -->
-            <div class="space-y-3">
-                <div class="flex items-center justify-between px-1">
-                    <h2 class="text-sm font-semibold text-zinc-300">Habits</h2>
-                    <button onclick="switchTab('add')" class="text-xs font-medium text-indigo-400 hover:text-indigo-300 flex items-center gap-1">
-                        <i data-lucide="plus" class="w-3.5 h-3.5"></i> New
-                    </button>
-                </div>
-                <div id="habits-list" class="space-y-2.5">
-                    <!-- Populated by JS -->
-                </div>
-            </div>
-        </section>
-
-        <!-- ================= VIEW 2: ADD HABIT (ENTRY PAGE) ================= -->
-        <section id="view-add" class="view-section space-y-5">
-            <div class="bg-surface-800 border border-white/5 rounded-2xl p-5 space-y-4">
-                <div>
-                    <h2 class="text-base font-bold text-white">Create a New Habit</h2>
-                    <p class="text-xs text-zinc-400 mt-0.5">Define your routine and how often you want to repeat it.</p>
-                </div>
-
-                <form id="add-habit-form" class="space-y-4">
-                    <div>
-                        <label class="block text-xs font-medium text-zinc-400 mb-1.5">Habit Name</label>
-                        <input type="text" id="habit-name" required placeholder="e.g., Morning Run, Read 20 mins..." 
-                            class="w-full bg-surface-900 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-medium text-zinc-400 mb-1.5">Recurrence</label>
-                        <select id="habit-recurrence" 
-                            class="w-full bg-surface-900 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-indigo-500">
-                            <option value="daily">Every Day (Daily)</option>
-                            <option value="weekdays">Weekdays (Mon – Fri)</option>
-                            <option value="weekends">Weekends (Sat – Sun)</option>
-                            <option value="3x_week">3x per week (Mon, Wed, Fri)</option>
-                            <option value="custom">Custom Days</option>
-                        </select>
-                    </div>
-
-                    <!-- Custom Days Picker -->
-                    <div id="custom-days-container" class="hidden space-y-2">
-                        <label class="block text-xs font-medium text-zinc-400">Select Days</label>
-                        <div class="grid grid-cols-7 gap-1.5">
-                            <button type="button" data-day="1" class="day-pill py-2 rounded-lg text-xs font-medium bg-surface-900 border border-white/10 text-zinc-400">M</button>
-                            <button type="button" data-day="2" class="day-pill py-2 rounded-lg text-xs font-medium bg-surface-900 border border-white/10 text-zinc-400">T</button>
-                            <button type="button" data-day="3" class="day-pill py-2 rounded-lg text-xs font-medium bg-surface-900 border border-white/10 text-zinc-400">W</button>
-                            <button type="button" data-day="4" class="day-pill py-2 rounded-lg text-xs font-medium bg-surface-900 border border-white/10 text-zinc-400">T</button>
-                            <button type="button" data-day="5" class="day-pill py-2 rounded-lg text-xs font-medium bg-surface-900 border border-white/10 text-zinc-400">F</button>
-                            <button type="button" data-day="6" class="day-pill py-2 rounded-lg text-xs font-medium bg-surface-900 border border-white/10 text-zinc-400">S</button>
-                            <button type="button" data-day="0" class="day-pill py-2 rounded-lg text-xs font-medium bg-surface-900 border border-white/10 text-zinc-400">S</button>
-                        </div>
-                    </div>
-
-                    <button type="submit" class="w-full py-3.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-semibold text-sm shadow-lg shadow-indigo-500/25 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
-                        <i data-lucide="plus-circle" class="w-4 h-4"></i> Add Habit
-                    </button>
-                </form>
-            </div>
-
-            <!-- Manage Existing Habits -->
-            <div class="space-y-2.5">
-                <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-500 px-1">All Configured Habits</h3>
-                <div id="manage-habits-list" class="space-y-2">
-                    <!-- Populated by JS -->
-                </div>
-            </div>
-        </section>
-
-        <!-- ================= VIEW 3: POMODORO TIMER ================= -->
-        <section id="view-pomodoro" class="view-section space-y-6">
-            <div class="bg-surface-800 border border-white/5 rounded-3xl p-6 text-center space-y-6">
-                <!-- Mode Switcher -->
-                <div class="inline-flex bg-surface-900 p-1 rounded-xl border border-white/5">
-                    <button onclick="setPomoMode('focus')" id="pomo-btn-focus" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-indigo-500 text-white transition-all">Focus (25m)</button>
-                    <button onclick="setPomoMode('short')" id="pomo-btn-short" class="px-4 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition-all">Short (5m)</button>
-                    <button onclick="setPomoMode('long')" id="pomo-btn-long" class="px-4 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition-all">Long (15m)</button>
-                </div>
-
-                <!-- Circular Timer Display -->
-                <div class="relative w-56 h-56 mx-auto flex items-center justify-center">
-                    <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
-                        <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="6"/>
-                        <circle id="pomo-ring" cx="60" cy="60" r="54" fill="none" stroke="#6366f1" stroke-width="6" stroke-linecap="round"
-                            stroke-dasharray="339.29" stroke-dashoffset="0" class="transition-all duration-1000 linear"/>
-                    </svg>
-                    <div class="absolute inset-0 flex flex-col items-center justify-center">
-                        <span id="pomo-display" class="text-5xl font-bold tracking-tight tabular-nums text-white">25:00</span>
-                        <span id="pomo-status-label" class="text-xs font-medium text-indigo-400 uppercase tracking-widest mt-2">Ready</span>
-                    </div>
-                </div>
-
-                <!-- Controls -->
-                <div class="flex items-center justify-center gap-4">
-                    <button onclick="resetPomodoro()" class="w-12 h-12 rounded-2xl bg-surface-900 border border-white/10 text-zinc-300 flex items-center justify-center active:scale-95 transition-transform">
-                        <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
-                    </button>
-                    <button onclick="togglePomodoro()" id="pomo-toggle-btn" class="h-14 px-8 rounded-2xl bg-indigo-500 hover:bg-indigo-600 text-white font-semibold shadow-lg shadow-indigo-500/25 flex items-center gap-2 active:scale-95 transition-all">
-                        <i data-lucide="play" class="w-5 h-5 fill-current"></i> <span>Start</span>
-                    </button>
-                </div>
-
-                <div class="pt-4 border-t border-white/5 flex items-center justify-between text-xs text-zinc-400 px-2">
-                    <span>Sessions completed today</span>
-                    <span id="pomo-sessions-count" class="font-bold text-white bg-white/10 px-2.5 py-0.5 rounded-full">0</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================= VIEW 4: MILESTONES ================= -->
-        <section id="view-milestones" class="view-section space-y-5">
-            
-            <!-- Active Habit Streaks -->
-            <div class="space-y-2.5">
-                <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 px-1 flex items-center gap-1.5">
-                    <i data-lucide="flame" class="w-3.5 h-3.5 text-orange-400"></i> Current Habit Streaks
-                </h2>
-                <div id="milestones-streaks-grid" class="grid grid-cols-2 gap-2.5">
-                    <!-- Populated by JS -->
-                </div>
-            </div>
-
-            <!-- Weight Tracker Card -->
-            <div class="space-y-2.5">
-                <div class="flex items-center justify-between px-1">
-                    <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-                        <i data-lucide="scale" class="w-3.5 h-3.5 text-emerald-400"></i> Body Weight
-                    </h2>
-                    <span class="text-[11px] text-zinc-500">Tap to view chart</span>
-                </div>
-                <div onclick="openMetricModal('weight')" class="bg-surface-800 border border-white/5 hover:border-emerald-500/40 rounded-2xl p-4 flex items-center justify-between cursor-pointer active:scale-[0.98] transition-all">
-                    <div>
-                        <p class="text-xs text-zinc-400">Latest Recorded</p>
-                        <div class="flex items-baseline gap-1 mt-0.5">
-                            <span id="weight-latest-val" class="text-2xl font-bold text-white">--</span>
-                            <span class="text-xs font-medium text-zinc-400">kg</span>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2 text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-xl text-xs font-medium">
-                        <i data-lucide="trending-up" class="w-4 h-4"></i> History
-                    </div>
-                </div>
-            </div>
-
-            <!-- Running Personal Bests (Race Times) -->
-            <div class="space-y-2.5">
-                <div class="flex items-center justify-between px-1">
-                    <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-                        <i data-lucide="trophy" class="w-3.5 h-3.5 text-amber-400"></i> Race Personal Bests
-                    </h2>
-                    <button onclick="openAddRaceModal()" class="text-xs font-medium text-indigo-400 hover:text-indigo-300 flex items-center gap-1">
-                        <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Distance
-                    </button>
-                </div>
-                <div id="race-cards-list" class="grid grid-cols-1 gap-2.5">
-                    <!-- Populated by JS -->
-                </div>
-            </div>
-        </section>
-
+    <!-- Scrollable Main Content Area -->
+    <main id="main-content" class="flex-1 overflow-y-auto no-scrollbar px-4 pt-4 pb-28">
+      <!-- Views rendered dynamically by JS -->
     </main>
 
-    <!-- Bottom Navigation Bar -->
-    <nav class="glass-nav fixed bottom-0 left-0 right-0 z-40 nav-safe">
-        <div class="max-w-md mx-auto grid grid-cols-4 h-16">
-            <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn flex flex-col items-center justify-center gap-1 text-indigo-400 transition-colors">
-                <i data-lucide="layout-grid" class="w-5 h-5"></i>
-                <span class="text-[10px] font-medium">Today</span>
-            </button>
-            <button onclick="switchTab('add')" data-tab="add" class="nav-btn flex flex-col items-center justify-center gap-1 text-zinc-500 hover:text-zinc-300 transition-colors">
-                <i data-lucide="plus-square" class="w-5 h-5"></i>
-                <span class="text-[10px] font-medium">Add</span>
-            </button>
-            <button onclick="switchTab('pomodoro')" data-tab="pomodoro" class="nav-btn flex flex-col items-center justify-center gap-1 text-zinc-500 hover:text-zinc-300 transition-colors">
-                <i data-lucide="timer" class="w-5 h-5"></i>
-                <span class="text-[10px] font-medium">Focus</span>
-            </button>
-            <button onclick="switchTab('milestones')" data-tab="milestones" class="nav-btn flex flex-col items-center justify-center gap-1 text-zinc-500 hover:text-zinc-300 transition-colors">
-                <i data-lucide="trophy" class="w-5 h-5"></i>
-                <span class="text-[10px] font-medium">Milestones</span>
-            </button>
-        </div>
+    <!-- Fixed Bottom Navigation Bar (5 tabs) -->
+    <nav class="absolute bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-frost-200/90 px-2 pt-2 pb-4 sm:pb-5 z-20 flex items-end justify-around">
+      <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex flex-col items-center gap-0.5 w-14 py-1 rounded-xl transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3m10-11v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+        </svg>
+        <span class="text-[10px] font-extrabold">Home</span>
+      </button>
+
+      <button onclick="switchTab('books')" data-tab="books" class="nav-btn flex flex-col items-center gap-0.5 w-16 py-1 rounded-xl transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+        </svg>
+        <span class="text-[10px] font-extrabold">Books Read</span>
+      </button>
+
+      <!-- Raised Central + Button -->
+      <div class="relative -top-4 flex flex-col items-center">
+        <button onclick="openLogModal()" aria-label="Log New Book" class="w-14 h-14 rounded-full bg-gradient-to-br from-flare-light to-flare text-white shadow-fab border-4 border-white flex items-center justify-center active:scale-95 transition-transform">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+          </svg>
+        </button>
+        <span class="text-[10px] font-extrabold text-flare mt-0.5">Log</span>
+      </div>
+
+      <button onclick="switchTab('reviews')" data-tab="reviews" class="nav-btn flex flex-col items-center gap-0.5 w-14 py-1 rounded-xl transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+        </svg>
+        <span class="text-[10px] font-extrabold">Reviews</span>
+      </button>
+
+      <button onclick="switchTab('goals')" data-tab="goals" class="nav-btn flex flex-col items-center gap-0.5 w-14 py-1 rounded-xl transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+        </svg>
+        <span class="text-[10px] font-extrabold">Goals</span>
+      </button>
     </nav>
 
-    <!-- ================= MODAL: METRIC HISTORY & LOGGING ================= -->
-    <div id="metric-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4">
-        <div class="bg-surface-800 border border-white/10 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-5 animate-[fadeIn_0.2s_ease-out] max-h-[90vh] overflow-y-auto">
-            <div class="flex items-center justify-between">
-                <div>
-                    <h3 id="modal-title" class="text-lg font-bold text-white">Metric History</h3>
-                    <p id="modal-subtitle" class="text-xs text-zinc-400">Previously recorded values</p>
-                </div>
-                <button onclick="closeMetricModal()" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-zinc-400 hover:text-white">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="hidden absolute bottom-24 left-1/2 -translate-x-1/2 z-50 w-max max-w-[90%] pointer-events-none">
+      <div id="toast-message" class="bg-slate-800 text-white text-xs font-extrabold px-4 py-2.5 rounded-2xl shadow-lg text-center animate-toast"></div>
+    </div>
+
+    <!-- Modal / Drawer Root Container -->
+    <div id="modal-root" class="hidden absolute inset-0 z-40"></div>
+
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. CONSTANTS, AVATARS, COVER THEMES & DEFAULT DEMO DATA
+       ========================================================================= */
+    const STORAGE_KEY = 'iLoveReading_app_state_v1';
+
+    const AVATARS = [
+      { id: 'owl', emoji: '🦉', label: 'Owl', bg: 'from-amber-100 to-orange-100' },
+      { id: 'astronaut', emoji: '🧑‍🚀', label: 'Astronaut', bg: 'from-sky-100 to-indigo-100' },
+      { id: 'dragon', emoji: '🐲', label: 'Dragon', bg: 'from-emerald-100 to-teal-100' },
+      { id: 'pirate', emoji: '🏴‍☠️', label: 'Pirate', bg: 'from-slate-200 to-amber-100' },
+      { id: 'footballer', emoji: '⚽', label: 'Footballer', bg: 'from-lime-100 to-emerald-100' },
+      { id: 'unicorn', emoji: '🦄', label: 'Unicorn', bg: 'from-pink-100 to-purple-100' },
+      { id: 'robot', emoji: '🤖', label: 'Robot', bg: 'from-cyan-100 to-blue-100' },
+      { id: 'fox', emoji: '🦊', label: 'Fox', bg: 'from-orange-100 to-amber-100' }
+    ];
+
+    const COVER_THEMES = [
+      { id: 'midnight', label: 'Starry Night', gradient: 'from-indigo-700 via-blue-800 to-slate-900', text: 'text-white', badge: 'bg-white/20 text-white' },
+      { id: 'forest', label: 'Forest Magic', gradient: 'from-emerald-500 via-teal-600 to-green-800', text: 'text-white', badge: 'bg-white/20 text-white' },
+      { id: 'cosmic', label: 'Cosmic Jelly', gradient: 'from-violet-600 via-fuchsia-600 to-indigo-700', text: 'text-white', badge: 'bg-white/20 text-white' },
+      { id: 'sunny', label: 'Sunny Trail', gradient: 'from-amber-400 via-orange-400 to-rose-400', text: 'text-white', badge: 'bg-white/25 text-white' },
+      { id: 'ocean', label: 'Ocean Map', gradient: 'from-cyan-500 via-sky-500 to-blue-700', text: 'text-white', badge: 'bg-white/20 text-white' },
+      { id: 'candy', label: 'Berry Blast', gradient: 'from-pink-500 via-rose-500 to-orange-400', text: 'text-white', badge: 'bg-white/25 text-white' },
+      { id: 'meadow', label: 'Sky Meadow', gradient: 'from-sky-400 via-cyan-400 to-teal-500', text: 'text-white', badge: 'bg-white/25 text-white' },
+      { id: 'ember', label: 'Dragon Ember', gradient: 'from-orange-500 via-red-500 to-rose-700', text: 'text-white', badge: 'bg-white/20 text-white' }
+    ];
+
+    const EMOJI_TAGS = [
+      'Love it ❤️',
+      'Fun 😄',
+      'Mind-blowing 🤯',
+      'Page-turner 📖',
+      'Learned a lot 🧠',
+      'Exciting 🚀',
+      'Funny 😂',
+      'Cozy 🌙'
+    ];
+
+    const FILTER_PILLS = [
+      'All',
+      'Ages 4-7',
+      'Ages 8-12',
+      'Picture Books',
+      'Adventures',
+      'Favourite',
+      'Detective',
+      'Fact',
+      'Chapter Book'
+    ];
+
+    const ALL_GENRE_TAGS = [
+      'Picture Books',
+      'Adventures',
+      'Favourite',
+      'Detective',
+      'Fact',
+      'Chapter Book'
+    ];
+
+    const AGE_GROUPS = ['Ages 3-5', 'Ages 4-7', 'Ages 6-9', 'Ages 8-12'];
+
+    const DEFAULT_TEMPLATES = {
+      kid: "📚✨ Book Review by {name}! ✨📚 I just finished reading '{title}' by {author} and gave it {stars}! Here's what I thought: '{review}' {link}",
+      parent: "📖 Book Recommendation for Ages {age}: {name} recently read '{title}' by {author} ({stars}). Our takeaway: '{review}' Worth checking out: {link}",
+      custom: "Check out '{title}' by {author} — {name} rated it {stars}! {review} {link}"
+    };
+
+    const DEMO_BOOKS = [
+      {
+        id: 'book-1',
+        title: 'The Brave Little Owl',
+        author: 'Clara Bennett',
+        ageGroup: 'Ages 4-7',
+        categories: ['Picture Books', 'Favourite'],
+        coverTheme: 'midnight',
+        coverEmoji: '🦉',
+        storyRating: 7,
+        illustrationsRating: 7,
+        overallRating: 7,
+        emojiTags: ['Love it ❤️', 'Cozy 🌙'],
+        review: 'Loved the night flying adventure! The glowing moon pictures were amazing.',
+        link: 'https://example.com/brave-little-owl',
+        dateLogged: new Date(Date.now() - 1 * 86400000).toISOString()
+      },
+      {
+        id: 'book-2',
+        title: 'Secret of the Treehouse',
+        author: 'Samira Patel',
+        ageGroup: 'Ages 8-12',
+        categories: ['Adventures', 'Detective', 'Chapter Book'],
+        coverTheme: 'forest',
+        coverEmoji: '🕵️',
+        storyRating: 6,
+        illustrationsRating: 6,
+        overallRating: 6,
+        emojiTags: [],
+        review: '',
+        link: 'https://example.com/secret-treehouse',
+        dateLogged: new Date(Date.now() - 2 * 86400000).toISOString()
+      },
+      {
+        id: 'book-3',
+        title: 'The Cosmic Jellyfish',
+        author: 'Marcus Lee',
+        ageGroup: 'Ages 6-9',
+        categories: ['Adventures', 'Favourite', 'Chapter Book'],
+        coverTheme: 'cosmic',
+        coverEmoji: '🪼',
+        storyRating: 7,
+        illustrationsRating: 6,
+        overallRating: 6.5,
+        emojiTags: ['Exciting 🚀', 'Love it ❤️'],
+        review: 'Floating through rainbow nebulae with jellybeans as stars was so cool!',
+        link: 'https://example.com/cosmic-jellyfish',
+        dateLogged: new Date(Date.now() - 3 * 86400000).toISOString()
+      },
+      {
+        id: 'book-4',
+        title: "Oliver's Big Adventure",
+        author: 'Hannah Murphy',
+        ageGroup: 'Ages 3-5',
+        categories: ['Picture Books', 'Adventures'],
+        coverTheme: 'sunny',
+        coverEmoji: '🎒',
+        storyRating: 6,
+        illustrationsRating: 7,
+        overallRating: 6.5,
+        emojiTags: ['Fun 😄', 'Funny 😂'],
+        review: 'Oliver and his puppy got lost in a giant puddle! Super funny ending.',
+        link: '',
+        dateLogged: new Date(Date.now() - 4 * 86400000).toISOString()
+      },
+      {
+        id: 'book-5',
+        title: 'Amazing Space Facts',
+        author: 'Dr. Leo Chen',
+        ageGroup: 'Ages 8-12',
+        categories: ['Fact', 'Favourite'],
+        coverTheme: 'ocean',
+        coverEmoji: '🚀',
+        storyRating: 7,
+        illustrationsRating: 7,
+        overallRating: 7,
+        emojiTags: ['Learned a lot 🧠', 'Mind-blowing 🤯'],
+        review: 'Did you know a day on Venus is longer than a year on Venus? So cool!',
+        link: 'https://example.com/amazing-space-facts',
+        dateLogged: new Date(Date.now() - 5 * 86400000).toISOString()
+      },
+      {
+        id: 'book-6',
+        title: 'The Whispering Dragon',
+        author: 'Evelyn Grant',
+        ageGroup: 'Ages 8-12',
+        categories: ['Adventures', 'Favourite', 'Chapter Book'],
+        coverTheme: 'ember',
+        coverEmoji: '🐉',
+        storyRating: 7,
+        illustrationsRating: 7,
+        overallRating: 7,
+        emojiTags: ['Exciting 🚀', 'Page-turner 📖'],
+        review: 'A tiny bit spooky in the cave chapter, then the dragon became super nice!',
+        link: 'https://example.com/whispering-dragon',
+        dateLogged: new Date(Date.now() - 8 * 86400000).toISOString()
+      },
+      {
+        id: 'book-7',
+        title: "Case of the Missing Cookie",
+        author: 'Devon Brooks',
+        ageGroup: 'Ages 4-7',
+        categories: ['Detective', 'Picture Books'],
+        coverTheme: 'candy',
+        coverEmoji: '🔎',
+        storyRating: 6,
+        illustrationsRating: 7,
+        overallRating: 6.5,
+        emojiTags: ['Funny 😂', 'Fun 😄'],
+        review: 'I guessed the puppy took the cookie before the last page!',
+        link: '',
+        dateLogged: new Date(Date.now() - 10 * 86400000).toISOString()
+      },
+      {
+        id: 'book-8',
+        title: 'Ocean Creatures Encyclopedia',
+        author: 'Nora Hayes',
+        ageGroup: 'Ages 6-9',
+        categories: ['Fact', 'Picture Books'],
+        coverTheme: 'meadow',
+        coverEmoji: '🐙',
+        storyRating: 6,
+        illustrationsRating: 7,
+        overallRating: 6.5,
+        emojiTags: ['Learned a lot 🧠'],
+        review: '',
+        link: 'https://example.com/ocean-creatures',
+        dateLogged: new Date(Date.now() - 12 * 86400000).toISOString()
+      }
+    ];
+
+    /* =========================================================================
+       2. APP STATE & LOCALSTORAGE PERSISTENCE
+       ========================================================================= */
+    let state = {
+      profile: {
+        name: 'Noah',
+        age: 7,
+        avatarId: 'owl'
+      },
+      weeklyGoal: 7,
+      streakDays: 32,
+      activeTemplateMode: 'kid',
+      templates: { ...DEFAULT_TEMPLATES },
+      books: []
+    };
+
+    let ui = {
+      activeTab: 'home',
+      searchQuery: '',
+      activeFilter: 'All',
+      lastFocusedTemplateTextarea: null
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            profile: { ...state.profile, ...(parsed.profile || {}) },
+            templates: { ...DEFAULT_TEMPLATES, ...(parsed.templates || {}) },
+            books: Array.isArray(parsed.books) ? parsed.books : []
+          };
+        } else {
+          // Very first visit: pre-populate with 8 colorful sample books
+          state.books = JSON.parse(JSON.stringify(DEMO_BOOKS));
+          saveState();
+        }
+      } catch (e) {
+        console.warn('Could not load state, using defaults.', e);
+        state.books = JSON.parse(JSON.stringify(DEMO_BOOKS));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Failed to save to localStorage.', e);
+      }
+    }
+
+    /* =========================================================================
+       3. UTILITY HELPERS
+       ========================================================================= */
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getAvatarObj(id) {
+      return AVATARS.find(a => a.id === id) || AVATARS[0];
+    }
+
+    function getCoverTheme(id) {
+      return COVER_THEMES.find(t => t.id === id) || COVER_THEMES[0];
+    }
+
+    function renderMiniStars(rating, max = 7) {
+      const filled = Math.round(Number(rating) || 0);
+      let html = '';
+      for (let i = 1; i <= max; i++) {
+        html += `<span class="${i <= filled ? 'text-sunshine-dark' : 'text-slate-200'} text-[11px] leading-none">★</span>`;
+      }
+      return html;
+    }
+
+    function getBooksLoggedThisWeek() {
+      const weekAgo = Date.now() - 7 * 86400000;
+      return state.books.filter(b => {
+        const t = new Date(b.dateLogged).getTime();
+        return !isNaN(t) && t >= weekAgo;
+      }).length;
+    }
+
+    function getFilteredBooks() {
+      const q = ui.searchQuery.trim().toLowerCase();
+      return state.books.filter(book => {
+        // Search filter
+        if (q) {
+          const matchTitle = (book.title || '').toLowerCase().includes(q);
+          const matchAuthor = (book.author || '').toLowerCase().includes(q);
+          if (!matchTitle && !matchAuthor) return false;
+        }
+        // Category pill filter
+        const f = ui.activeFilter;
+        if (f === 'All') return true;
+        if (f === 'Ages 4-7' || f === 'Ages 8-12') {
+          return book.ageGroup === f;
+        }
+        return Array.isArray(book.categories) && book.categories.includes(f);
+      });
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const messageEl = document.getElementById('toast-message');
+      if (!container || !messageEl) return;
+      messageEl.textContent = msg;
+      container.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        container.classList.add('hidden');
+      }, 2800);
+    }
+
+    function formatShareMessage(book, mode, includeLink = true) {
+      const tpl = state.templates[mode] || DEFAULT_TEMPLATES.kid;
+      const ratingNum = Number(book.overallRating || 0);
+      const starsStr = `${ratingNum}/7 stars`;
+      const reviewStr = book.review && book.review.trim()
+        ? book.review.trim()
+        : 'I really enjoyed reading this book!';
+      const linkStr = includeLink && book.link ? book.link.trim() : '';
+
+      return tpl
+        .replace(/\{name\}/g, state.profile.name || 'Reader')
+        .replace(/\{age\}/g, String(state.profile.age || 7))
+        .replace(/\{title\}/g, book.title || '')
+        .replace(/\{author\}/g, book.author || '')
+        .replace(/\{stars\}/g, starsStr)
+        .replace(/\{review\}/g, reviewStr)
+        .replace(/\{link\}/g, linkStr)
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    /* =========================================================================
+       4. HEADER & NAVIGATION RENDERING
+       ========================================================================= */
+    function updateHeader() {
+      const avatar = getAvatarObj(state.profile.avatarId);
+      const avatarEl = document.getElementById('header-avatar');
+      const greetingEl = document.getElementById('header-greeting');
+      if (avatarEl) {
+        avatarEl.className = `w-12 h-12 rounded-2xl bg-gradient-to-br ${avatar.bg} border-2 border-white shadow-sm flex items-center justify-center text-2xl shrink-0 group-active:scale-95 transition-transform`;
+        avatarEl.textContent = avatar.emoji;
+      }
+      if (greetingEl) {
+        greetingEl.textContent = `Hi, ${state.profile.name || 'Noah'}! 👋`;
+      }
+    }
+
+    function updateNavActive() {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === ui.activeTab;
+        if (isActive) {
+          btn.classList.add('text-flare', 'bg-flare-soft');
+          btn.classList.remove('text-slate-400');
+        } else {
+          btn.classList.remove('text-flare', 'bg-flare-soft');
+          btn.classList.add('text-slate-400');
+        }
+      });
+    }
+
+    function switchTab(tab) {
+      ui.activeTab = tab;
+      updateNavActive();
+      renderMain();
+      const mainEl = document.getElementById('main-content');
+      if (mainEl) mainEl.scrollTop = 0;
+    }
+
+    function clearSearch() {
+      ui.searchQuery = '';
+      const input = document.getElementById('search-input');
+      const btn = document.getElementById('clear-search-btn');
+      if (input) input.value = '';
+      if (btn) btn.classList.add('hidden');
+      renderMain();
+    }
+
+    /* =========================================================================
+       5. BOOK CARD & MAIN VIEWS
+       ========================================================================= */
+    function renderBookCardHTML(book) {
+      const theme = getCoverTheme(book.coverTheme);
+      const hasReview = Boolean(book.review && book.review.trim().length > 0);
+      const ratingDisplay = Number(book.overallRating || 0);
+      const ratingText = Number.isInteger(ratingDisplay) ? ratingDisplay : ratingDisplay.toFixed(1);
+
+      return `
+        <article class="bg-white rounded-3xl p-2.5 shadow-card border border-frost-100 flex flex-col justify-between transition-transform active:scale-[0.98]">
+          <!-- Top: Cover + Quick Share -->
+          <div onclick="openReviewModal('${book.id}')" class="cursor-pointer">
+            <div class="relative h-28 rounded-2xl bg-gradient-to-br ${theme.gradient} p-2.5 flex flex-col items-center justify-center text-center overflow-hidden shadow-inner">
+              <!-- Decorative bubbles -->
+              <div class="absolute -top-3 -right-3 w-12 h-12 rounded-full bg-white/15"></div>
+              <div class="absolute -bottom-4 -left-4 w-14 h-14 rounded-full bg-white/10"></div>
+
+              <!-- Share Icon Button -->
+              <button
+                onclick="event.stopPropagation(); openShareSheet('${book.id}')"
+                aria-label="Share ${escapeHtml(book.title)}"
+                class="absolute top-2 right-2 w-7 h-7 rounded-xl bg-white/25 hover:bg-white/40 backdrop-blur-sm text-white flex items-center justify-center transition-colors"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+                </svg>
+              </button>
+
+              <span class="text-3xl drop-shadow-sm mb-1">${book.coverEmoji || '📘'}</span>
+              <span class="text-[10px] font-display font-bold leading-tight text-white drop-shadow line-clamp-2 px-1">
+                ${escapeHtml(book.title)}
+              </span>
             </div>
 
-            <!-- Interactive SVG Chart Container -->
-            <div class="bg-surface-900 border border-white/5 rounded-2xl p-4">
-                <div id="modal-chart-container" class="w-full h-44 flex items-center justify-center">
-                    <!-- SVG Chart injected by JS -->
-                </div>
-            </div>
+            <!-- Book Meta -->
+            <div class="mt-2 px-0.5">
+              <h3 class="font-display text-sm font-bold text-slate-800 leading-tight line-clamp-1">
+                ${escapeHtml(book.title)}
+              </h3>
+              <p class="text-[11px] font-bold text-slate-400 truncate mt-0.5">
+                ${escapeHtml(book.author)}
+              </p>
 
-            <!-- Add New Record Form -->
-            <form id="modal-record-form" class="space-y-3 bg-surface-900/50 border border-white/5 rounded-2xl p-3.5">
-                <p class="text-xs font-semibold text-zinc-300">Log New Entry</p>
-                <div class="grid grid-cols-2 gap-2.5">
-                    <div>
-                        <label id="modal-input-label" class="block text-[11px] text-zinc-500 mb-1">Value</label>
-                        <input type="text" id="modal-input-value" required placeholder="e.g. 22:45" 
-                            class="w-full bg-surface-800 border border-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] text-zinc-500 mb-1">Date</label>
-                        <input type="date" id="modal-input-date" required 
-                            class="w-full bg-surface-800 border border-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500">
-                    </div>
-                </div>
-                <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-semibold transition-all">
-                    Save Record
-                </button>
-            </form>
+              <!-- 7-Star Rating Row -->
+              <div class="flex items-center gap-1 mt-1.5">
+                <div class="flex items-center leading-none">${renderMiniStars(ratingDisplay)}</div>
+                <span class="text-[10px] font-extrabold text-slate-500 ml-0.5">${ratingText}/7</span>
+              </div>
 
-            <!-- Recent Entries List -->
-            <div class="space-y-2">
-                <p class="text-xs font-semibold text-zinc-400">Recorded History</p>
-                <div id="modal-history-list" class="space-y-1.5 max-h-48 overflow-y-auto">
-                    <!-- Populated by JS -->
-                </div>
+              <!-- Age Group Tag -->
+              <div class="mt-1.5 mb-2 flex flex-wrap gap-1">
+                <span class="inline-block text-[10px] font-extrabold bg-frost-100 text-slate-600 px-2 py-0.5 rounded-full">
+                  ${escapeHtml(book.ageGroup)}
+                </span>
+              </div>
             </div>
+          </div>
+
+          <!-- Action Button -->
+          <button
+            onclick="openReviewModal('${book.id}')"
+            class="w-full py-2 rounded-2xl font-display text-xs font-bold transition-all active:scale-95 ${
+              hasReview
+                ? 'bg-tealbuddy hover:bg-tealbuddy-dark text-white shadow-sm'
+                : 'bg-sunshine hover:bg-sunshine-dark text-slate-800 shadow-sm'
+            }"
+          >
+            ${hasReview ? 'Read Review' : 'Write Review'}
+          </button>
+        </article>
+      `;
+    }
+
+    function renderFilterPillsHTML() {
+      return `
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4">
+          ${FILTER_PILLS.map(pill => {
+            const active = ui.activeFilter === pill;
+            return `
+              <button
+                onclick="setFilter('${pill}')"
+                class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-all border ${
+                  active
+                    ? 'bg-flare text-white border-flare shadow-sm'
+                    : 'bg-white text-slate-600 border-frost-200 hover:bg-frost-50'
+                }"
+              >
+                ${pill}
+              </button>
+            `;
+          }).join('')}
         </div>
-    </div>
+      `;
+    }
 
-    <!-- ================= MODAL: ADD NEW RACE MILESTONE ================= -->
-    <div id="add-race-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4">
-        <div class="bg-surface-800 border border-white/10 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-4 animate-[fadeIn_0.2s_ease-out]">
-            <div class="flex items-center justify-between">
-                <div>
-                    <h3 class="text-lg font-bold text-white">Add Race Milestone</h3>
-                    <p class="text-xs text-zinc-400">Create a custom distance (e.g., 50 km, 100 Mile).</p>
-                </div>
-                <button onclick="closeAddRaceModal()" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-zinc-400 hover:text-white">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
+    function setFilter(pill) {
+      ui.activeFilter = pill;
+      renderMain();
+    }
+
+    function renderHomeView() {
+      const totalBooks = state.books.length;
+      const totalReviews = state.books.filter(b => b.review && b.review.trim()).length;
+      const filtered = getFilteredBooks();
+      const featured = state.books.find(b => b.review && b.review.trim());
+
+      return `
+        <!-- Reading Overview Card -->
+        <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-frost-100 via-frost-200 to-sky-100 border border-white p-4 shadow-card mb-4">
+          <!-- Subtle decorative icons -->
+          <div class="absolute -bottom-3 -right-2 text-5xl opacity-20 select-none pointer-events-none rotate-12">📚</div>
+          <div class="absolute top-3 right-28 text-lg opacity-40 select-none pointer-events-none">✨</div>
+
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 class="font-display text-base font-bold text-slate-800">Reading Overview</h2>
+            <span class="bg-flare text-white text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-sm">
+              ${state.streakDays}-Day Streak! 🔥
+            </span>
+          </div>
+
+          <div class="flex items-center gap-5 mb-4">
+            <div class="flex items-center gap-2">
+              <div class="w-9 h-9 rounded-2xl bg-white/80 flex items-center justify-center text-lg shadow-sm">📖</div>
+              <div>
+                <div class="font-display text-2xl font-bold text-slate-800 leading-none">${totalBooks}</div>
+                <div class="text-[11px] font-bold text-slate-500">Books Read</div>
+              </div>
             </div>
-            <form id="add-race-form" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-medium text-zinc-400 mb-1.5">Milestone Name</label>
-                    <input type="text" id="new-race-name" required placeholder="e.g., 50 km Ultra, 1500m" 
-                        class="w-full bg-surface-900 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-indigo-500">
-                </div>
-                <div>
-                    <label class="block text-xs font-medium text-zinc-400 mb-1.5">Accent Color</label>
-                    <input type="color" id="new-race-color" value="#3b82f6" 
-                        class="w-full h-10 bg-surface-900 border border-white/10 rounded-xl px-2 py-1 cursor-pointer">
-                </div>
-                <button type="submit" class="w-full py-3 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white text-sm font-semibold transition-all">
-                    Create Milestone
-                </button>
-            </form>
+
+            <div class="h-8 w-px bg-slate-300/60"></div>
+
+            <div class="flex items-center gap-2">
+              <div class="w-9 h-9 rounded-2xl bg-white/80 flex items-center justify-center text-lg shadow-sm">✍️</div>
+              <div>
+                <div class="font-display text-2xl font-bold text-slate-800 leading-none">${totalReviews}</div>
+                <div class="text-[11px] font-bold text-slate-500">Reviews</div>
+              </div>
+            </div>
+          </div>
+
+          <button
+            onclick="openLogModal()"
+            class="w-full sm:w-auto px-5 py-2.5 rounded-2xl bg-gradient-to-r from-flare to-flare-light text-white font-display text-sm font-bold shadow-md hover:brightness-105 active:scale-95 transition-all inline-flex items-center justify-center gap-1.5"
+          >
+            <span>+ Log New Book</span>
+          </button>
+        </section>
+
+        <!-- Category Filter Pills -->
+        <section class="mb-4">
+          ${renderFilterPillsHTML()}
+        </section>
+
+        <!-- All Books Read Grid Header -->
+        <section class="mb-4">
+          <div class="flex items-center justify-between mb-2.5">
+            <h2 class="font-display text-base font-bold text-slate-800 flex items-center gap-1.5">
+              <span>🔖</span> All Books Read (${filtered.length})
+            </h2>
+            <button onclick="switchTab('books')" class="text-xs font-extrabold text-tealbuddy-dark hover:underline">
+              See All
+            </button>
+          </div>
+
+          ${filtered.length === 0 ? `
+            <div class="bg-white rounded-3xl p-8 text-center border border-frost-100 shadow-card">
+              <div class="text-4xl mb-2">🔍</div>
+              <p class="font-display text-sm font-bold text-slate-700">No books found</p>
+              <p class="text-xs font-bold text-slate-400 mt-1">Try a different search or filter pill!</p>
+            </div>
+          ` : `
+            <div class="grid grid-cols-2 gap-3">
+              ${filtered.map(renderBookCardHTML).join('')}
+            </div>
+          `}
+        </section>
+
+        <!-- Featured Review Highlight Card -->
+        ${featured ? `
+          <section onclick="openReviewModal('${featured.id}')" class="cursor-pointer rounded-3xl bg-gradient-to-r from-sunshine-soft to-orange-50 border border-sunshine/40 p-4 shadow-card active:scale-[0.99] transition-transform">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-display text-xs font-bold text-slate-700 flex items-center gap-1">
+                <span>⭐</span> Featured Review ${featured.coverEmoji || '🦉'}
+              </span>
+              <span class="text-[10px] font-extrabold text-flare">${featured.overallRating}/7 ★</span>
+            </div>
+            <p class="text-xs font-bold text-slate-700 leading-relaxed">
+              <span class="font-extrabold text-slate-900">${escapeHtml(featured.title)}</span> — “${escapeHtml(featured.review)}”
+            </p>
+            ${featured.emojiTags && featured.emojiTags.length ? `
+              <div class="flex flex-wrap gap-1 mt-2">
+                ${featured.emojiTags.map(t => `<span class="text-[10px] font-extrabold bg-white/80 text-slate-600 px-2 py-0.5 rounded-full">${t}</span>`).join('')}
+              </div>
+            ` : ''}
+          </section>
+        ` : ''}
+      `;
+    }
+
+    function renderBooksView() {
+      const filtered = getFilteredBooks();
+      return `
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="font-display text-xl font-bold text-slate-800">Books Read</h2>
+            <p class="text-xs font-bold text-slate-400">${filtered.length} of ${state.books.length} books shown</p>
+          </div>
+          <button onclick="openLogModal()" class="px-3.5 py-2 rounded-2xl bg-flare text-white font-display text-xs font-bold shadow-sm active:scale-95">
+            + Add Book
+          </button>
         </div>
-    </div>
 
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-surface-700 border border-white/10 text-white text-xs font-medium px-4 py-2 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300">
-        Saved!
-    </div>
+        <section class="mb-4">
+          ${renderFilterPillsHTML()}
+        </section>
 
-    <script>
-        /* =========================================================
-           STATE & LOCAL STORAGE PERSISTENCE
-        ========================================================= */
-        const STORAGE_KEY = 'habitflow_app_state_v1';
+        ${filtered.length === 0 ? `
+          <div class="bg-white rounded-3xl p-8 text-center border border-frost-100 shadow-card">
+            <div class="text-4xl mb-2">📚</div>
+            <p class="font-display text-sm font-bold text-slate-700">No matching books</p>
+            <button onclick="clearSearch(); setFilter('All');" class="mt-3 text-xs font-extrabold text-flare underline">Reset Filters</button>
+          </div>
+        ` : `
+          <div class="grid grid-cols-2 gap-3">
+            ${filtered.map(renderBookCardHTML).join('')}
+          </div>
+        `}
+      `;
+    }
 
-        const DEFAULT_RACES = [
-            { id: '5km', label: '5 km', color: '#6366f1', placeholder: 'MM:SS (e.g. 22:30)' },
-            { id: '10km', label: '10 km', color: '#8b5cf6', placeholder: 'MM:SS (e.g. 46:15)' },
-            { id: '10mile', label: '10 Mile', color: '#ec4899', placeholder: 'H:MM:SS (e.g. 1:18:20)' },
-            { id: 'half', label: 'Half Marathon', color: '#f59e0b', placeholder: 'H:MM:SS (e.g. 1:42:10)' },
-            { id: 'full', label: 'Full Marathon', color: '#10b981', placeholder: 'H:MM:SS (e.g. 3:45:00)' }
-        ];
+    function renderReviewsView() {
+      const reviewed = state.books.filter(b => b.review && b.review.trim().length > 0);
+      return `
+        <div class="mb-4">
+          <h2 class="font-display text-xl font-bold text-slate-800">My Book Reviews</h2>
+          <p class="text-xs font-bold text-slate-400">${reviewed.length} written review${reviewed.length === 1 ? '' : 's'} by ${escapeHtml(state.profile.name)}</p>
+        </div>
 
-        function getTodayStr() {
-            const d = new Date();
-            return d.toISOString().split('T')[0];
-        }
-
-        function getOffsetDateStr(offsetDays) {
-            const d = new Date();
-            d.setDate(d.getDate() + offsetDays);
-            return d.toISOString().split('T')[0];
-        }
-
-        const defaultState = {
-            habits: [
-                { id: 'h1', name: 'Morning Run / Walk', recurrence: 'daily', days: [0,1,2,3,4,5,6], completions: { [getOffsetDateStr(-2)]: true, [getOffsetDateStr(-1)]: true } },
-                { id: 'h2', name: 'Hydrate (2.5L Water)', recurrence: 'daily', days: [0,1,2,3,4,5,6], completions: { [getOffsetDateStr(-1)]: true } },
-                { id: 'h3', name: 'Read 20 Minutes', recurrence: 'weekdays', days: [1,2,3,4,5], completions: {} }
-            ],
-            pomoSessions: 0,
-            raceDefinitions: JSON.parse(JSON.stringify(DEFAULT_RACES)),
-            metrics: {
-                weight: [
-                    { date: getOffsetDateStr(-30), value: 76.4 },
-                    { date: getOffsetDateStr(-14), value: 75.8 },
-                    { date: getOffsetDateStr(-2), value: 75.1 }
-                ],
-                '5km': [
-                    { date: getOffsetDateStr(-60), value: '24:30' },
-                    { date: getOffsetDateStr(-15), value: '23:12' }
-                ],
-                '10km': [
-                    { date: getOffsetDateStr(-45), value: '50:45' },
-                    { date: getOffsetDateStr(-10), value: '48:20' }
-                ],
-                '10mile': [],
-                'half': [],
-                'full': []
-            }
-        };
-
-        let state = loadState();
-        let selectedDateStr = getTodayStr();
-        let activeMetricId = null;
-
-        function loadState() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (!parsed.raceDefinitions) {
-                        parsed.raceDefinitions = JSON.parse(JSON.stringify(DEFAULT_RACES));
-                    }
-                    return parsed;
-                }
-            } catch (e) { console.error(e); }
-            return JSON.parse(JSON.stringify(defaultState));
-        }
-
-        function saveState() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            } catch (e) { console.error(e); }
-        }
-
-        /* =========================================================
-           NAVIGATION & UI HELPERS
-        ========================================================= */
-        function switchTab(tabId) {
-            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
-            document.getElementById(`view-${tabId}`).classList.add('active');
-
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                if (btn.dataset.tab === tabId) {
-                    btn.classList.add('text-indigo-400');
-                    btn.classList.remove('text-zinc-500');
-                } else {
-                    btn.classList.remove('text-indigo-400');
-                    btn.classList.add('text-zinc-500');
-                }
-            });
-
-            const titles = {
-                dashboard: selectedDateStr === getTodayStr() ? 'Today' : formatShortDate(selectedDateStr),
-                add: 'Add Habit',
-                pomodoro: 'Pomodoro Timer',
-                milestones: 'Milestones'
-            };
-            document.getElementById('header-title').textContent = titles[tabId] || 'HabitFlow';
-
-            if (tabId === 'dashboard') renderDashboard();
-            if (tabId === 'add') renderManageHabits();
-            if (tabId === 'milestones') renderMilestones();
-            lucide.createIcons();
-        }
-
-        function openToast(msg) {
-            const toast = document.getElementById('toast');
-            toast.textContent = msg;
-            toast.classList.remove('opacity-0');
-            setTimeout(() => toast.classList.add('opacity-0'), 2000);
-        }
-
-        function formatShortDate(dateStr) {
-            const d = new Date(dateStr + 'T12:00:00');
-            return d.toLocaleDateString('en-IE', { weekday: 'short', day: 'numeric', month: 'short' });
-        }
-
-        /* =========================================================
-           DASHBOARD: TIMELINE & HABITS
-        ========================================================= */
-        function isHabitScheduled(habit, dateStr) {
-            const d = new Date(dateStr + 'T12:00:00');
-            const day = d.getDay(); // 0=Sun .. 6=Sat
-            return habit.days.includes(day);
-        }
-
-        function calculateStreak(habit) {
-            let streak = 0;
-            const todayStr = getTodayStr();
-            let checkDate = new Date(todayStr + 'T12:00:00');
-
-            if (!habit.completions[todayStr]) {
-                checkDate.setDate(checkDate.getDate() - 1);
-            }
-
-            for (let i = 0; i < 365; i++) {
-                const str = checkDate.toISOString().split('T')[0];
-                if (isHabitScheduled(habit, str)) {
-                    if (habit.completions[str]) {
-                        streak++;
-                    } else {
-                        break;
-                    }
-                }
-                checkDate.setDate(checkDate.getDate() - 1);
-            }
-            return streak;
-        }
-
-        function renderTimeline() {
-            const strip = document.getElementById('timeline-strip');
-            const today = new Date();
-            document.getElementById('current-month-year').textContent = today.toLocaleDateString('en-IE', { month: 'long', year: 'numeric' });
-            
-            const offsets = [-2, -1, 0, 1, 2];
-            strip.innerHTML = '';
-
-            offsets.forEach(offset => {
-                const dateStr = getOffsetDateStr(offset);
-                const d = new Date(dateStr + 'T12:00:00');
-                const isToday = offset === 0;
-                const isSelected = dateStr === selectedDateStr;
-                const dayName = d.toLocaleDateString('en-IE', { weekday: 'short' });
-                const dayNum = d.getDate();
-
-                const btn = document.createElement('button');
-                btn.onclick = () => {
-                    selectedDateStr = dateStr;
-                    document.getElementById('header-title').textContent = isToday ? 'Today' : formatShortDate(dateStr);
-                    renderDashboard();
-                };
-
-                btn.className = `flex flex-col items-center justify-center py-2.5 rounded-xl transition-all border ${
-                    isSelected
-                        ? 'bg-indigo-500 border-indigo-400 text-white shadow-lg shadow-indigo-500/25 scale-[1.03]'
-                        : isToday
-                            ? 'bg-surface-700 border-indigo-500/40 text-indigo-300'
-                            : 'bg-surface-900/60 border-white/5 text-zinc-400 hover:bg-surface-700'
-                }`;
-
-                btn.innerHTML = `
-                    <span class="text-[10px] font-medium uppercase opacity-80">${dayName}</span>
-                    <span class="text-sm font-bold mt-0.5">${dayNum}</span>
-                    ${isToday ? `<span class="w-1 h-1 rounded-full ${isSelected ? 'bg-white' : 'bg-indigo-400'} mt-1"></span>` : '<span class="w-1 h-1 mt-1"></span>'}
-                `;
-                strip.appendChild(btn);
-            });
-        }
-
-        function renderDashboard() {
-            renderTimeline();
-
-            const isToday = selectedDateStr === getTodayStr();
-            const scheduledHabits = state.habits.filter(h => isHabitScheduled(h, selectedDateStr));
-            const completedCount = scheduledHabits.filter(h => !!h.completions[selectedDateStr]).length;
-            const totalCount = scheduledHabits.length;
-            const pct = totalCount === 0 ? 0 : Math.round((completedCount / totalCount) * 100);
-
-            document.getElementById('selected-day-label').textContent = isToday ? "Today's Focus" : formatShortDate(selectedDateStr);
-            document.getElementById('selected-day-progress-text').textContent = `${completedCount} of ${totalCount} completed`;
-            document.getElementById('progress-ring').setAttribute('stroke-dasharray', `${pct}, 100`);
-            document.getElementById('progress-percent').textContent = `${pct}%`;
-
-            const list = document.getElementById('habits-list');
-            list.innerHTML = '';
-
-            if (scheduledHabits.length === 0) {
-                list.innerHTML = `
-                    <div class="bg-surface-800/50 border border-dashed border-white/10 rounded-2xl p-6 text-center">
-                        <p class="text-sm text-zinc-400">No habits scheduled for this day.</p>
-                        <button onclick="switchTab('add')" class="mt-3 text-xs font-semibold text-indigo-400">+ Add a habit</button>
+        ${reviewed.length === 0 ? `
+          <div class="bg-white rounded-3xl p-8 text-center border border-frost-100 shadow-card">
+            <div class="text-4xl mb-2">✍️</div>
+            <p class="font-display text-base font-bold text-slate-700">No reviews written yet!</p>
+            <p class="text-xs font-bold text-slate-400 mt-1">Tap any book in your library to add your thoughts.</p>
+            <button onclick="switchTab('books')" class="mt-4 px-5 py-2 rounded-2xl bg-tealbuddy text-white font-display text-xs font-bold">Browse Books</button>
+          </div>
+        ` : `
+          <div class="space-y-3">
+            ${reviewed.map(book => {
+              const theme = getCoverTheme(book.coverTheme);
+              return `
+                <article class="bg-white rounded-3xl p-4 shadow-card border border-frost-100">
+                  <div class="flex items-start gap-3">
+                    <div class="w-14 h-16 rounded-2xl bg-gradient-to-br ${theme.gradient} flex items-center justify-center text-2xl shrink-0 shadow-sm">
+                      ${book.coverEmoji || '📘'}
                     </div>
-                `;
-                return;
-            }
-
-            scheduledHabits.forEach(habit => {
-                const done = !!habit.completions[selectedDateStr];
-                const streak = calculateStreak(habit);
-
-                const card = document.createElement('div');
-                card.className = `flex items-center justify-between p-4 rounded-2xl border transition-all ${
-                    done
-                        ? 'bg-emerald-500/10 border-emerald-500/25'
-                        : 'bg-surface-800 border-white/5 hover:border-white/15'
-                }`;
-
-                card.innerHTML = `
-                    <div class="flex items-center gap-3.5 min-w-0">
-                        <button onclick="toggleHabit('${habit.id}', '${selectedDateStr}')" 
-                            class="habit-check w-7 h-7 rounded-xl flex items-center justify-center border shrink-0 ${
-                                done
-                                    ? 'bg-emerald-500 border-emerald-400 text-white shadow-md shadow-emerald-500/30'
-                                    : 'bg-surface-900 border-white/20 text-transparent hover:border-indigo-400'
-                            }">
-                            <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
-                        </button>
-                        <div class="min-w-0">
-                            <p class="text-sm font-semibold truncate ${done ? 'text-emerald-200 line-through opacity-80' : 'text-white'}">${habit.name}</p>
-                            <div class="flex items-center gap-2 mt-0.5">
-                                <span class="inline-flex items-center gap-1 text-[11px] font-medium ${streak > 0 ? 'text-orange-400' : 'text-zinc-500'}">
-                                    <i data-lucide="flame" class="w-3 h-3"></i> ${streak} streak
-                                </span>
-                                <span class="text-[10px] text-zinc-600 capitalize">• ${habit.recurrence.replace('_', ' ')}</span>
-                            </div>
-                        </div>
+                    <div class="min-w-0 flex-1">
+                      <h3 class="font-display text-sm font-bold text-slate-800 truncate">${escapeHtml(book.title)}</h3>
+                      <p class="text-[11px] font-bold text-slate-400">${escapeHtml(book.author)} • ${escapeHtml(book.ageGroup)}</p>
+                      <div class="flex items-center gap-1 mt-1">
+                        ${renderMiniStars(book.overallRating)}
+                        <span class="text-[10px] font-extrabold text-slate-500 ml-1">${book.overallRating}/7</span>
+                      </div>
                     </div>
-                `;
-                list.appendChild(card);
-            });
-            lucide.createIcons();
-        }
+                  </div>
 
-        function toggleHabit(habitId, dateStr) {
-            const habit = state.habits.find(h => h.id === habitId);
-            if (!habit) return;
-            habit.completions[dateStr] = !habit.completions[dateStr];
-            saveState();
-            renderDashboard();
-        }
+                  <p class="mt-3 text-xs font-bold text-slate-700 bg-frost-50 rounded-2xl p-3 leading-relaxed border border-frost-100">
+                    “${escapeHtml(book.review)}”
+                  </p>
 
-        /* =========================================================
-           ADD HABIT PAGE
-        ========================================================= */
-        const recSelect = document.getElementById('habit-recurrence');
-        const customContainer = document.getElementById('custom-days-container');
-        let customDays = [1, 2, 3, 4, 5];
-
-        recSelect.addEventListener('change', () => {
-            customContainer.classList.toggle('hidden', recSelect.value !== 'custom');
-        });
-
-        document.querySelectorAll('.day-pill').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const d = parseInt(btn.dataset.day);
-                if (customDays.includes(d)) {
-                    customDays = customDays.filter(x => x !== d);
-                    btn.classList.remove('bg-indigo-500', 'text-white', 'border-indigo-400');
-                    btn.classList.add('bg-surface-900', 'text-zinc-400', 'border-white/10');
-                } else {
-                    customDays.push(d);
-                    btn.classList.add('bg-indigo-500', 'text-white', 'border-indigo-400');
-                    btn.classList.remove('bg-surface-900', 'text-zinc-400', 'border-white/10');
-                }
-            });
-        });
-
-        document.getElementById('add-habit-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const name = document.getElementById('habit-name').value.trim();
-            if (!name) return;
-
-            const rec = recSelect.value;
-            let days = [0,1,2,3,4,5,6];
-            if (rec === 'weekdays') days = [1,2,3,4,5];
-            if (rec === 'weekends') days = [0,6];
-            if (rec === '3x_week') days = [1,3,5];
-            if (rec === 'custom') days = customDays.length ? [...customDays] : [0,1,2,3,4,5,6];
-
-            state.habits.push({
-                id: 'h_' + Date.now(),
-                name,
-                recurrence: rec,
-                days,
-                completions: {}
-            });
-
-            saveState();
-            document.getElementById('habit-name').value = '';
-            openToast('Habit added!');
-            renderManageHabits();
-        });
-
-        function renderManageHabits() {
-            const list = document.getElementById('manage-habits-list');
-            list.innerHTML = '';
-            state.habits.forEach(h => {
-                const el = document.createElement('div');
-                el.className = 'flex items-center justify-between bg-surface-800 border border-white/5 rounded-xl px-4 py-3';
-                el.innerHTML = `
-                    <div>
-                        <p class="text-sm font-medium text-white">${h.name}</p>
-                        <p class="text-[11px] text-zinc-500 capitalize">${h.recurrence.replace('_', ' ')}</p>
+                  ${book.emojiTags && book.emojiTags.length ? `
+                    <div class="flex flex-wrap gap-1.5 mt-2.5">
+                      ${book.emojiTags.map(t => `<span class="text-[10px] font-extrabold bg-sunshine-soft text-slate-700 px-2.5 py-0.5 rounded-full border border-sunshine/30">${t}</span>`).join('')}
                     </div>
-                    <button onclick="deleteHabit('${h.id}')" class="text-zinc-500 hover:text-rose-400 p-1.5">
-                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  ` : ''}
+
+                  <div class="flex items-center gap-2 mt-3 pt-3 border-t border-frost-100">
+                    <button onclick="openReviewModal('${book.id}')" class="flex-1 py-2 rounded-xl bg-tealbuddy-soft text-tealbuddy-dark font-display text-xs font-bold hover:bg-tealbuddy hover:text-white transition-colors">
+                      Edit Review
                     </button>
-                `;
-                list.appendChild(el);
-            });
-            lucide.createIcons();
+                    <button onclick="openShareSheet('${book.id}')" class="px-4 py-2 rounded-xl bg-flare-soft text-flare font-display text-xs font-bold hover:bg-flare hover:text-white transition-colors flex items-center gap-1">
+                      Share
+                    </button>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        `}
+      `;
+    }
+
+    function renderGoalsView() {
+      const readThisWeek = getBooksLoggedThisWeek();
+      const target = Math.max(1, Number(state.weeklyGoal) || 7);
+      const pct = Math.min(100, Math.round((readThisWeek / target) * 100));
+      const remaining = Math.max(0, target - readThisWeek);
+
+      let encourageMsg = "You're off to a great start! Pick a cozy book today. 📖";
+      if (pct >= 100) {
+        encourageMsg = "WHOA! You smashed your weekly reading goal! Super reader! 🎉🏆";
+      } else if (pct >= 60) {
+        encourageMsg = `Almost there! Just ${remaining} more book${remaining === 1 ? '' : 's'} to reach your goal! 🚀`;
+      } else if (pct >= 30) {
+        encourageMsg = `Awesome progress! ${remaining} more book${remaining === 1 ? '' : 's'} to go this week. ✨`;
+      }
+
+      return `
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="font-display text-xl font-bold text-slate-800">Reading Goals</h2>
+            <p class="text-xs font-bold text-slate-400">Weekly challenge for ${escapeHtml(state.profile.name)}</p>
+          </div>
+          <button onclick="openSettings('goal')" class="px-3.5 py-2 rounded-2xl bg-frost-200 hover:bg-frost-300 text-slate-700 font-display text-xs font-bold active:scale-95 transition-all">
+            Edit Goal
+          </button>
+        </div>
+
+        <!-- Weekly Progress Card -->
+        <section class="bg-white rounded-3xl p-5 shadow-card border border-frost-100 mb-4">
+          <div class="flex items-end justify-between mb-3">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">This Week</span>
+              <div class="font-display text-3xl font-bold text-slate-800 mt-0.5">
+                ${readThisWeek} <span class="text-lg text-slate-400">/ ${target} books</span>
+              </div>
+            </div>
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-flare-soft to-sunshine-soft border border-sunshine/40 flex flex-col items-center justify-center">
+              <span class="font-display text-lg font-bold text-flare leading-none">${pct}%</span>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-4 bg-frost-100 rounded-full overflow-hidden p-0.5 border border-frost-200">
+            <div
+              class="h-full rounded-full bg-gradient-to-r from-tealbuddy via-sunshine to-flare transition-all duration-500"
+              style="width: ${pct}%"
+            ></div>
+          </div>
+
+          <p class="mt-3 text-xs font-bold text-slate-600 bg-frost-50 rounded-2xl p-3 border border-frost-100">
+            ${encourageMsg}
+          </p>
+        </section>
+
+        <!-- Streak Card -->
+        <section class="rounded-3xl bg-gradient-to-br from-flare to-orange-500 text-white p-5 shadow-md flex items-center justify-between">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-white/80">Reading Streak</span>
+            <div class="font-display text-3xl font-bold mt-0.5">${state.streakDays} Days! 🔥</div>
+            <p class="text-xs font-bold text-white/85 mt-1">Keep logging books to grow your streak.</p>
+          </div>
+          <div class="text-5xl opacity-90">🏆</div>
+        </section>
+      `;
+    }
+
+    function renderMain() {
+      const mainEl = document.getElementById('main-content');
+      if (!mainEl) return;
+      if (ui.activeTab === 'home') mainEl.innerHTML = renderHomeView();
+      else if (ui.activeTab === 'books') mainEl.innerHTML = renderBooksView();
+      else if (ui.activeTab === 'reviews') mainEl.innerHTML = renderReviewsView();
+      else if (ui.activeTab === 'goals') mainEl.innerHTML = renderGoalsView();
+    }
+
+    /* =========================================================================
+       6. MODAL HELPERS
+       ========================================================================= */
+    function closeModal() {
+      const root = document.getElementById('modal-root');
+      if (root) {
+        root.classList.add('hidden');
+        root.innerHTML = '';
+      }
+    }
+
+    function showConfirmModal(title, message, confirmLabel, onConfirm) {
+      const root = document.getElementById('modal-root');
+      const overlay = document.createElement('div');
+      overlay.className = 'fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-5';
+      overlay.innerHTML = `
+        <div class="bg-white rounded-3xl p-5 w-full max-w-[340px] shadow-2xl animate-slide-up">
+          <h3 class="font-display text-lg font-bold text-slate-800">${escapeHtml(title)}</h3>
+          <p class="text-xs font-bold text-slate-500 mt-1.5 leading-relaxed">${escapeHtml(message)}</p>
+          <div class="flex gap-2 mt-5">
+            <button id="cfm-cancel" class="flex-1 py-2.5 rounded-2xl bg-frost-100 text-slate-600 font-display text-xs font-bold">Cancel</button>
+            <button id="cfm-ok" class="flex-1 py-2.5 rounded-2xl bg-rose-500 text-white font-display text-xs font-bold shadow-sm">${escapeHtml(confirmLabel)}</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(overlay);
+      overlay.querySelector('#cfm-cancel').onclick = () => overlay.remove();
+      overlay.querySelector('#cfm-ok').onclick = () => {
+        overlay.remove();
+        onConfirm();
+      };
+    }
+
+    /* =========================================================================
+       7. INTERACTIVE REVIEW MODAL / SLIDE-UP DRAWER
+       ========================================================================= */
+    let currentReviewDraft = null;
+
+    function openReviewModal(bookId) {
+      const book = state.books.find(b => b.id === bookId);
+      if (!book) return;
+
+      currentReviewDraft = {
+        id: book.id,
+        storyRating: Math.round(Number(book.storyRating || book.overallRating || 5)),
+        illustrationsRating: Math.round(Number(book.illustrationsRating || book.overallRating || 5)),
+        emojiTags: Array.isArray(book.emojiTags) ? [...book.emojiTags] : [],
+        review: book.review || '',
+        link: book.link || ''
+      };
+
+      const theme = getCoverTheme(book.coverTheme);
+      const root = document.getElementById('modal-root');
+      root.classList.remove('hidden');
+      root.innerHTML = `
+        <div class="absolute inset-0 bg-slate-900/45 backdrop-blur-sm flex items-end" onclick="closeModal()">
+          <div class="bg-white w-full max-h-[90%] rounded-t-[32px] p-5 overflow-y-auto no-scrollbar animate-slide-up shadow-2xl" onclick="event.stopPropagation()">
+            <!-- Grabber handle -->
+            <div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mb-4"></div>
+
+            <!-- Book Header -->
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-16 h-20 rounded-2xl bg-gradient-to-br ${theme.gradient} flex items-center justify-center text-3xl shrink-0 shadow-sm">
+                ${book.coverEmoji || '📘'}
+              </div>
+              <div class="min-w-0 flex-1">
+                <span class="text-[10px] font-extrabold bg-frost-100 text-slate-600 px-2 py-0.5 rounded-full">${escapeHtml(book.ageGroup)}</span>
+                <h2 class="font-display text-lg font-bold text-slate-800 leading-tight mt-1">${escapeHtml(book.title)}</h2>
+                <p class="text-xs font-bold text-slate-400">by ${escapeHtml(book.author)}</p>
+              </div>
+              <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-frost-100 text-slate-500 font-bold flex items-center justify-center">×</button>
+            </div>
+
+            <!-- 1-7 Story Rating -->
+            <div class="bg-frost-50 rounded-2xl p-3.5 mb-3 border border-frost-100">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-extrabold text-slate-700">Story Rating</span>
+                <span id="story-val" class="text-xs font-extrabold text-flare">${currentReviewDraft.storyRating}/7</span>
+              </div>
+              <div class="flex justify-between" id="story-stars-row"></div>
+            </div>
+
+            <!-- 1-7 Illustrations Rating -->
+            <div class="bg-frost-50 rounded-2xl p-3.5 mb-3 border border-frost-100">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-extrabold text-slate-700">Illustrations Rating</span>
+                <span id="illus-val" class="text-xs font-extrabold text-flare">${currentReviewDraft.illustrationsRating}/7</span>
+              </div>
+              <div class="flex justify-between" id="illus-stars-row"></div>
+            </div>
+
+            <!-- Emoji Reaction Tags -->
+            <div class="mb-3">
+              <label class="block text-xs font-extrabold text-slate-700 mb-2">How did it make you feel?</label>
+              <div class="flex flex-wrap gap-1.5" id="review-emoji-tags"></div>
+            </div>
+
+            <!-- Written Review -->
+            <div class="mb-3">
+              <label class="block text-xs font-extrabold text-slate-700 mb-1.5">My Review</label>
+              <textarea
+                id="review-textarea"
+                rows="3"
+                placeholder="What was your favourite part of the story?"
+                class="w-full rounded-2xl border border-frost-200 bg-frost-50/50 p-3 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-tealbuddy/50"
+              >${escapeHtml(currentReviewDraft.review)}</textarea>
+            </div>
+
+            <!-- Optional Book Link -->
+            <div class="mb-4">
+              <label class="block text-xs font-extrabold text-slate-700 mb-1.5">Book Link (Optional)</label>
+              <input
+                id="review-link-input"
+                type="url"
+                placeholder="https://..."
+                value="${escapeHtml(currentReviewDraft.link)}"
+                class="w-full rounded-2xl border border-frost-200 bg-frost-50/50 px-3 py-2.5 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-tealbuddy/50"
+              />
+            </div>
+
+            <!-- Save & Share Buttons -->
+            <div class="flex gap-2">
+              <button onclick="saveReview()" class="flex-1 py-3 rounded-2xl bg-tealbuddy hover:bg-tealbuddy-dark text-white font-display text-sm font-bold shadow-md active:scale-95 transition-all">
+                Save Review
+              </button>
+              <button onclick="openShareSheet('${book.id}')" class="px-4 py-3 rounded-2xl bg-flare-soft text-flare font-display text-sm font-bold active:scale-95 transition-all">
+                Share
+              </button>
+            </div>
+
+            <!-- Delete Book Option -->
+            <div class="mt-4 pt-3 border-t border-frost-100 text-center">
+              <button onclick="confirmDeleteBook('${book.id}')" class="text-xs font-extrabold text-rose-500 hover:underline">
+                Delete Book
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      renderReviewStarPickers();
+      renderReviewEmojiTags();
+    }
+
+    function renderReviewStarPickers() {
+      const renderRow = (elId, val, type) => {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        el.innerHTML = [1, 2, 3, 4, 5, 6, 7].map(n => `
+          <button
+            type="button"
+            onclick="setDraftRating('${type}', ${n})"
+            class="star-btn w-9 h-9 rounded-xl flex items-center justify-center text-xl ${n <= val ? 'text-sunshine-dark bg-sunshine-soft' : 'text-slate-300 bg-white'}"
+          >★</button>
+        `).join('');
+      };
+      renderRow('story-stars-row', currentReviewDraft.storyRating, 'story');
+      renderRow('illus-stars-row', currentReviewDraft.illustrationsRating, 'illus');
+    }
+
+    function setDraftRating(type, val) {
+      if (type === 'story') {
+        currentReviewDraft.storyRating = val;
+        document.getElementById('story-val').textContent = `${val}/7`;
+      } else {
+        currentReviewDraft.illustrationsRating = val;
+        document.getElementById('illus-val').textContent = `${val}/7`;
+      }
+      renderReviewStarPickers();
+    }
+
+    function renderReviewEmojiTags() {
+      const container = document.getElementById('review-emoji-tags');
+      if (!container) return;
+      container.innerHTML = EMOJI_TAGS.map(tag => {
+        const active = currentReviewDraft.emojiTags.includes(tag);
+        return `
+          <button
+            type="button"
+            onclick="toggleDraftEmojiTag('${tag}')"
+            class="px-3 py-1.5 rounded-full text-[11px] font-extrabold border transition-all ${
+              active
+                ? 'bg-flare text-white border-flare shadow-sm'
+                : 'bg-white text-slate-600 border-frost-200'
+            }"
+          >${tag}</button>
+        `;
+      }).join('');
+    }
+
+    function toggleDraftEmojiTag(tag) {
+      const idx = currentReviewDraft.emojiTags.indexOf(tag);
+      if (idx >= 0) currentReviewDraft.emojiTags.splice(idx, 1);
+      else currentReviewDraft.emojiTags.push(tag);
+      renderReviewEmojiTags();
+    }
+
+    function saveReview() {
+      if (!currentReviewDraft) return;
+      const book = state.books.find(b => b.id === currentReviewDraft.id);
+      if (!book) return;
+
+      const avg = (currentReviewDraft.storyRating + currentReviewDraft.illustrationsRating) / 2;
+      book.storyRating = currentReviewDraft.storyRating;
+      book.illustrationsRating = currentReviewDraft.illustrationsRating;
+      book.overallRating = Math.round(avg * 10) / 10;
+      book.emojiTags = [...currentReviewDraft.emojiTags];
+      book.review = (document.getElementById('review-textarea').value || '').trim();
+      book.link = (document.getElementById('review-link-input').value || '').trim();
+
+      saveState();
+      closeModal();
+      renderMain();
+      showToast('Review saved! ✨');
+    }
+
+    function confirmDeleteBook(bookId) {
+      const book = state.books.find(b => b.id === bookId);
+      if (!book) return;
+      showConfirmModal(
+        'Delete this book?',
+        `Remove "${book.title}" from your reading library?`,
+        'Delete',
+        () => {
+          state.books = state.books.filter(b => b.id !== bookId);
+          saveState();
+          closeModal();
+          renderMain();
+          showToast('Book deleted');
         }
+      );
+    }
 
-        function deleteHabit(id) {
-            state.habits = state.habits.filter(h => h.id !== id);
-            saveState();
-            renderManageHabits();
-            openToast('Habit removed');
+    /* =========================================================================
+       8. SHARE TO TEXT / WHATSAPP SHEET
+       ========================================================================= */
+    let shareState = { bookId: null, mode: 'kid', includeLink: true };
+
+    function openShareSheet(bookId) {
+      const book = state.books.find(b => b.id === bookId);
+      if (!book) return;
+
+      shareState = {
+        bookId,
+        mode: state.activeTemplateMode || 'kid',
+        includeLink: Boolean(book.link && book.link.trim())
+      };
+
+      const msg = formatShareMessage(book, shareState.mode, shareState.includeLink);
+      const root = document.getElementById('modal-root');
+      root.classList.remove('hidden');
+      root.innerHTML = `
+        <div class="absolute inset-0 bg-slate-900/45 backdrop-blur-sm flex items-end" onclick="closeModal()">
+          <div class="bg-white w-full max-h-[88%] rounded-t-[32px] p-5 overflow-y-auto no-scrollbar animate-slide-up shadow-2xl" onclick="event.stopPropagation()">
+            <div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mb-4"></div>
+
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="font-display text-lg font-bold text-slate-800">Share Review 📤</h2>
+              <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-frost-100 text-slate-500 font-bold flex items-center justify-center">×</button>
+            </div>
+
+            <!-- Template Tone Switcher Pills -->
+            <div class="flex gap-1.5 bg-frost-100 p-1 rounded-2xl mb-3">
+              ${[
+                { id: 'kid', label: 'Kid-Friendly' },
+                { id: 'parent', label: 'Parent Tone' },
+                { id: 'custom', label: 'Custom' }
+              ].map(t => `
+                <button
+                  onclick="switchShareTone('${t.id}')"
+                  data-tone="${t.id}"
+                  class="share-tone-btn flex-1 py-1.5 rounded-xl text-[11px] font-extrabold transition-all ${
+                    shareState.mode === t.id ? 'bg-white text-flare shadow-sm' : 'text-slate-500'
+                  }"
+                >${t.label}</button>
+              `).join('')}
+            </div>
+
+            <!-- Editable Message Preview -->
+            <label class="block text-xs font-extrabold text-slate-700 mb-1.5">Message Preview (editable)</label>
+            <textarea
+              id="share-msg-preview"
+              rows="4"
+              class="w-full rounded-2xl border border-frost-200 bg-frost-50 p-3 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-flare/40 mb-3"
+            >${escapeHtml(msg)}</textarea>
+
+            <!-- Include Book Link Toggle -->
+            <label class="flex items-center justify-between bg-frost-50 rounded-2xl px-3.5 py-2.5 border border-frost-100 mb-4 cursor-pointer">
+              <span class="text-xs font-extrabold text-slate-700">Include book link</span>
+              <input
+                type="checkbox"
+                id="share-link-toggle"
+                ${shareState.includeLink ? 'checked' : ''}
+                ${book.link ? '' : 'disabled'}
+                onchange="toggleShareLink(this.checked)"
+                class="w-4 h-4 accent-flare"
+              />
+            </label>
+
+            <!-- Share Action Buttons -->
+            <div class="space-y-2">
+              <button onclick="shareViaWhatsApp()" class="w-full py-3 rounded-2xl bg-[#25D366] text-white font-display text-sm font-bold shadow-sm active:scale-95 transition-transform">
+                WhatsApp
+              </button>
+              <button onclick="shareViaSMS()" class="w-full py-3 rounded-2xl bg-sky-500 text-white font-display text-sm font-bold shadow-sm active:scale-95 transition-transform">
+                Text / SMS
+              </button>
+              <button onclick="copyShareMessage()" class="w-full py-3 rounded-2xl bg-slate-800 text-white font-display text-sm font-bold shadow-sm active:scale-95 transition-transform">
+                Copy to Clipboard
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function switchShareTone(mode) {
+      shareState.mode = mode;
+      const book = state.books.find(b => b.id === shareState.bookId);
+      if (!book) return;
+      document.querySelectorAll('.share-tone-btn').forEach(btn => {
+        if (btn.dataset.tone === mode) {
+          btn.className = 'share-tone-btn flex-1 py-1.5 rounded-xl text-[11px] font-extrabold transition-all bg-white text-flare shadow-sm';
+        } else {
+          btn.className = 'share-tone-btn flex-1 py-1.5 rounded-xl text-[11px] font-extrabold transition-all text-slate-500';
         }
+      });
+      document.getElementById('share-msg-preview').value = formatShareMessage(book, mode, shareState.includeLink);
+    }
 
-        /* =========================================================
-           POMODORO TIMER
-        ========================================================= */
-        const POMO_DURATIONS = { focus: 25 * 60, short: 5 * 60, long: 15 * 60 };
-        let pomoMode = 'focus';
-        let pomoTimeLeft = POMO_DURATIONS.focus;
-        let pomoInterval = null;
-        const RING_CIRCUMFERENCE = 339.29;
+    function toggleShareLink(checked) {
+      shareState.includeLink = checked;
+      const book = state.books.find(b => b.id === shareState.bookId);
+      if (!book) return;
+      document.getElementById('share-msg-preview').value = formatShareMessage(book, shareState.mode, checked);
+    }
 
-        function updatePomoUI() {
-            const m = String(Math.floor(pomoTimeLeft / 60)).padStart(2, '0');
-            const s = String(pomoTimeLeft % 60).padStart(2, '0');
-            document.getElementById('pomo-display').textContent = `${m}:${s}`;
-            const total = POMO_DURATIONS[pomoMode];
-            const offset = RING_CIRCUMFERENCE * (1 - pomoTimeLeft / total);
-            document.getElementById('pomo-ring').style.strokeDashoffset = offset;
-            document.getElementById('pomo-sessions-count').textContent = state.pomoSessions || 0;
+    function shareViaWhatsApp() {
+      const text = document.getElementById('share-msg-preview').value || '';
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    }
+
+    function shareViaSMS() {
+      const text = document.getElementById('share-msg-preview').value || '';
+      window.location.href = `sms:?body=${encodeURIComponent(text)}`;
+    }
+
+    function copyShareMessage() {
+      const textarea = document.getElementById('share-msg-preview');
+      if (!textarea) return;
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('Copied to clipboard! 📋');
+      } catch (e) {
+        showToast('Please select and copy the text.');
+      }
+    }
+
+    /* =========================================================================
+       9. LOG NEW BOOK MODAL
+       ========================================================================= */
+    let newBookDraft = {
+      rating: 6,
+      theme: 'midnight',
+      emoji: '📘',
+      categories: ['Picture Books']
+    };
+
+    function openLogModal() {
+      newBookDraft = { rating: 6, theme: 'ocean', emoji: '📘', categories: ['Picture Books'] };
+      const emojis = ['📘', '🦉', '🐉', '🚀', '🦄', '🏴‍☠️', '🤖', '🌟'];
+
+      const root = document.getElementById('modal-root');
+      root.classList.remove('hidden');
+      root.innerHTML = `
+        <div class="absolute inset-0 bg-slate-900/45 backdrop-blur-sm flex items-end" onclick="closeModal()">
+          <div class="bg-white w-full max-h-[90%] rounded-t-[32px] p-5 overflow-y-auto no-scrollbar animate-slide-up shadow-2xl" onclick="event.stopPropagation()">
+            <div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mb-4"></div>
+
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="font-display text-lg font-bold text-slate-800">+ Log New Book</h2>
+              <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-frost-100 text-slate-500 font-bold flex items-center justify-center">×</button>
+            </div>
+
+            <form onsubmit="submitNewBook(event)" class="space-y-3">
+              <div>
+                <label class="block text-xs font-extrabold text-slate-700 mb-1">Book Title *</label>
+                <input id="nb-title" required type="text" placeholder="e.g. The Magic Cloud" class="w-full rounded-2xl border border-frost-200 bg-frost-50 px-3 py-2.5 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-flare/40" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-extrabold text-slate-700 mb-1">Author *</label>
+                <input id="nb-author" required type="text" placeholder="e.g. Maya Patel" class="w-full rounded-2xl border border-frost-200 bg-frost-50 px-3 py-2.5 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-flare/40" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-xs font-extrabold text-slate-700 mb-1">Age Group</label>
+                  <select id="nb-age" class="w-full rounded-2xl border border-frost-200 bg-frost-50 px-3 py-2.5 text-xs font-bold text-slate-700 focus:outline-none">
+                    ${AGE_GROUPS.map(a => `<option value="${a}" ${a === 'Ages 4-7' ? 'selected' : ''}>${a}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-extrabold text-slate-700 mb-1">Cover Icon</label>
+                  <select id="nb-emoji" class="w-full rounded-2xl border border-frost-200 bg-frost-50 px-3 py-2.5 text-xs font-bold text-slate-700 focus:outline-none">
+                    ${emojis.map(e => `<option value="${e}">${e} Cover</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+
+              <!-- Categories -->
+              <div>
+                <label class="block text-xs font-extrabold text-slate-700 mb-1.5">Categories / Genre Tags</label>
+                <div class="flex flex-wrap gap-1.5" id="nb-cats">
+                  ${ALL_GENRE_TAGS.map(c => `
+                    <button type="button" onclick="toggleNbCat('${c}')" data-cat="${c}" class="nb-cat-btn px-3 py-1.5 rounded-full text-[11px] font-extrabold border transition-all ${
+                      c === 'Picture Books' ? 'bg-flare text-white border-flare' : 'bg-white text-slate-600 border-frost-200'
+                    }">${c}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Cover Theme Picker -->
+              <div>
+                <label class="block text-xs font-extrabold text-slate-700 mb-1.5">Cover Theme</label>
+                <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+                  ${COVER_THEMES.map(t => `
+                    <button
+                      type="button"
+                      onclick="selectNbTheme('${t.id}')"
+                      data-theme="${t.id}"
+                      class="nb-theme-btn w-9 h-9 rounded-xl bg-gradient-to-br ${t.gradient} shrink-0 border-2 ${t.id === newBookDraft.theme ? 'border-slate-900 scale-105' : 'border-transparent'}"
+                    ></button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- 1-7 Overall Rating -->
+              <div class="bg-frost-50 rounded-2xl p-3 border border-frost-100">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-xs font-extrabold text-slate-700">Overall Rating</span>
+                  <span id="nb-rating-val" class="text-xs font-extrabold text-flare">${newBookDraft.rating}/7</span>
+                </div>
+                <div class="flex justify-between" id="nb-stars-row"></div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-extrabold text-slate-700 mb-1">Book URL (Optional)</label>
+                <input id="nb-link" type="url" placeholder="https://..." class="w-full rounded-2xl border border-frost-200 bg-frost-50 px-3 py-2.5 text-xs font-bold text-slate-700 focus:outline-none" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-extrabold text-slate-700 mb-1">Short Review (Optional)</label>
+                <textarea id="nb-review" rows="2" placeholder="What did you think of it?" class="w-full rounded-2xl border border-frost-200 bg-frost-50 p-3 text-xs font-bold text-slate-700 focus:outline-none"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-flare to-flare-light text-white font-display text-sm font-bold shadow-md active:scale-95 transition-transform">
+                Save Book to Library
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+      renderNbStars();
+    }
+
+    function renderNbStars() {
+      const el = document.getElementById('nb-stars-row');
+      if (!el) return;
+      el.innerHTML = [1, 2, 3, 4, 5, 6, 7].map(n => `
+        <button type="button" onclick="setNbRating(${n})" class="star-btn w-9 h-9 rounded-xl flex items-center justify-center text-xl ${n <= newBookDraft.rating ? 'text-sunshine-dark bg-sunshine-soft' : 'text-slate-300 bg-white'}">★</button>
+      `).join('');
+    }
+
+    function setNbRating(n) {
+      newBookDraft.rating = n;
+      document.getElementById('nb-rating-val').textContent = `${n}/7`;
+      renderNbStars();
+    }
+
+    function toggleNbCat(cat) {
+      const idx = newBookDraft.categories.indexOf(cat);
+      if (idx >= 0) newBookDraft.categories.splice(idx, 1);
+      else newBookDraft.categories.push(cat);
+      document.querySelectorAll('.nb-cat-btn').forEach(btn => {
+        const active = newBookDraft.categories.includes(btn.dataset.cat);
+        btn.className = `nb-cat-btn px-3 py-1.5 rounded-full text-[11px] font-extrabold border transition-all ${active ? 'bg-flare text-white border-flare' : 'bg-white text-slate-600 border-frost-200'}`;
+      });
+    }
+
+    function selectNbTheme(themeId) {
+      newBookDraft.theme = themeId;
+      document.querySelectorAll('.nb-theme-btn').forEach(btn => {
+        btn.classList.toggle('border-slate-900', btn.dataset.theme === themeId);
+        btn.classList.toggle('scale-105', btn.dataset.theme === themeId);
+        btn.classList.toggle('border-transparent', btn.dataset.theme !== themeId);
+      });
+    }
+
+    function submitNewBook(e) {
+      e.preventDefault();
+      const title = document.getElementById('nb-title').value.trim();
+      const author = document.getElementById('nb-author').value.trim();
+      if (!title || !author) return;
+
+      const newBook = {
+        id: 'book-' + Date.now(),
+        title,
+        author,
+        ageGroup: document.getElementById('nb-age').value,
+        categories: [...newBookDraft.categories],
+        coverTheme: newBookDraft.theme,
+        coverEmoji: document.getElementById('nb-emoji').value,
+        storyRating: newBookDraft.rating,
+        illustrationsRating: newBookDraft.rating,
+        overallRating: newBookDraft.rating,
+        emojiTags: [],
+        review: (document.getElementById('nb-review').value || '').trim(),
+        link: (document.getElementById('nb-link').value || '').trim(),
+        dateLogged: new Date().toISOString()
+      };
+
+      state.books.unshift(newBook);
+      saveState();
+      closeModal();
+      renderMain();
+      showToast(`Added "${title}"! 🎉`);
+    }
+
+    /* =========================================================================
+       10. SETTINGS DRAWER (PROFILE, GOAL, TEMPLATES, CSV BACKUP/RESTORE)
+       ========================================================================= */
+    function openSettings(focusSection = null) {
+      const root = document.getElementById('modal-root');
+      root.classList.remove('hidden');
+      const placeholderTags = ['{name}', '{age}', '{title}', '{author}', '{stars}', '{review}', '{link}'];
+
+      root.innerHTML = `
+        <div class="absolute inset-0 bg-slate-900/45 backdrop-blur-sm flex items-end" onclick="closeModal()">
+          <div id="settings-drawer" class="bg-white w-full max-h-[92%] rounded-t-[32px] p-5 overflow-y-auto no-scrollbar animate-slide-up shadow-2xl space-y-5" onclick="event.stopPropagation()">
+            <div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto -mb-2"></div>
+
+            <div class="flex items-center justify-between">
+              <h2 class="font-display text-xl font-bold text-slate-800">Settings ⚙️</h2>
+              <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-frost-100 text-slate-500 font-bold flex items-center justify-center">×</button>
+            </div>
+
+            <!-- Child Profile Editor -->
+            <section id="sec-profile" class="bg-frost-50 rounded-3xl p-4 border border-frost-100">
+              <h3 class="font-display text-sm font-bold text-slate-800 mb-3">Child Profile</h3>
+              <div class="grid grid-cols-3 gap-2 mb-3">
+                <div class="col-span-2">
+                  <label class="block text-[10px] font-extrabold text-slate-500 uppercase mb-1">Name</label>
+                  <input id="set-name" type="text" value="${escapeHtml(state.profile.name)}" oninput="updateProfileField('name', this.value)" class="w-full rounded-xl border border-frost-200 bg-white px-3 py-2 text-xs font-bold text-slate-700" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-extrabold text-slate-500 uppercase mb-1">Age</label>
+                  <input id="set-age" type="number" min="1" max="16" value="${state.profile.age}" oninput="updateProfileField('age', this.value)" class="w-full rounded-xl border border-frost-200 bg-white px-3 py-2 text-xs font-bold text-slate-700" />
+                </div>
+              </div>
+              <label class="block text-[10px] font-extrabold text-slate-500 uppercase mb-1.5">Choose Avatar</label>
+              <div class="grid grid-cols-4 gap-2" id="set-avatar-grid">
+                ${AVATARS.map(a => `
+                  <button type="button" onclick="selectAvatar('${a.id}')" data-avatar="${a.id}" class="set-avatar-btn py-2 rounded-2xl bg-gradient-to-br ${a.bg} border-2 flex flex-col items-center ${state.profile.avatarId === a.id ? 'border-flare shadow-sm scale-105' : 'border-transparent'}">
+                    <span class="text-xl">${a.emoji}</span>
+                    <span class="text-[9px] font-extrabold text-slate-600 mt-0.5">${a.label}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </section>
+
+            <!-- Weekly Reading Goal Editor -->
+            <section id="sec-goal" class="bg-frost-50 rounded-3xl p-4 border border-frost-100">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="font-display text-sm font-bold text-slate-800">Weekly Reading Goal</h3>
+                  <p class="text-[11px] font-bold text-slate-400">Books per week (1–30)</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="stepGoal(-1)" class="w-8 h-8 rounded-xl bg-white border border-frost-200 font-bold text-slate-700 shadow-sm active:scale-95">−</button>
+                  <input id="set-goal" type="number" min="1" max="30" value="${state.weeklyGoal}" oninput="setGoalValue(this.value)" class="w-12 text-center rounded-xl border border-frost-200 bg-white py-1.5 text-sm font-extrabold text-flare" />
+                  <button type="button" onclick="stepGoal(1)" class="w-8 h-8 rounded-xl bg-white border border-frost-200 font-bold text-slate-700 shadow-sm active:scale-95">+</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Multi-Tone Share Message Templates -->
+            <section id="sec-templates" class="bg-frost-50 rounded-3xl p-4 border border-frost-100">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-display text-sm font-bold text-slate-800">Share Message Templates</h3>
+                <button type="button" onclick="resetTemplates()" class="text-[10px] font-extrabold text-flare hover:underline">Reset Default</button>
+              </div>
+
+              <!-- Active Mode Selector -->
+              <div class="flex gap-1.5 bg-white p-1 rounded-2xl border border-frost-200 mb-3">
+                ${[
+                  { id: 'kid', label: 'Kid-Friendly' },
+                  { id: 'parent', label: 'Parent Tone' },
+                  { id: 'custom', label: 'Custom' }
+                ].map(m => `
+                  <button type="button" onclick="selectTemplateMode('${m.id}')" data-tmode="${m.id}" class="set-tmode-btn flex-1 py-1.5 rounded-xl text-[11px] font-extrabold transition-all ${state.activeTemplateMode === m.id ? 'bg-flare text-white shadow-sm' : 'text-slate-500'}">${m.label}</button>
+                `).join('')}
+              </div>
+
+              <!-- Placeholder Tags -->
+              <p class="text-[10px] font-bold text-slate-400 mb-1.5">Tap a tag to insert into active box:</p>
+              <div class="flex flex-wrap gap-1 mb-3">
+                ${placeholderTags.map(tag => `
+                  <button type="button" onclick="insertTagAtCursor('${tag}')" class="px-2 py-0.5 rounded-lg bg-white border border-frost-200 text-[10px] font-extrabold text-tealbuddy-dark hover:bg-tealbuddy-soft">${tag}</button>
+                `).join('')}
+              </div>
+
+              <div class="space-y-2.5">
+                <div>
+                  <label class="block text-[10px] font-extrabold text-slate-500 uppercase mb-1">Kid-Friendly Tone</label>
+                  <textarea id="tpl-kid" rows="2" onfocus="ui.lastFocusedTemplateTextarea = 'tpl-kid'" oninput="updateTemplate('kid', this.value)" class="w-full rounded-xl border border-frost-200 bg-white p-2 text-[11px] font-bold text-slate-700">${escapeHtml(state.templates.kid)}</textarea>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-extrabold text-slate-500 uppercase mb-1">Parent Recommendation Tone</label>
+                  <textarea id="tpl-parent" rows="2" onfocus="ui.lastFocusedTemplateTextarea = 'tpl-parent'" oninput="updateTemplate('parent', this.value)" class="w-full rounded-xl border border-frost-200 bg-white p-2 text-[11px] font-bold text-slate-700">${escapeHtml(state.templates.parent)}</textarea>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-extrabold text-slate-500 uppercase mb-1">Custom Template</label>
+                  <textarea id="tpl-custom" rows="2" onfocus="ui.lastFocusedTemplateTextarea = 'tpl-custom'" oninput="updateTemplate('custom', this.value)" class="w-full rounded-xl border border-frost-200 bg-white p-2 text-[11px] font-bold text-slate-700">${escapeHtml(state.templates.custom)}</textarea>
+                </div>
+              </div>
+            </section>
+
+            <!-- Data Backup & Restore (CSV) -->
+            <section class="bg-frost-50 rounded-3xl p-4 border border-frost-100 space-y-2.5">
+              <h3 class="font-display text-sm font-bold text-slate-800">Data Backup & Restore</h3>
+              <button type="button" onclick="exportToCSV()" class="w-full py-2.5 rounded-2xl bg-tealbuddy text-white font-display text-xs font-bold shadow-sm active:scale-95 transition-transform">
+                Export Library to CSV
+              </button>
+
+              <label class="block w-full py-2.5 rounded-2xl bg-white border border-frost-200 text-slate-700 font-display text-xs font-bold text-center cursor-pointer hover:bg-frost-100 transition-colors">
+                Import CSV (Merge Without Duplicates)
+                <input type="file" accept=".csv,text/csv" class="hidden" onchange="importFromCSV(event)" />
+              </label>
+
+              <button type="button" onclick="confirmResetDemo()" class="w-full py-2 rounded-2xl bg-rose-50 text-rose-600 font-display text-xs font-bold hover:bg-rose-100 transition-colors">
+                Reset to Demo Data
+              </button>
+            </section>
+          </div>
+        </div>
+      `;
+
+      if (focusSection === 'goal') {
+        setTimeout(() => {
+          const el = document.getElementById('sec-goal');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 100);
+      }
+    }
+
+    function updateProfileField(field, val) {
+      if (field === 'age') state.profile.age = Math.max(1, Math.min(16, Number(val) || 7));
+      else state.profile.name = val;
+      saveState();
+      updateHeader();
+      renderMain();
+    }
+
+    function selectAvatar(avatarId) {
+      state.profile.avatarId = avatarId;
+      saveState();
+      updateHeader();
+      document.querySelectorAll('.set-avatar-btn').forEach(btn => {
+        const active = btn.dataset.avatar === avatarId;
+        btn.classList.toggle('border-flare', active);
+        btn.classList.toggle('shadow-sm', active);
+        btn.classList.toggle('scale-105', active);
+        btn.classList.toggle('border-transparent', !active);
+      });
+    }
+
+    function stepGoal(delta) {
+      setGoalValue((Number(state.weeklyGoal) || 7) + delta);
+    }
+
+    function setGoalValue(val) {
+      const clamped = Math.max(1, Math.min(30, Math.round(Number(val) || 7)));
+      state.weeklyGoal = clamped;
+      const input = document.getElementById('set-goal');
+      if (input) input.value = clamped;
+      saveState();
+      if (ui.activeTab === 'goals') renderMain();
+    }
+
+    function selectTemplateMode(mode) {
+      state.activeTemplateMode = mode;
+      saveState();
+      document.querySelectorAll('.set-tmode-btn').forEach(btn => {
+        if (btn.dataset.tmode === mode) {
+          btn.className = 'set-tmode-btn flex-1 py-1.5 rounded-xl text-[11px] font-extrabold transition-all bg-flare text-white shadow-sm';
+        } else {
+          btn.className = 'set-tmode-btn flex-1 py-1.5 rounded-xl text-[11px] font-extrabold transition-all text-slate-500';
         }
+      });
+    }
 
-        function setPomoMode(mode) {
-            clearInterval(pomoInterval);
-            pomoInterval = null;
-            pomoMode = mode;
-            pomoTimeLeft = POMO_DURATIONS[mode];
-            
-            ['focus', 'short', 'long'].forEach(id => {
-                const btn = document.getElementById(`pomo-btn-${id}`);
-                if (id === mode) {
-                    btn.className = 'px-4 py-1.5 rounded-lg text-xs font-semibold bg-indigo-500 text-white transition-all';
-                } else {
-                    btn.className = 'px-4 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition-all';
-                }
-            });
-            document.getElementById('pomo-toggle-btn').innerHTML = `<i data-lucide="play" class="w-5 h-5 fill-current"></i> <span>Start</span>`;
-            document.getElementById('pomo-status-label').textContent = 'Ready';
-            updatePomoUI();
-            lucide.createIcons();
+    function updateTemplate(mode, val) {
+      state.templates[mode] = val;
+      saveState();
+    }
+
+    function insertTagAtCursor(tag) {
+      const targetId = ui.lastFocusedTemplateTextarea || `tpl-${state.activeTemplateMode}`;
+      const el = document.getElementById(targetId);
+      if (!el) return;
+      const start = el.selectionStart || 0;
+      const end = el.selectionEnd || 0;
+      const text = el.value;
+      el.value = text.substring(0, start) + tag + text.substring(end);
+      el.focus();
+      el.selectionStart = el.selectionEnd = start + tag.length;
+      const mode = targetId.replace('tpl-', '');
+      updateTemplate(mode, el.value);
+    }
+
+    function resetTemplates() {
+      state.templates = { ...DEFAULT_TEMPLATES };
+      saveState();
+      document.getElementById('tpl-kid').value = state.templates.kid;
+      document.getElementById('tpl-parent').value = state.templates.parent;
+      document.getElementById('tpl-custom').value = state.templates.custom;
+      showToast('Templates reset to default!');
+    }
+
+    /* =========================================================================
+       11. SMART CSV EXPORT & DUPLICATE-FREE MERGE IMPORT
+       ========================================================================= */
+    function csvEscape(val) {
+      const str = String(val === null || val === undefined ? '' : val);
+      return `"${str.replace(/"/g, '""')}"`;
+    }
+
+    function exportToCSV() {
+      const headers = [
+        'Title', 'Author', 'AgeGroup', 'Categories',
+        'StoryRating', 'IllustrationsRating', 'OverallRating',
+        'EmojiTags', 'Review', 'Link', 'DateLogged'
+      ];
+      const rows = state.books.map(b => [
+        b.title,
+        b.author,
+        b.ageGroup,
+        (b.categories || []).join(';'),
+        b.storyRating || '',
+        b.illustrationsRating || '',
+        b.overallRating || '',
+        (b.emojiTags || []).join(';'),
+        b.review || '',
+        b.link || '',
+        b.dateLogged || ''
+      ].map(csvEscape).join(','));
+
+      const csvContent = [headers.join(','), ...rows].join('\r\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'i-love-reading-books.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Exported CSV backup! 📥');
+    }
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let field = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            field += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            field += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ',') {
+            row.push(field);
+            field = '';
+          } else if (ch === '\n' || ch === '\r') {
+            if (ch === '\r' && next === '\n') i++;
+            row.push(field);
+            if (row.some(c => c.trim() !== '')) rows.push(row);
+            row = [];
+            field = '';
+          } else {
+            field += ch;
+          }
         }
+      }
+      if (field !== '' || row.length > 0) {
+        row.push(field);
+        if (row.some(c => c.trim() !== '')) rows.push(row);
+      }
+      return rows;
+    }
 
-        function togglePomodoro() {
-            const btn = document.getElementById('pomo-toggle-btn');
-            if (pomoInterval) {
-                clearInterval(pomoInterval);
-                pomoInterval = null;
-                btn.innerHTML = `<i data-lucide="play" class="w-5 h-5 fill-current"></i> <span>Resume</span>`;
-                document.getElementById('pomo-status-label').textContent = 'Paused';
+    function normalizeKey(title, author) {
+      return `${(title || '').trim().toLowerCase()}||${(author || '').trim().toLowerCase()}`;
+    }
+
+    function importFromCSV(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const rows = parseCSV(String(e.target.result || ''));
+          if (rows.length < 2) {
+            showToast('CSV file looks empty.');
+            return;
+          }
+          const headers = rows[0].map(h => h.trim().toLowerCase());
+          const idx = name => headers.indexOf(name);
+
+          let added = 0;
+          let updated = 0;
+          let skipped = 0;
+
+          const map = new Map();
+          state.books.forEach(b => map.set(normalizeKey(b.title, b.author), b));
+
+          for (let r = 1; r < rows.length; r++) {
+            const cols = rows[r];
+            const title = (cols[idx('title')] || '').trim();
+            const author = (cols[idx('author')] || '').trim();
+            if (!title || !author) continue;
+
+            const key = normalizeKey(title, author);
+            const review = (cols[idx('review')] || '').trim();
+
+            if (map.has(key)) {
+              const existing = map.get(key);
+              // Update ONLY if existing review is empty and imported row has a filled review
+              if ((!existing.review || !existing.review.trim()) && review) {
+                existing.review = review;
+                existing.storyRating = Number(cols[idx('storyrating')]) || existing.storyRating;
+                existing.illustrationsRating = Number(cols[idx('illustrationsrating')]) || existing.illustrationsRating;
+                existing.overallRating = Number(cols[idx('overallrating')]) || existing.overallRating;
+                updated++;
+              } else {
+                skipped++;
+              }
             } else {
-                btn.innerHTML = `<i data-lucide="pause" class="w-5 h-5 fill-current"></i> <span>Pause</span>`;
-                document.getElementById('pomo-status-label').textContent = pomoMode === 'focus' ? 'Focusing...' : 'Break';
-                pomoInterval = setInterval(() => {
-                    if (pomoTimeLeft > 0) {
-                        pomoTimeLeft--;
-                        updatePomoUI();
-                    } else {
-                        clearInterval(pomoInterval);
-                        pomoInterval = null;
-                        if (pomoMode === 'focus') {
-                            state.pomoSessions = (state.pomoSessions || 0) + 1;
-                            saveState();
-                        }
-                        openToast('Timer completed!');
-                        setPomoMode(pomoMode);
-                    }
-                }, 1000);
+              const overall = Number(cols[idx('overallrating')]) || 6;
+              const newBook = {
+                id: 'book-imp-' + Date.now() + '-' + r,
+                title,
+                author,
+                ageGroup: (cols[idx('agegroup')] || 'Ages 4-7').trim(),
+                categories: (cols[idx('categories')] || '').split(';').map(s => s.trim()).filter(Boolean),
+                coverTheme: COVER_THEMES[r % COVER_THEMES.length].id,
+                coverEmoji: '📘',
+                storyRating: Number(cols[idx('storyrating')]) || overall,
+                illustrationsRating: Number(cols[idx('illustrationsrating')]) || overall,
+                overallRating: overall,
+                emojiTags: (cols[idx('emojitags')] || '').split(';').map(s => s.trim()).filter(Boolean),
+                review,
+                link: (cols[idx('link')] || '').trim(),
+                dateLogged: cols[idx('datelogged')] || new Date().toISOString()
+              };
+              state.books.push(newBook);
+              map.set(key, newBook);
+              added++;
             }
-            lucide.createIcons();
+          }
+
+          saveState();
+          renderMain();
+          const summary = `Imported ${added} new${updated ? `, updated ${updated}` : ''}, skipped ${skipped} duplicate${skipped === 1 ? '' : 's'}`;
+          showToast(summary);
+        } catch (err) {
+          console.error(err);
+          showToast('Could not parse CSV file.');
+        } finally {
+          event.target.value = '';
         }
+      };
+      reader.readAsText(file);
+    }
 
-        function resetPomodoro() {
-            setPomoMode(pomoMode);
+    function confirmResetDemo() {
+      showConfirmModal(
+        'Reset to Demo Data?',
+        'This will replace your current books with the 8 starter sample books.',
+        'Reset',
+        () => {
+          state.books = JSON.parse(JSON.stringify(DEMO_BOOKS));
+          state.weeklyGoal = 7;
+          state.streakDays = 32;
+          saveState();
+          closeModal();
+          renderMain();
+          showToast('Library reset to demo books!');
         }
+      );
+    }
 
-        /* =========================================================
-           MILESTONES: STREAKS, WEIGHT & RACE TIMES + SVG CHARTS
-        ========================================================= */
-        function timeToSeconds(str) {
-            if (typeof str === 'number') return str;
-            const parts = String(str).trim().split(':').map(Number);
-            if (parts.some(isNaN)) return 0;
-            if (parts.length === 2) return parts[0] * 60 + parts[1];
-            if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
-            return Number(str) || 0;
-        }
+    /* =========================================================================
+       12. INITIALIZATION
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateHeader();
+      updateNavActive();
+      renderMain();
 
-        function renderMilestones() {
-            // 1. Streaks Grid
-            const streaksGrid = document.getElementById('milestones-streaks-grid');
-            streaksGrid.innerHTML = '';
-            state.habits.forEach(h => {
-                const s = calculateStreak(h);
-                const el = document.createElement('div');
-                el.className = 'bg-surface-800 border border-white/5 rounded-2xl p-3.5';
-                el.innerHTML = `
-                    <p class="text-xs font-medium text-zinc-400 truncate">${h.name}</p>
-                    <div class="flex items-center gap-1.5 mt-1">
-                        <i data-lucide="flame" class="w-4 h-4 ${s > 0 ? 'text-orange-400' : 'text-zinc-600'}"></i>
-                        <span class="text-xl font-bold text-white">${s}</span>
-                        <span class="text-[11px] text-zinc-500">days</span>
-                    </div>
-                `;
-                streaksGrid.appendChild(el);
-            });
-
-            // 2. Weight Latest
-            const weights = state.metrics.weight || [];
-            if (weights.length > 0) {
-                const sorted = [...weights].sort((a,b) => b.date.localeCompare(a.date));
-                document.getElementById('weight-latest-val').textContent = sorted[0].value;
-            } else {
-                document.getElementById('weight-latest-val').textContent = '--';
-            }
-
-            // 3. Race Cards
-            const raceList = document.getElementById('race-cards-list');
-            raceList.innerHTML = '';
-            (state.raceDefinitions || []).forEach(race => {
-                const entries = state.metrics[race.id] || [];
-                let bestText = 'No time yet';
-                if (entries.length > 0) {
-                    const best = [...entries].sort((a,b) => timeToSeconds(a.value) - timeToSeconds(b.value))[0];
-                    bestText = best.value;
-                }
-
-                const card = document.createElement('div');
-                card.onclick = () => openMetricModal(race.id);
-                card.className = 'bg-surface-800 border border-white/5 hover:border-indigo-500/40 rounded-2xl p-4 flex items-center justify-between cursor-pointer active:scale-[0.98] transition-all';
-                card.innerHTML = `
-                    <div class="flex items-center gap-3">
-                        <div class="w-2.5 h-8 rounded-full" style="background-color: ${race.color}"></div>
-                        <div>
-                            <p class="text-xs font-medium text-zinc-400">${race.label}</p>
-                            <p class="text-lg font-bold text-white tracking-tight">${bestText}</p>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-1.5 text-xs font-medium text-zinc-400 bg-white/5 px-3 py-1.5 rounded-xl">
-                        <i data-lucide="bar-chart-2" class="w-3.5 h-3.5"></i> ${entries.length}
-                    </div>
-                `;
-                raceList.appendChild(card);
-            });
-            lucide.createIcons();
-        }
-
-        function openAddRaceModal() {
-            const modal = document.getElementById('add-race-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            document.getElementById('new-race-name').value = '';
-            lucide.createIcons();
-        }
-
-        function closeAddRaceModal() {
-            const modal = document.getElementById('add-race-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        document.getElementById('add-race-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const label = document.getElementById('new-race-name').value.trim();
-            const color = document.getElementById('new-race-color').value || '#6366f1';
-            if (!label) return;
-
-            const id = 'race_' + Date.now();
-            if (!state.raceDefinitions) state.raceDefinitions = [];
-            state.raceDefinitions.push({
-                id,
-                label,
-                color,
-                placeholder: 'H:MM:SS (e.g. 4:30:00)'
-            });
-            state.metrics[id] = [];
-            saveState();
-            closeAddRaceModal();
-            renderMilestones();
-            openToast(`Added ${label} milestone!`);
+      // Wire up live search bar
+      const searchInput = document.getElementById('search-input');
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (searchInput) {
+        searchInput.addEventListener('input', e => {
+          ui.searchQuery = e.target.value;
+          if (clearBtn) clearBtn.classList.toggle('hidden', !ui.searchQuery);
+          renderMain();
         });
-
-        function openMetricModal(metricId) {
-            activeMetricId = metricId;
-            const modal = document.getElementById('metric-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-
-            const isWeight = metricId === 'weight';
-            const raceDef = (state.raceDefinitions || []).find(r => r.id === metricId);
-
-            document.getElementById('modal-title').textContent = isWeight ? 'Body Weight (kg)' : `${raceDef.label} History`;
-            document.getElementById('modal-input-label').textContent = isWeight ? 'Weight (kg)' : 'Time (MM:SS or H:MM:SS)';
-            document.getElementById('modal-input-value').placeholder = isWeight ? 'e.g. 74.5' : (raceDef.placeholder || 'H:MM:SS');
-            document.getElementById('modal-input-value').value = '';
-            document.getElementById('modal-input-date').value = getTodayStr();
-
-            renderModalContent();
-            lucide.createIcons();
-        }
-
-        function closeMetricModal() {
-            const modal = document.getElementById('metric-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            activeMetricId = null;
-            renderMilestones();
-        }
-
-        function deleteMetricEntry(metricId, indexInOriginal) {
-            if (!state.metrics[metricId]) return;
-            state.metrics[metricId].splice(indexInOriginal, 1);
-            saveState();
-            renderModalContent();
-            openToast('Entry deleted');
-        }
-
-        function renderModalContent() {
-            const isWeight = activeMetricId === 'weight';
-            const raceDef = (state.raceDefinitions || []).find(r => r.id === activeMetricId);
-            const color = isWeight ? '#10b981' : (raceDef ? raceDef.color : '#6366f1');
-            
-            // Preserve original index so we can accurately delete entries
-            const indexedEntries = (state.metrics[activeMetricId] || []).map((entry, idx) => ({ ...entry, origIdx: idx }));
-            const sortedAsc = [...indexedEntries].sort((a,b) => a.date.localeCompare(b.date));
-
-            // Render SVG Line Chart
-            const chartBox = document.getElementById('modal-chart-container');
-            if (sortedAsc.length === 0) {
-                chartBox.innerHTML = `<p class="text-xs text-zinc-500">Log your first record below to see your progress graph.</p>`;
-            } else {
-                const values = sortedAsc.map(e => isWeight ? parseFloat(e.value) : timeToSeconds(e.value));
-                const minVal = Math.min(...values);
-                const maxVal = Math.max(...values);
-                const range = (maxVal - minVal) || 1;
-
-                const w = 300, h = 130, pad = 20;
-                const points = sortedAsc.map((e, i) => {
-                    const x = sortedAsc.length === 1 ? w / 2 : pad + (i / (sortedAsc.length - 1)) * (w - pad * 2);
-                    const val = isWeight ? parseFloat(e.value) : timeToSeconds(e.value);
-                    const y = (h - pad) - ((val - minVal) / range) * (h - pad * 2);
-                    return { x, y, label: e.value, date: e.date };
-                });
-
-                const pathD = points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
-
-                chartBox.innerHTML = `
-                    <svg viewBox="0 0 ${w} ${h}" class="w-full h-full overflow-visible">
-                        <path d="${pathD}" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                        ${points.map(p => `
-                            <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#121215" stroke="${color}" stroke-width="2.5"/>
-                            <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" fill="#e4e4e7" font-size="10" font-weight="600">${p.label}</text>
-                        `).join('')}
-                    </svg>
-                `;
-            }
-
-            // Render History List (newest first) with Delete button
-            const list = document.getElementById('modal-history-list');
-            list.innerHTML = '';
-            [...sortedAsc].reverse().forEach(entry => {
-                const row = document.createElement('div');
-                row.className = 'flex items-center justify-between bg-surface-900 border border-white/5 rounded-xl px-3 py-2 text-xs';
-                row.innerHTML = `
-                    <span class="text-zinc-400">${entry.date}</span>
-                    <div class="flex items-center gap-3">
-                        <span class="font-bold text-white">${entry.value}${isWeight ? ' kg' : ''}</span>
-                        <button onclick="deleteMetricEntry('${activeMetricId}', ${entry.origIdx})" class="text-zinc-500 hover:text-rose-400 p-1 rounded-lg transition-colors" title="Delete entry">
-                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                        </button>
-                    </div>
-                `;
-                list.appendChild(row);
-            });
-            lucide.createIcons();
-        }
-
-        document.getElementById('modal-record-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            if (!activeMetricId) return;
-            const val = document.getElementById('modal-input-value').value.trim();
-            const date = document.getElementById('modal-input-date').value;
-            if (!val || !date) return;
-
-            if (!state.metrics[activeMetricId]) state.metrics[activeMetricId] = [];
-            state.metrics[activeMetricId].push({ date, value: val });
-            saveState();
-            document.getElementById('modal-input-value').value = '';
-            renderModalContent();
-            openToast('Record saved!');
-        });
-
-        /* =========================================================
-           INITIALIZATION
-        ========================================================= */
-        window.onload = () => {
-            lucide.createIcons();
-            renderDashboard();
-            updatePomoUI();
-        };
-    </script>
+      }
+    });
+  </script>
 </body>
 </html>
