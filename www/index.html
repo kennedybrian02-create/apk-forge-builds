@@ -289,7 +289,9 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
                     <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
                         <i data-lucide="trophy" class="w-3.5 h-3.5 text-amber-400"></i> Race Personal Bests
                     </h2>
-                    <span class="text-[11px] text-zinc-500">Tap card for graph</span>
+                    <button onclick="openAddRaceModal()" class="text-xs font-medium text-indigo-400 hover:text-indigo-300 flex items-center gap-1">
+                        <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Distance
+                    </button>
                 </div>
                 <div id="race-cards-list" class="grid grid-cols-1 gap-2.5">
                     <!-- Populated by JS -->
@@ -371,6 +373,36 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
         </div>
     </div>
 
+    <!-- ================= MODAL: ADD NEW RACE MILESTONE ================= -->
+    <div id="add-race-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4">
+        <div class="bg-surface-800 border border-white/10 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-4 animate-[fadeIn_0.2s_ease-out]">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="text-lg font-bold text-white">Add Race Milestone</h3>
+                    <p class="text-xs text-zinc-400">Create a custom distance (e.g., 50 km, 100 Mile).</p>
+                </div>
+                <button onclick="closeAddRaceModal()" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-zinc-400 hover:text-white">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form id="add-race-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-zinc-400 mb-1.5">Milestone Name</label>
+                    <input type="text" id="new-race-name" required placeholder="e.g., 50 km Ultra, 1500m" 
+                        class="w-full bg-surface-900 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-zinc-400 mb-1.5">Accent Color</label>
+                    <input type="color" id="new-race-color" value="#3b82f6" 
+                        class="w-full h-10 bg-surface-900 border border-white/10 rounded-xl px-2 py-1 cursor-pointer">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white text-sm font-semibold transition-all">
+                    Create Milestone
+                </button>
+            </form>
+        </div>
+    </div>
+
     <!-- Toast Notification -->
     <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-surface-700 border border-white/10 text-white text-xs font-medium px-4 py-2 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300">
         Saved!
@@ -382,7 +414,7 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
         ========================================================= */
         const STORAGE_KEY = 'habitflow_app_state_v1';
 
-        const RACE_DEFINITIONS = [
+        const DEFAULT_RACES = [
             { id: '5km', label: '5 km', color: '#6366f1', placeholder: 'MM:SS (e.g. 22:30)' },
             { id: '10km', label: '10 km', color: '#8b5cf6', placeholder: 'MM:SS (e.g. 46:15)' },
             { id: '10mile', label: '10 Mile', color: '#ec4899', placeholder: 'H:MM:SS (e.g. 1:18:20)' },
@@ -408,6 +440,7 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
                 { id: 'h3', name: 'Read 20 Minutes', recurrence: 'weekdays', days: [1,2,3,4,5], completions: {} }
             ],
             pomoSessions: 0,
+            raceDefinitions: JSON.parse(JSON.stringify(DEFAULT_RACES)),
             metrics: {
                 weight: [
                     { date: getOffsetDateStr(-30), value: 76.4 },
@@ -435,7 +468,13 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
         function loadState() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) return JSON.parse(raw);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (!parsed.raceDefinitions) {
+                        parsed.raceDefinitions = JSON.parse(JSON.stringify(DEFAULT_RACES));
+                    }
+                    return parsed;
+                }
             } catch (e) { console.error(e); }
             return JSON.parse(JSON.stringify(defaultState));
         }
@@ -503,12 +542,10 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
             const todayStr = getTodayStr();
             let checkDate = new Date(todayStr + 'T12:00:00');
 
-            // If today is completed, start counting from today; otherwise start from yesterday
             if (!habit.completions[todayStr]) {
                 checkDate.setDate(checkDate.getDate() - 1);
             }
 
-            // Look back up to 365 days
             for (let i = 0; i < 365; i++) {
                 const str = checkDate.toISOString().split('T')[0];
                 if (isHabitScheduled(habit, str)) {
@@ -829,7 +866,7 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
             // 3. Race Cards
             const raceList = document.getElementById('race-cards-list');
             raceList.innerHTML = '';
-            RACE_DEFINITIONS.forEach(race => {
+            (state.raceDefinitions || []).forEach(race => {
                 const entries = state.metrics[race.id] || [];
                 let bestText = 'No time yet';
                 if (entries.length > 0) {
@@ -857,6 +894,41 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
             lucide.createIcons();
         }
 
+        function openAddRaceModal() {
+            const modal = document.getElementById('add-race-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.getElementById('new-race-name').value = '';
+            lucide.createIcons();
+        }
+
+        function closeAddRaceModal() {
+            const modal = document.getElementById('add-race-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('add-race-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const label = document.getElementById('new-race-name').value.trim();
+            const color = document.getElementById('new-race-color').value || '#6366f1';
+            if (!label) return;
+
+            const id = 'race_' + Date.now();
+            if (!state.raceDefinitions) state.raceDefinitions = [];
+            state.raceDefinitions.push({
+                id,
+                label,
+                color,
+                placeholder: 'H:MM:SS (e.g. 4:30:00)'
+            });
+            state.metrics[id] = [];
+            saveState();
+            closeAddRaceModal();
+            renderMilestones();
+            openToast(`Added ${label} milestone!`);
+        });
+
         function openMetricModal(metricId) {
             activeMetricId = metricId;
             const modal = document.getElementById('metric-modal');
@@ -864,11 +936,11 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
             modal.classList.add('flex');
 
             const isWeight = metricId === 'weight';
-            const raceDef = RACE_DEFINITIONS.find(r => r.id === metricId);
+            const raceDef = (state.raceDefinitions || []).find(r => r.id === metricId);
 
             document.getElementById('modal-title').textContent = isWeight ? 'Body Weight (kg)' : `${raceDef.label} History`;
             document.getElementById('modal-input-label').textContent = isWeight ? 'Weight (kg)' : 'Time (MM:SS or H:MM:SS)';
-            document.getElementById('modal-input-value').placeholder = isWeight ? 'e.g. 74.5' : raceDef.placeholder;
+            document.getElementById('modal-input-value').placeholder = isWeight ? 'e.g. 74.5' : (raceDef.placeholder || 'H:MM:SS');
             document.getElementById('modal-input-value').value = '';
             document.getElementById('modal-input-date').value = getTodayStr();
 
@@ -884,25 +956,36 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
             renderMilestones();
         }
 
+        function deleteMetricEntry(metricId, indexInOriginal) {
+            if (!state.metrics[metricId]) return;
+            state.metrics[metricId].splice(indexInOriginal, 1);
+            saveState();
+            renderModalContent();
+            openToast('Entry deleted');
+        }
+
         function renderModalContent() {
             const isWeight = activeMetricId === 'weight';
-            const raceDef = RACE_DEFINITIONS.find(r => r.id === activeMetricId);
-            const color = isWeight ? '#10b981' : raceDef.color;
-            const rawEntries = [...(state.metrics[activeMetricId] || [])].sort((a,b) => a.date.localeCompare(b.date));
+            const raceDef = (state.raceDefinitions || []).find(r => r.id === activeMetricId);
+            const color = isWeight ? '#10b981' : (raceDef ? raceDef.color : '#6366f1');
+            
+            // Preserve original index so we can accurately delete entries
+            const indexedEntries = (state.metrics[activeMetricId] || []).map((entry, idx) => ({ ...entry, origIdx: idx }));
+            const sortedAsc = [...indexedEntries].sort((a,b) => a.date.localeCompare(b.date));
 
             // Render SVG Line Chart
             const chartBox = document.getElementById('modal-chart-container');
-            if (rawEntries.length === 0) {
+            if (sortedAsc.length === 0) {
                 chartBox.innerHTML = `<p class="text-xs text-zinc-500">Log your first record below to see your progress graph.</p>`;
             } else {
-                const values = rawEntries.map(e => isWeight ? parseFloat(e.value) : timeToSeconds(e.value));
+                const values = sortedAsc.map(e => isWeight ? parseFloat(e.value) : timeToSeconds(e.value));
                 const minVal = Math.min(...values);
                 const maxVal = Math.max(...values);
                 const range = (maxVal - minVal) || 1;
 
                 const w = 300, h = 130, pad = 20;
-                const points = rawEntries.map((e, i) => {
-                    const x = rawEntries.length === 1 ? w / 2 : pad + (i / (rawEntries.length - 1)) * (w - pad * 2);
+                const points = sortedAsc.map((e, i) => {
+                    const x = sortedAsc.length === 1 ? w / 2 : pad + (i / (sortedAsc.length - 1)) * (w - pad * 2);
                     const val = isWeight ? parseFloat(e.value) : timeToSeconds(e.value);
                     const y = (h - pad) - ((val - minVal) / range) * (h - pad * 2);
                     return { x, y, label: e.value, date: e.date };
@@ -921,18 +1004,24 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
                 `;
             }
 
-            // Render History List (newest first)
+            // Render History List (newest first) with Delete button
             const list = document.getElementById('modal-history-list');
             list.innerHTML = '';
-            [...rawEntries].reverse().forEach((entry, revIdx) => {
+            [...sortedAsc].reverse().forEach(entry => {
                 const row = document.createElement('div');
                 row.className = 'flex items-center justify-between bg-surface-900 border border-white/5 rounded-xl px-3 py-2 text-xs';
                 row.innerHTML = `
                     <span class="text-zinc-400">${entry.date}</span>
-                    <span class="font-bold text-white">${entry.value}${isWeight ? ' kg' : ''}</span>
+                    <div class="flex items-center gap-3">
+                        <span class="font-bold text-white">${entry.value}${isWeight ? ' kg' : ''}</span>
+                        <button onclick="deleteMetricEntry('${activeMetricId}', ${entry.origIdx})" class="text-zinc-500 hover:text-rose-400 p-1 rounded-lg transition-colors" title="Delete entry">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
                 `;
                 list.appendChild(row);
             });
+            lucide.createIcons();
         }
 
         document.getElementById('modal-record-form').addEventListener('submit', (e) => {
